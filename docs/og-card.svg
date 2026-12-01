@@ -1,114 +1,137 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Auditor Fiscal em Lote da Calculadora RTC da Receita Federal — Simulador 2026–2033">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#020617" />
-      <stop offset="55%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#064e3b" />
-    </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10b981" />
-      <stop offset="100%" stop-color="#38bdf8" />
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Auditor Fiscal em Lote da Calculadora RTC da Receita Federal — Demonstrativo 2026–2033">
+  <!-- Papel-jornal editorial -->
+  <rect width="1200" height="630" fill="#F6F5F1" />
+  <!-- Moldura institucional -->
+  <rect x="36" y="32" width="1128" height="566" fill="#FFFFFF" stroke="#D6D3C9" stroke-width="1.5" />
 
-  <rect width="1200" height="630" fill="url(#bg)" />
-  <rect x="0" y="0" width="1200" height="8" fill="url(#accent)" />
-
-  <!-- Grade decorativa sutil -->
-  <g stroke="#1e293b" stroke-width="1" opacity="0.55">
-    <line x1="760" y1="80" x2="1130" y2="80" />
-    <line x1="760" y1="160" x2="1130" y2="160" />
-    <line x1="760" y1="240" x2="1130" y2="240" />
-    <line x1="760" y1="320" x2="1130" y2="320" />
-    <line x1="760" y1="400" x2="1130" y2="400" />
-  </g>
-
-  <!-- Mini gráfico ilustrativo da curva 2026-2033 -->
-  <g transform="translate(770, 120)">
-    <rect x="0" y="0" width="360" height="320" rx="18" fill="#0b1224" stroke="#1e293b" stroke-width="2" />
-    <text x="24" y="38" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">CURVA CONSTITUCIONAL 2026–2033</text>
-    <!-- Barras empilhadas -->
-    <g transform="translate(26, 250)">
-      <rect x="0" y="-120" width="26" height="120" rx="4" fill="#64748b" />
-      <rect x="0" y="-128" width="26" height="8" rx="2" fill="#10b981" />
-
-      <rect x="40" y="-82" width="26" height="82" rx="4" fill="#64748b" />
-      <rect x="40" y="-138" width="26" height="56" rx="2" fill="#10b981" />
-      <rect x="40" y="-154" width="26" height="16" rx="2" fill="#f59e0b" />
-
-      <rect x="80" y="-82" width="26" height="82" rx="4" fill="#64748b" />
-      <rect x="80" y="-138" width="26" height="56" rx="2" fill="#10b981" />
-      <rect x="80" y="-154" width="26" height="16" rx="2" fill="#f59e0b" />
-
-      <rect x="120" y="-74" width="26" height="74" rx="4" fill="#64748b" />
-      <rect x="120" y="-130" width="26" height="56" rx="2" fill="#10b981" />
-      <rect x="120" y="-142" width="26" height="12" rx="2" fill="#38bdf8" />
-      <rect x="120" y="-158" width="26" height="16" rx="2" fill="#f59e0b" />
-
-      <rect x="160" y="-65" width="26" height="65" rx="4" fill="#64748b" />
-      <rect x="160" y="-121" width="26" height="56" rx="2" fill="#10b981" />
-      <rect x="160" y="-144" width="26" height="23" rx="2" fill="#38bdf8" />
-      <rect x="160" y="-160" width="26" height="16" rx="2" fill="#f59e0b" />
-
-      <rect x="200" y="-56" width="26" height="56" rx="4" fill="#64748b" />
-      <rect x="200" y="-112" width="26" height="56" rx="2" fill="#10b981" />
-      <rect x="200" y="-146" width="26" height="34" rx="2" fill="#38bdf8" />
-      <rect x="200" y="-162" width="26" height="16" rx="2" fill="#f59e0b" />
-
-      <rect x="240" y="-48" width="26" height="48" rx="4" fill="#64748b" />
-      <rect x="240" y="-104" width="26" height="56" rx="2" fill="#10b981" />
-      <rect x="240" y="-150" width="26" height="46" rx="2" fill="#38bdf8" />
-      <rect x="240" y="-166" width="26" height="16" rx="2" fill="#f59e0b" />
-
-      <rect x="280" y="-56" width="26" height="56" rx="4" fill="#10b981" />
-      <rect x="280" y="-156" width="26" height="100" rx="2" fill="#38bdf8" />
-      <rect x="280" y="-172" width="26" height="16" rx="2" fill="#f59e0b" />
-    </g>
-    <text x="26" y="274" fill="#cbd5e1" font-family="monospace" font-size="11">2026</text>
-    <text x="146" y="274" fill="#cbd5e1" font-family="monospace" font-size="11">2029</text>
-    <text x="304" y="274" fill="#34d399" font-family="monospace" font-size="11" font-weight="700">2033</text>
-    <text x="24" y="302" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">CBS • IBS (UF/Mun) • IS • Legado • Simples</text>
-  </g>
-
-  <!-- Selo superior -->
-  <rect x="64" y="68" width="468" height="36" rx="18" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
-  <text x="86" y="91" fill="#a7f3d0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">
-    COMPATÍVEL COM RECEITA FEDERAL • LC 214/2025 &amp; NT 2026.005
+  <!-- Masthead de Jornal Financeiro -->
+  <line x1="64" y1="68" x2="1136" y2="68" stroke="#0F172A" stroke-width="3" />
+  <line x1="64" y1="74" x2="1136" y2="74" stroke="#0F172A" stroke-width="1" />
+  <text x="64" y="102" fill="#475569" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="1.4">
+    CADERNO TRIBUTÁRIO • RECEITA FEDERAL DO BRASIL • EC 132/2023 • LC 214/2025 • NT 2026.005
   </text>
+  <text x="1136" y="102" text-anchor="end" fill="#15803D" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">
+    OPEN SOURCE • MIT
+  </text>
+  <line x1="64" y1="116" x2="1136" y2="116" stroke="#D6D3C9" stroke-width="1" />
 
-  <!-- Título principal -->
-  <text x="64" y="176" fill="#f8fafc" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="50" font-weight="800">
+  <!-- Coluna esquerda: Manchete editorial -->
+  <text x="64" y="176" fill="#0F172A" font-family="Georgia, Times New Roman, serif" font-size="48" font-weight="700">
     Auditor Fiscal em Lote
   </text>
-  <text x="64" y="236" fill="#34d399" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="42" font-weight="800">
-    Calculadora RTC • 2026–2033
+  <text x="64" y="232" fill="#0F172A" font-family="Georgia, Times New Roman, serif" font-size="44" font-weight="700">
+    Calculadora RTC
+  </text>
+  <text x="412" y="232" fill="#15803D" font-family="Georgia, Times New Roman, serif" font-size="44" font-weight="700">
+    2026–2033
   </text>
 
-  <!-- Subtítulo -->
-  <text x="64" y="294" fill="#cbd5e1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22">
-    Auditoria em lote de NF-e, NFC-e, NFS-e, ZIP, CSV e Excel (XLSX)
+  <line x1="64" y1="254" x2="668" y2="254" stroke="#D6D3C9" stroke-width="1" />
+
+  <text x="64" y="292" fill="#334155" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="21">
+    Auditoria concorrente de XML (NF-e 55, NFC-e 65, NFS-e 91),
   </text>
-  <text x="64" y="328" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20">
-    Simulação de CBS, IBS, Imposto Seletivo, Simples Nacional e regras REG-*/VSN-*
+  <text x="64" y="322" fill="#334155" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="21">
+    ZIP, CSV e Excel com demonstrativo constitucional do IVA Dual.
   </text>
 
-  <!-- Badges inferiores -->
-  <g transform="translate(64, 386)">
-    <rect x="0" y="0" width="170" height="44" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
-    <text x="85" y="28" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="16" font-weight="700">FastAPI + CLI</text>
+  <!-- Quadro de indicadores contábeis -->
+  <g transform="translate(64, 356)">
+    <rect x="0" y="0" width="292" height="106" fill="#F6F5F1" stroke="#D6D3C9" stroke-width="1" />
+    <text x="16" y="28" fill="#64748B" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" font-weight="600">DETECÇÃO AUTOMÁTICA</text>
+    <text x="16" y="60" fill="#B91C1C" font-family="IBM Plex Mono, Consolas, monospace" font-size="24" font-weight="700">REG-011 • VSN-001</text>
+    <text x="16" y="88" fill="#475569" font-family="IBM Plex Sans, Arial, sans-serif" font-size="13">NCM × cClassTrib &amp; Simples Nacional</text>
 
-    <rect x="188" y="0" width="186" height="44" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
-    <text x="281" y="28" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="700">React + Recharts</text>
-
-    <rect x="392" y="0" width="194" height="44" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
-    <text x="489" y="28" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="16" font-weight="700">HTML • PDF • CSV</text>
+    <rect x="312" y="0" width="292" height="106" fill="#F6F5F1" stroke="#D6D3C9" stroke-width="1" />
+    <text x="328" y="28" fill="#64748B" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" font-weight="600">BENEFÍCIOS &amp; SELETIVO</text>
+    <text x="328" y="60" fill="#15803D" font-family="IBM Plex Mono, Consolas, monospace" font-size="24" font-weight="700">-100% / -60% / IS</text>
+    <text x="328" y="88" fill="#475569" font-family="IBM Plex Sans, Arial, sans-serif" font-size="13">Cesta Básica, Saúde, Educação &amp; Base IS</text>
   </g>
 
-  <!-- Rodapé -->
-  <text x="64" y="566" fill="#64748b" font-family="monospace" font-size="17">
+  <!-- Divisor vertical editorial -->
+  <line x1="704" y1="138" x2="704" y2="528" stroke="#D6D3C9" stroke-width="1" />
+
+  <!-- Coluna direita: Demonstrativo Gráfico 2026-2033 -->
+  <g transform="translate(732, 142)">
+    <text x="0" y="20" fill="#0F172A" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">
+      CURVA DE TRANSIÇÃO CONSTITUCIONAL (R$)
+    </text>
+    <text x="0" y="40" fill="#64748B" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12">
+      Legado Residual vs CBS + IBS + Imposto Seletivo
+    </text>
+
+    <!-- Linhas de grade contábil -->
+    <g stroke="#E7E5DF" stroke-width="1">
+      <line x1="0" y1="78" x2="404" y2="78" />
+      <line x1="0" y1="134" x2="404" y2="134" />
+      <line x1="0" y1="190" x2="404" y2="190" />
+      <line x1="0" y1="246" x2="404" y2="246" />
+    </g>
+    <line x1="0" y1="302" x2="404" y2="302" stroke="#0F172A" stroke-width="1.5" />
+
+    <!-- 8 barras anuais 2026..2033 -->
+    <g transform="translate(10, 302)">
+      <!-- 2026 -->
+      <rect x="0" y="-176" width="32" height="176" fill="#94A3B8" />
+      <rect x="0" y="-184" width="32" height="8" fill="#15803D" />
+      <text x="16" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="11">26</text>
+      <!-- 2027 -->
+      <rect x="49" y="-116" width="32" height="116" fill="#94A3B8" />
+      <rect x="49" y="-174" width="32" height="58" fill="#15803D" />
+      <rect x="49" y="-194" width="32" height="20" fill="#B91C1C" />
+      <text x="65" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="11">27</text>
+      <!-- 2028 -->
+      <rect x="98" y="-116" width="32" height="116" fill="#94A3B8" />
+      <rect x="98" y="-174" width="32" height="58" fill="#15803D" />
+      <rect x="98" y="-194" width="32" height="20" fill="#B91C1C" />
+      <text x="114" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="11">28</text>
+      <!-- 2029 -->
+      <rect x="147" y="-104" width="32" height="104" fill="#94A3B8" />
+      <rect x="147" y="-162" width="32" height="58" fill="#15803D" />
+      <rect x="147" y="-174" width="32" height="12" fill="#0F172A" />
+      <rect x="147" y="-194" width="32" height="20" fill="#B91C1C" />
+      <text x="163" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="11">29</text>
+      <!-- 2030 -->
+      <rect x="196" y="-92" width="32" height="92" fill="#94A3B8" />
+      <rect x="196" y="-150" width="32" height="58" fill="#15803D" />
+      <rect x="196" y="-173" width="32" height="23" fill="#0F172A" />
+      <rect x="196" y="-193" width="32" height="20" fill="#B91C1C" />
+      <text x="212" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="11">30</text>
+      <!-- 2031 -->
+      <rect x="245" y="-81" width="32" height="81" fill="#94A3B8" />
+      <rect x="245" y="-139" width="32" height="58" fill="#15803D" />
+      <rect x="245" y="-173" width="32" height="34" fill="#0F172A" />
+      <rect x="245" y="-193" width="32" height="20" fill="#B91C1C" />
+      <text x="261" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="11">31</text>
+      <!-- 2032 -->
+      <rect x="294" y="-69" width="32" height="69" fill="#94A3B8" />
+      <rect x="294" y="-127" width="32" height="58" fill="#15803D" />
+      <rect x="294" y="-172" width="32" height="45" fill="#0F172A" />
+      <rect x="294" y="-192" width="32" height="20" fill="#B91C1C" />
+      <text x="310" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="11">32</text>
+      <!-- 2033 -->
+      <rect x="343" y="-58" width="32" height="58" fill="#15803D" />
+      <rect x="343" y="-174" width="32" height="116" fill="#0F172A" />
+      <rect x="343" y="-194" width="32" height="20" fill="#B91C1C" />
+      <text x="359" y="20" text-anchor="middle" fill="#0F172A" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">33</text>
+    </g>
+
+    <!-- Legenda -->
+    <g transform="translate(0, 344)" font-family="IBM Plex Mono, monospace" font-size="11" fill="#475569">
+      <rect x="0" y="0" width="10" height="10" fill="#94A3B8" /><text x="15" y="9">Legado</text>
+      <rect x="78" y="0" width="10" height="10" fill="#15803D" /><text x="93" y="9">CBS</text>
+      <rect x="136" y="0" width="10" height="10" fill="#0F172A" /><text x="151" y="9">IBS (UF/Mun)</text>
+      <rect x="256" y="0" width="10" height="10" fill="#B91C1C" /><text x="271" y="9">Seletivo (IS)</text>
+    </g>
+  </g>
+
+  <!-- Rodapé contábil -->
+  <line x1="64" y1="536" x2="1136" y2="536" stroke="#0F172A" stroke-width="1" />
+  <line x1="64" y1="540" x2="1136" y2="540" stroke="#0F172A" stroke-width="1" />
+  <text x="64" y="568" fill="#475569" font-family="IBM Plex Mono, Consolas, monospace" font-size="14">
     github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote
   </text>
-  <text x="1130" y="566" text-anchor="end" fill="#10b981" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">
-    Licença MIT • Open Source
+  <text x="1136" y="568" text-anchor="end" fill="#0F172A" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="700">
+    FastAPI • React • HTML/PDF/CSV • 25 Testes
   </text>
 </svg>
