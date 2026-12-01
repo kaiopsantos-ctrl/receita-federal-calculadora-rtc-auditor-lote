@@ -8,6 +8,10 @@
 [![Testes Automatizados](https://img.shields.io/badge/Pytest-25%2F25_Aprovados-10b981?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
 [![Licença MIT](https://img.shields.io/badge/Licença-MIT-334155?style=for-the-badge)](LICENSE)
 
+## Prévia
+
+[![Prévia da landing page](docs/1-landing.png)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/)
+
 🌐 **Página Oficial (GitHub Pages):** [https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/)
 
 ---
