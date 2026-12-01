@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditor Fiscal em Lote da Calculadora RTC da Receita Federal — Simulador Reforma Tributária 2026–2033 (LC 214/2025)</title>
+  <meta name="description" content="Auditor fiscal em lote para XML (NF-e 55, NFC-e 65, NFS-e 91), ZIP, CSV e Excel (XLSX) com simulador financeiro da transição 2026–2033 da Reforma Tributária (EC 132/2023, LC 214/2025 e NT 2026.005), integrado às calculadoras RTC da Receita Federal para CBS, IBS, Imposto Seletivo, Simples Nacional e DANFSe." />
+  <meta name="keywords" content="Receita Federal, Calculadora RTC, Reforma Tributária, LC 214/2025, EC 132/2023, NT 2026.005, CBS, IBS, Imposto Seletivo, Simples Nacional, DANFSe, NF-e, NFC-e, NFS-e, Auditoria Fiscal em Lote, XML, CSV, Excel, FastAPI, React" />
+  <meta name="author" content="Marlon Ferreira" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/" />
+
+  <!-- Open Graph / Redes Sociais -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Auditor Fiscal em Lote — Calculadora RTC Receita Federal" />
+  <meta property="og:title" content="Auditor Fiscal em Lote da Calculadora RTC da Receita Federal (2026–2033)" />
+  <meta property="og:description" content="Audite lotes de NF-e, NFC-e, NFS-e, ZIP, CSV e Excel, detecte erros REG-011/VSN-001, simule a curva 2026–2033 (CBS, IBS, IS e Simples Nacional) e gere relatórios executivos HTML, PDF e CSV." />
+  <meta property="og:url" content="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/" />
+  <meta property="og:image" content="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/og-card.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Auditor Fiscal em Lote da Calculadora RTC da Receita Federal (2026–2033)" />
+  <meta name="twitter:description" content="Auditoria em lote de XML/CSV/Excel + Curva Constitucional 2026–2033 (EC 132/2023 &amp; LC 214/2025) sobre as calculadoras RTC da Receita Federal." />
+  <meta name="twitter:image" content="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/og-card.svg" />
+
+  <!-- Dados Estruturados JSON-LD (SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Auditor Fiscal em Lote da Calculadora RTC da Receita Federal",
+        "alternateName": "receita-federal-calculadora-rtc-auditor-lote",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Linux, Windows, macOS, Docker",
+        "softwareVersion": "1.0.0",
+        "inLanguage": "pt-BR",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/",
+        "codeRepository": "https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote",
+        "description": "Auditor fiscal em lote para XML (NF-e 55, NFC-e 65, NFS-e 91), ZIP, CSV e XLSX com simulador financeiro da curva constitucional 2026–2033 (EC 132/2023, LC 214/2025 e NT 2026.005) integrado às calculadoras RTC da Receita Federal.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        },
+        "keywords": [
+          "Receita Federal",
+          "Calculadora RTC",
+          "Reforma Tributária",
+          "LC 214/2025",
+          "NT 2026.005",
+          "CBS",
+          "IBS",
+          "Imposto Seletivo",
+          "Simples Nacional",
+          "DANFSe",
+          "NF-e",
+          "NFS-e"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "pt-BR",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Como o Auditor Fiscal em Lote se integra às calculadoras oficiais RTC da Receita Federal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O motor híbrido (RFB_MODE=auto|live|sandbox) conecta-se diretamente aos serviços oficiais calculadora-rtc-regime-regular, calculadora-rtc-simples-nacional e calculadora-rtc-gerador-danfse ou a uma API Gateway unificada via RFB_GATEWAY_URL. Em modo auto ou sandbox, aplica localmente as regras determinísticas da EC 132/2023, LC 214/2025 e NT 2026.005."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais formatos de documentos fiscais podem ser auditados em lote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O auditor processa arquivos XML de NF-e (modelo 55), NFC-e (modelo 65) e NFS-e Nacional (modelo 91) com suporte completo a namespaces via lxml, pacotes .zip com múltiplos XMLs, planilhas CSV (UTF-8 e Latin-1 com detecção automática de delimitador) e arquivos Excel .xlsx via openpyxl."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como funciona a curva constitucional de transição 2026–2033 simulada pela ferramenta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A simulação aplica o cronograma da EC 132/2023 e LC 214/2025: 2026 com alíquota-teste compensável (0,9% CBS + 0,1% IBS); 2027–2028 com CBS plena, entrada do Imposto Seletivo (IS) e extinção de PIS/COFINS; 2029–2032 com rampa do IBS (10%, 20%, 30% e 40%) versus redução de ICMS/ISS (90%, 80%, 70% e 60%); e 2033 com IVA Dual pleno (100% CBS + 100% IBS) e comparativo entre Regime Geral, Simples Nacional DAS e Simples Híbrido."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais inconsistências fiscais REG-* e VSN-* são detectadas automaticamente?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O motor detecta divergências de entrada como REG-001 (base inválida), REG-005 (CST IBS/CBS inválido), REG-011 (incompatibilidade NCM/NBS com cClassTrib, incluindo o caso clássico da NCM 02013000 com cClassTrib 200035), REG-012 (serviço sem NBS), REG-018 (Imposto Seletivo incompatível), VSN-001 (cAtivSN inválido), VSN-012 (CRT incompatível), VSN-024 (Fator R abaixo de 28%) e VSN-031 (sublimite estadual), sempre acompanhadas de orientação prática de remediação."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O Imposto Seletivo (IS) compõe a base de cálculo da CBS e do IBS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Conforme o Art. 12, §1º, IV da LC 214/2025, o Imposto Seletivo entra em vigor em 2027 e integra a base de cálculo de CBS e IBS (base IBS/CBS = base original + valor do IS), tudo detalhado passo a passo na memória de cálculo auditável."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-alt: #0b1224;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Barra superior */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 0.98rem; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), #0d9488);
+      color: #022c22; display: grid; place-items: center; font-weight: 900; font-family: monospace;
+    }
+    .nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 0.86rem; color: #cbd5e1; }
+    .nav a:hover { color: var(--emerald-bright); }
+
+    /* Botões */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 12px; font-size: 0.9rem; font-weight: 700;
+      transition: all 0.18s ease; cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--emerald); color: #022c22;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.22);
+    }
+    .btn-primary:hover { background: var(--emerald-bright); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface); color: var(--text); border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { border-color: var(--emerald); color: var(--emerald-bright); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      background: radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.16), transparent 45%),
+                  radial-gradient(circle at 10% 30%, rgba(56, 189, 248, 0.1), transparent 45%);
+      border-bottom: 1px solid var(--border);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.12); color: #a7f3d0;
+    }
+    .badge.sky { border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); color: #bae6fd; }
+    .badge.slate { border-color: var(--border-strong); background: var(--surface); color: #cbd5e1; }
+
+    .hero h1 {
+      margin: 0 0 16px; font-size: clamp(1.95rem, 4vw, 3.1rem);
+      line-height: 1.12; letter-spacing: -0.025em; max-width: 920px;
+    }
+    .hero h1 span { color: var(--emerald-bright); }
+    .hero p.lead {
+      margin: 0 0 28px; color: #cbd5e1; font-size: 1.08rem; max-width: 780px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+
+    .metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+    }
+    .metric-card {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .metric-val { font-size: 1.35rem; font-weight: 800; color: var(--emerald-bright); font-family: monospace; }
+    .metric-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    /* Seções */
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    .sec-eyebrow {
+      font-size: 0.76rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--emerald-bright); margin-bottom: 8px;
+    }
+    .sec-title { margin: 0 0 10px; font-size: clamp(1.45rem, 2.6vw, 2rem); letter-spacing: -0.02em; }
+    .sec-sub { margin: 0 0 28px; color: var(--muted); max-width: 760px; font-size: 0.96rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; transition: border-color 0.18s ease;
+    }
+    .card:hover { border-color: rgba(16, 185, 129, 0.45); }
+    .card h3 { margin: 0 0 8px; font-size: 1.04rem; color: var(--text); }
+    .card p { margin: 0; font-size: 0.89rem; color: var(--muted); }
+    .tag {
+      display: inline-block; margin-bottom: 10px; padding: 3px 9px; border-radius: 8px;
+      font-family: monospace; font-size: 0.73rem; font-weight: 700;
+      background: rgba(16, 185, 129, 0.12); color: var(--emerald-bright);
+    }
+
+    /* Fluxo de Arquitetura */
+    .arch-flow {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .arch-step {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 16px;
+    }
+    .arch-step .step-num { font-family: monospace; font-size: 0.75rem; font-weight: 800; color: var(--sky); }
+    .arch-step h4 { margin: 6px 0; font-size: 0.95rem; }
+    .arch-step p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+    /* Tabela 2026–2033 */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      text-align: left; padding: 12px 14px; background: var(--surface-alt);
+      color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 11px 14px; border-bottom: 1px solid rgba(30, 41, 59, 0.75); }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .em { color: var(--emerald-bright); font-weight: 700; }
+
+    /* Abas interativas de Início Rápido */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 16px; border-radius: 10px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: #cbd5e1; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--emerald); color: #022c22; border-color: var(--emerald); }
+    .code-panel {
+      display: none; position: relative; background: #060b18; border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .code-panel.active { display: block; }
+    .code-panel pre {
+      margin: 0; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem; color: #e2e8f0; line-height: 1.65;
+    }
+    .copy-btn {
+      position: absolute; top: 12px; right: 12px;
+      padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: #cbd5e1; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--emerald); color: var(--emerald-bright); }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px; margin-bottom: 12px;
+    }
+    .faq-item summary { cursor: pointer; font-weight: 700; font-size: 0.96rem; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p { margin: 10px 0 0; font-size: 0.89rem; color: var(--muted); }
+
+    /* Suíte 4 Repositórios */
+    .suite-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+    }
+    .suite-card.current { border-color: var(--emerald); background: linear-gradient(180deg, rgba(16,185,129,0.08), var(--surface)); }
+    .suite-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .suite-link {
+      font-size: 0.8rem; font-weight: 700; padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--surface-alt);
+    }
+    .suite-link:hover { border-color: var(--emerald); color: var(--emerald-bright); }
+    .suite-link.primary { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+
+    footer { padding: 36px 0 48px; color: var(--muted); font-size: 0.84rem; text-align: center; }
+    footer a { color: var(--emerald-bright); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand">
+        <span class="brand-icon">RTC</span>
+        <span>Auditor Fiscal em Lote — Receita Federal</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#arquitetura">Arquitetura RFB</a>
+        <a href="#transicao">Curva 2026–2033</a>
+        <a href="#inicio-rapido">Início Rápido</a>
+        <a href="#faq">FAQ</a>
+        <a href="#suite">Suíte (4 Projetos)</a>
+        <a class="btn btn-secondary" style="padding:7px 14px;font-size:0.82rem;" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="container">
+        <div class="badges">
+          <span class="badge">Compatível com Receita Federal — LC 214/2025 &amp; NT 2026.005</span>
+          <span class="badge sky">EC 132/2023 • Curva 2026–2033</span>
+          <span class="badge slate">Licença MIT • Open Source</span>
+          <span class="badge slate">25 Testes Automatizados</span>
+        </div>
+
+        <h1>Auditor Fiscal em Lote e <span>Simulador 2026–2033</span> sobre a Calculadora RTC da Receita Federal</h1>
+        <p class="lead">
+          Audite lotes completos de <strong>NF-e (55)</strong>, <strong>NFC-e (65)</strong>, <strong>NFS-e Nacional (91)</strong>, pacotes <strong>.zip</strong> e planilhas <strong>CSV / Excel (.xlsx)</strong>.
+          Detecte inconsistências oficiais (<code>REG-011</code>, <code>VSN-001</code>, <code>VSN-024</code>), compare <strong>Regime Geral vs Simples Nacional</strong> e gere relatórios executivos em <strong>HTML, PDF e CSV</strong> com painel visual em React.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote" target="_blank" rel="noopener">
+            Acessar Repositório no GitHub
+          </a>
+          <a class="btn btn-secondary" href="#inicio-rapido">Começar Agora (CLI / API / Docker)</a>
+          <a class="btn btn-secondary" href="#suite">Explorar a Suíte Completa (4 Projetos)</a>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-card">
+            <div class="metric-val">XML • ZIP • CSV • XLSX</div>
+            <div class="metric-lbl">Ingestão namespace-aware (lxml) e planilhas ERP (openpyxl)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">2026 → 2033</div>
+            <div class="metric-lbl">Curva constitucional completa: CBS, IBS, IS e extinção do legado</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">auto | live | sandbox</div>
+            <div class="metric-lbl">Motor híbrido conectado às 3 calculadoras oficiais RTC da RFB</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">HTML • PDF • CSV</div>
+            <div class="metric-lbl">Relatórios executivos prontos para CFO, contabilidade e TI fiscal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Funcionalidades -->
+    <section id="funcionalidades">
+      <div class="container">
+        <div class="sec-eyebrow">Capacidades de Produção</div>
+        <h2 class="sec-title">Tudo o que equipes fiscais e de engenharia precisam para a Reforma Tributária</h2>
+        <p class="sec-sub">
+          Construído com FastAPI, Python 3.10+, lxml, openpyxl, fpdf2, Typer e React + TypeScript + Recharts, pronto para auditorias recorrentes em lote e integração com ERPs brasileiros.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag">PARSERS FISCAIS</span>
+            <h3>NF-e (55), NFC-e (65), NFS-e (91), ZIP, CSV e XLSX</h3>
+            <p>Leitura segura com <code>lxml</code> respeitando namespaces SEFAZ e SPED, extração de grupos <code>&lt;IBSCBS&gt;</code>, <code>&lt;IS&gt;</code> e tributos legados, além de mapeamento flexível de colunas PT-BR e técnicas em planilhas CSV/Excel.</p>
+          </article>
+
+          <article class="card">
+            <span class="tag">MOTOR HÍBRIDO RFB</span>
+            <h3>Compatível com Observabilidade Oficial e Sandbox LC 214</h3>
+            <p>Opera em <code>RFB_MODE=auto|live|sandbox</code>. Conecta-se aos serviços oficiais da Receita Federal ou a uma API Gateway via <code>RFB_GATEWAY_URL</code>, com fallback determinístico de alta fidelidade normativa.</p>
+          </article>
+
+          <article class="card">
+            <span class="tag">VALIDAÇÕES REG-* &amp; VSN-*</span>
+            <h3>Detecção de Erros com Plano de Remediação</h3>
+            <p>Identifica <code>REG-011</code> (incompatibilidade NCM/NBS × <code>cClassTrib</code>), <code>VSN-001</code> (<code>cAtivSN</code> inválido), <code>VSN-024</code> (Fator R &lt; 28%), <code>VSN-031</code> (sublimite), gerando memória de cálculo passo a passo.</p>
+          </article>
+
+          <article class="card">
+            <span class="tag">TRANSIÇÃO 2026–2033</span>
+            <h3>Simulação Financeira Ano a Ano &amp; Comparativo de Regimes</h3>
+            <p>Projeta CBS, IBS (UF + Municipal), Imposto Seletivo (integrando a base de IBS/CBS), compensação do ano-teste 2026 e compara Regime Geral, Simples Nacional (DAS Integral) e Simples Híbrido (Art. 41 LC 214/2025).</p>
+          </article>
+
+          <article class="card">
+            <span class="tag">RELATÓRIOS EXECUTIVOS</span>
+            <h3>HTML Interativo, PDF (fpdf2), CSV e JSON</h3>
+            <p>Exporte em 1 clique um relatório HTML único com gráficos Chart.js e busca client-side, relatório executivo PDF pronto para diretoria, planilha CSV UTF-8 BOM para Excel PT-BR e JSON auditável.</p>
+          </article>
+
+          <article class="card">
+            <span class="tag">PAINEL REACT + CLI</span>
+            <h3>Dashboard Dark-Slate/Emerald e CLI <code>rfb-auditor</code></h3>
+            <p>Interface moderna com upload arrastar-e-soltar, 4 lotes de amostra prontos em 1 clique, gráficos Recharts (curva 2026–2033 e Top NCM/NBS impactados) e automação completa via linha de comando.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Arquitetura -->
+    <section id="arquitetura">
+      <div class="container">
+        <div class="sec-eyebrow">Integração Oficial Receita Federal</div>
+        <h2 class="sec-title">Arquitetura preparada para os 3 repositórios oficiais da Calculadora RTC</h2>
+        <p class="sec-sub">
+          Projetado para orquestrar lotes concorrentes (<code>asyncio.Semaphore</code>) sobre os motores oficiais publicados em <a href="https://github.com/ReceitaFederal" target="_blank" rel="noopener" style="color:var(--emerald-bright);text-decoration:underline;">github.com/ReceitaFederal</a> ou executar imediatamente em modo Sandbox local.
+        </p>
+
+        <div class="arch-flow">
+          <div class="arch-step">
+            <div class="step-num">ETAPA 01 • INGESTÃO</div>
+            <h4>XML / ZIP / CSV / XLSX</h4>
+            <p><code>xml_parser.py</code> e <code>spreadsheet_parser.py</code> normalizam NF-e 55, NFC-e 65, NFS-e 91 e planilhas ERP em itens auditáveis.</p>
+          </div>
+          <div class="arch-step">
+            <div class="step-num">ETAPA 02 • MOTOR HÍBRIDO</div>
+            <h4>Calculadoras RTC da RFB</h4>
+            <p>Integra <code>calculadora-rtc-regime-regular</code>, <code>calculadora-rtc-simples-nacional</code> e <code>calculadora-rtc-gerador-danfse</code> (ou Sandbox LC 214/2025).</p>
+          </div>
+          <div class="arch-step">
+            <div class="step-num">ETAPA 03 • SIMULAÇÃO</div>
+            <h4>Curva 2026–2033 &amp; KPIs</h4>
+            <p><code>transition_model.py</code> e <code>auditor_service.py</code> consolidam alíquota efetiva, Top NCM/NBS, erros <code>REG-*/VSN-*</code> e Regime Ideal.</p>
+          </div>
+          <div class="arch-step">
+            <div class="step-num">ETAPA 04 • ENTREGA</div>
+            <h4>Dashboard, API, CLI &amp; PDF</h4>
+            <p>FastAPI (<code>:8010</code>), Dashboard React + Recharts, CLI <code>rfb-auditor</code> e relatórios HTML, PDF, CSV e JSON em 1 clique.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curva 2026–2033 -->
+    <section id="transicao">
+      <div class="container">
+        <div class="sec-eyebrow">Base Normativa EC 132/2023 &amp; LC 214/2025</div>
+        <h2 class="sec-title">Cronograma Constitucional de Transição Tributária (2026–2033)</h2>
+        <p class="sec-sub">
+          Todas as regras constitucionais de entrada da CBS, do Imposto Seletivo (IS), da rampa progressiva do IBS e da extinção de PIS, COFINS, ICMS e ISS aplicadas item a item no lote.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ano</th>
+                <th>Fase Constitucional</th>
+                <th>CBS</th>
+                <th>IBS</th>
+                <th>Imposto Seletivo</th>
+                <th>PIS / COFINS</th>
+                <th>ICMS / ISS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono em">2026</td><td>Ano-Teste (compensável com PIS/COFINS)</td><td class="mono">0,90%</td><td class="mono">0,10%</td><td class="mono">0%</td><td class="mono">100%</td><td class="mono">100%</td></tr>
+              <tr><td class="mono em">2027</td><td>CBS Plena + Entrada IS / Extinção PIS-COFINS</td><td class="mono">100% (~8,8%)</td><td class="mono">0,10%</td><td class="mono">100%</td><td class="mono em">0% (Extintos)</td><td class="mono">100%</td></tr>
+              <tr><td class="mono em">2028</td><td>Consolidação CBS Plena + IS + IBS Teste</td><td class="mono">100% (~8,8%)</td><td class="mono">0,10%</td><td class="mono">100%</td><td class="mono">0%</td><td class="mono">100%</td></tr>
+              <tr><td class="mono em">2029</td><td>Rampa IBS 10% vs ICMS/ISS 90%</td><td class="mono">100%</td><td class="mono">10%</td><td class="mono">100%</td><td class="mono">0%</td><td class="mono">90%</td></tr>
+              <tr><td class="mono em">2030</td><td>Rampa IBS 20% vs ICMS/ISS 80%</td><td class="mono">100%</td><td class="mono">20%</td><td class="mono">100%</td><td class="mono">0%</td><td class="mono">80%</td></tr>
+              <tr><td class="mono em">2031</td><td>Rampa IBS 30% vs ICMS/ISS 70%</td><td class="mono">100%</td><td class="mono">30%</td><td class="mono">100%</td><td class="mono">0%</td><td class="mono">70%</td></tr>
+              <tr><td class="mono em">2032</td><td>Rampa IBS 40% vs ICMS/ISS 60%</td><td class="mono">100%</td><td class="mono">40%</td><td class="mono">100%</td><td class="mono">0%</td><td class="mono">60%</td></tr>
+              <tr><td class="mono em">2033</td><td>IVA Dual Pleno (Vigência Integral)</td><td class="mono em">100%</td><td class="mono em">100%</td><td class="mono em">100%</td><td class="mono em">0%</td><td class="mono em">0% (Extintos)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Início Rápido -->
+    <section id="inicio-rapido">
+      <div class="container">
+        <div class="sec-eyebrow">Execução em Segundos</div>
+        <h2 class="sec-title">Início Rápido — CLI, API FastAPI, React e Docker</h2>
+        <p class="sec-sub">Escolha o modo preferido para rodar a auditoria em lote localmente com as 4 amostras oficiais incluídas em <code>samples/</code>.</p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="cli" type="button">CLI &amp; Python</button>
+          <button class="tab-btn" data-tab="curl" type="button">API FastAPI (cURL)</button>
+          <button class="tab-btn" data-tab="frontend" type="button">Painel React</button>
+          <button class="tab-btn" data-tab="docker" type="button">Docker Compose</button>
+        </div>
+
+        <div class="code-panel active" id="tab-cli">
+          <button class="copy-btn" data-copy="code-cli" type="button">Copiar</button>
+          <pre id="code-cli"># 1. Clonar repositório e instalar dependências com uv
+git clone https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote.git
+cd receita-federal-calculadora-rtc-auditor-lote
+uv venv .venv
+uv pip install --python .venv/Scripts/python.exe -e ".[dev]"
+
+# 2. Auditar o lote de exemplo (12 operações + erros REG-011 e VSN-001) e gerar HTML, PDF, CSV e JSON
+.venv/Scripts/rfb-auditor run samples/lote_operacoes_2027.csv --ano 2027 --out-dir reports --format all
+
+# 3. Rodar os 25 testes automatizados
+.venv/Scripts/pytest -v</pre>
+        </div>
+
+        <div class="code-panel" id="tab-curl">
+          <button class="copy-btn" data-copy="code-curl" type="button">Copiar</button>
+          <pre id="code-curl"># Iniciar a API FastAPI na porta 8010
+.venv/Scripts/rfb-auditor serve --port 8010
+
+# Verificar saúde e motor resolvido (live | sandbox)
+curl http://localhost:8010/api/health
+
+# Auditar uma amostra oficial em 1 clique
+curl -X POST "http://localhost:8010/api/audit/sample/lote_operacoes_2027.csv?ano=2027"
+
+# Enviar um arquivo XML, ZIP, CSV ou XLSX próprio
+curl -X POST http://localhost:8010/api/audit/upload \
+  -F "file=@samples/nfe_exemplo_55.xml" \
+  -F "ano=2027" \
+  -F "regime_padrao=regime_geral"</pre>
+        </div>
+
+        <div class="code-panel" id="tab-frontend">
+          <button class="copy-btn" data-copy="code-frontend" type="button">Copiar</button>
+          <pre id="code-frontend"># Em um terminal, inicie a API FastAPI na porta 8010
+.venv/Scripts/rfb-auditor serve --port 8010
+
+# Em outro terminal, inicie o Painel Executivo React + Vite + Tailwind + Recharts
+cd frontend
+npm install
+npm run dev
+# Acesse http://localhost:5173 (proxy automático /api -> http://localhost:8010)</pre>
+        </div>
+
+        <div class="code-panel" id="tab-docker">
+          <button class="copy-btn" data-copy="code-docker" type="button">Copiar</button>
+          <pre id="code-docker"># Stack completa (Backend FastAPI :8010 + Frontend React/Nginx :8088) em modo auto/sandbox
+docker compose up --build
+
+# Modo integrado com as 3 calculadoras oficiais RTC da Receita Federal
+RFB_MODE=live docker compose --profile rfb-official up --build</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-eyebrow">Perguntas Frequentes</div>
+        <h2 class="sec-title">Dúvidas sobre Reforma Tributária, Calculadora RTC e Auditoria em Lote</h2>
+
+        <details class="faq-item" open>
+          <summary>Preciso subir os containers Java/Go da Receita Federal para testar o auditor?</summary>
+          <p>Não. No modo padrão <code>RFB_MODE=auto</code>, o auditor tenta consultar a API oficial ou um Gateway (<code>RFB_GATEWAY_URL</code>) e, quando não disponíveis localmente, executa automaticamente o motor determinístico Sandbox compatível com EC 132/2023, LC 214/2025 e NT 2026.005 — sempre informando o motor ativo no cabeçalho <code>X-RFB-Engine-Mode</code>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Como são tratadas Cesta Básica, Educação, Saúde e Imposto Seletivo?</summary>
+          <p>A Cesta Básica Nacional (<code>cClassTrib 200003</code>, Anexo I da LC 214/2025) aplica redução de 100% em CBS e IBS. Serviços de Educação (<code>200028</code>), Saúde (<code>200029</code>), Dispositivos Médicos (<code>200030</code>) e Medicamentos (<code>200031</code>) recebem redução de 60%. Já o Imposto Seletivo (IS) entra em vigor a partir de 2027 e compõe a base de cálculo de CBS e IBS conforme o Art. 12, §1º, IV da LC 214/2025.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Como o auditor compara Regime Geral vs Simples Nacional na transição 2026–2033?</summary>
+          <p>Para cada ano de 2026 a 2033, o simulador calcula a carga no Regime Geral (IVA Dual não cumulativo), no Simples Nacional (DAS Integral por Anexo I–V com verificação do Fator R de 28% e sublimite estadual) e no Simples Híbrido (Art. 41 LC 214/2025, recolhendo IBS/CBS por fora para transferir crédito integral em operações B2B).</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Os arquivos XML e planilhas enviados ficam armazenados fora do meu servidor?</summary>
+          <p>Não. Todo o processamento ocorre localmente na sua infraestrutura (CLI, FastAPI local ou Docker), com parser XML seguro contra XXE (<code>resolve_entities=False</code>, <code>no_network=True</code>) e teto de proteção contra zip bombs.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Suíte Completa Receita Federal (4 Projetos) -->
+    <section id="suite">
+      <div class="container">
+        <div class="sec-eyebrow">Ecossistema Completo Open Source</div>
+        <h2 class="sec-title">Suíte Completa — Calculadora RTC da Receita Federal (4 Repositórios)</h2>
+        <p class="sec-sub">
+          Quatro projetos open source complementares em Português do Brasil construídos sobre os repositórios oficiais da <a href="https://github.com/ReceitaFederal" target="_blank" rel="noopener" style="color:var(--emerald-bright);text-decoration:underline;">Receita Federal do Brasil</a> (<code>calculadora-rtc-regime-regular</code>, <code>calculadora-rtc-simples-nacional</code> e <code>calculadora-rtc-gerador-danfse</code>).
+        </p>
+
+        <div class="grid-2">
+          <article class="suite-card">
+            <div>
+              <span class="tag">1 • API GATEWAY + SDK PYTHON/TS + CLI</span>
+              <h3>API Gateway e SDK — Calculadora RTC</h3>
+              <p>Gateway FastAPI unificado, SDK Python, SDK TypeScript e CLI integrando Regime Geral, Simples Nacional, Base Unificada, XML NT 2026.005, Dados Abertos e gerador DANFSe PDF.</p>
+            </div>
+            <div class="suite-links">
+              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/" target="_blank" rel="noopener">Página Oficial</a>
+              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div>
+              <span class="tag">2 • SERVIDOR MCP + COPILOTO IA</span>
+              <h3>Copiloto Fiscal MCP — Calculadora RTC</h3>
+              <p>Servidor oficial Model Context Protocol (FastMCP) com 10 ferramentas fiscais determinísticas (zero alucinação), recursos LC 214/2025 e chat copiloto para agentes de IA.</p>
+            </div>
+            <div class="suite-links">
+              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-copiloto-mcp/" target="_blank" rel="noopener">Página Oficial</a>
+              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-copiloto-mcp" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="suite-card current">
+            <div>
+              <span class="tag">3 • AUDITOR EM LOTE (VOCÊ ESTÁ AQUI)</span>
+              <h3>Auditor Fiscal em Lote — Simulador 2026–2033</h3>
+              <p>Processamento concorrente de XML (NF-e/NFC-e/NFS-e), ZIP, CSV e Excel, curva constitucional 2026–2033, detecção REG-*/VSN-*, painel React e relatórios executivos HTML/PDF/CSV.</p>
+            </div>
+            <div class="suite-links">
+              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/">Página Atual</a>
+              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div>
+              <span class="tag">4 • SIMULADOR WEB FULL-STACK</span>
+              <h3>Simulador Web — Calculadora RTC</h3>
+              <p>Aplicação visual interativa com 5 módulos: Comparador Regime Geral vs Simples Nacional, Base Unificada 2026–2033, Explorador de Dados Abertos, Estúdio XML e Gerador DANFSe PDF.</p>
+            </div>
+            <div class="suite-links">
+              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/" target="_blank" rel="noopener">Página Oficial</a>
+              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Auditor Fiscal em Lote da Calculadora RTC da Receita Federal</strong> • Licença MIT • Base normativa: EC 132/2023, LC 214/2025 e NT 2026.005.
+      </p>
+      <p>
+        Projeto comunitário open source compatível com os repositórios oficiais da
+        <a href="https://github.com/ReceitaFederal" target="_blank" rel="noopener">Receita Federal do Brasil</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.code-panel');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => b.classList.remove('active'));
+        panels.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const el = document.getElementById('tab-' + target);
+        if (el) el.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-copy');
+        const pre = document.getElementById(id);
+        if (!pre) return;
+        try {
+          await navigator.clipboard.writeText(pre.textContent || '');
+          const orig = btn.textContent;
+          btn.textContent = 'Copiado!';
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        } catch {
+          btn.textContent = 'Selecione o texto';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

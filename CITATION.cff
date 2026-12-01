@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Se você utilizar este software em estudos tributários, auditorias ou projetos técnicos, por favor cite-o utilizando os metadados abaixo."
+type: software
+title: "Auditor Fiscal em Lote da Calculadora RTC da Receita Federal — Simulador 2026–2033"
+abstract: "Auditor fiscal em lote para documentos XML (NF-e 55, NFC-e 65, NFS-e 91), ZIP, CSV e Excel (XLSX) com simulador financeiro da curva constitucional de transição tributária 2026–2033 (EC 132/2023, LC 214/2025 e NT 2026.005), motor híbrido compatível com as calculadoras RTC da Receita Federal, relatórios executivos HTML/PDF/CSV e painel React."
+authors:
+  - family-names: "Ferreira"
+    given-names: "Marlon"
+version: "1.0.0"
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote"
+url: "https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/"
+keywords:
+  - "receita-federal"
+  - "reforma-tributaria"
+  - "calculadora-rtc"
+  - "lc-214-2025"
+  - "nt-2026-005"
+  - "cbs"
+  - "ibs"
+  - "imposto-seletivo"
+  - "simples-nacional"
+  - "auditoria-fiscal"

@@ -1,31 +1,52 @@
-# Auditor Fiscal em Lote RFB RTC — Simulador da Reforma Tributária (2026–2033)
+# Auditor Fiscal em Lote da Calculadora RTC da Receita Federal — Simulador 2026–2033
 
-> **Auditoria fiscal em lote (NF-e 55, NFC-e 65, NFS-e 91, ZIP, CSV e XLSX) + Simulação Constitucional 2026–2033 (EC 132/2023, LC 214/2025 e NT 2026.005)** integrada às 3 calculadoras oficiais RTC da Receita Federal do Brasil.
+> **Auditoria fiscal em lote (XML NF-e 55, NFC-e 65, NFS-e 91, ZIP, CSV e Excel XLSX) e Simulador Financeiro da Reforma Tributária Brasileira (2026–2033 — EC 132/2023, LC 214/2025 e NT 2026.005)** compatível com as 3 calculadoras oficiais RTC da **Receita Federal do Brasil** para **CBS, IBS, Imposto Seletivo (IS), Simples Nacional e DANFSe**.
+
+[![Página Oficial (GitHub Pages)](https://img.shields.io/badge/Página_Oficial-GitHub_Pages-10b981?style=for-the-badge&logo=githubpages&logoColor=white)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/)
+[![Compatível Receita Federal](https://img.shields.io/badge/Receita_Federal-Calculadora_RTC-0ea5e9?style=for-the-badge)](https://github.com/ReceitaFederal)
+[![Base Legal](https://img.shields.io/badge/LC_214%2F2025-NT_2026.005-064e3b?style=for-the-badge)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/#transicao)
+[![Testes Automatizados](https://img.shields.io/badge/Pytest-25%2F25_Aprovados-10b981?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
+[![Licença MIT](https://img.shields.io/badge/Licença-MIT-334155?style=for-the-badge)](LICENSE)
+
+🌐 **Página Oficial (GitHub Pages):** [https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/)
 
 ---
 
 ## Visão Geral
 
-O **RFB RTC Batch Auditor** transforma lotes de documentos fiscais eletrônicos ou planilhas ERP em um diagnóstico executivo completo da transição para o **IVA Dual (CBS + IBS) e Imposto Seletivo (IS)**:
+O **Auditor Fiscal em Lote da Calculadora RTC da Receita Federal** transforma lotes de documentos fiscais eletrônicos ou planilhas ERP em um diagnóstico executivo completo da transição para o **IVA Dual (CBS + IBS) e Imposto Seletivo (IS)**:
 
 - **Ingestão Multiformato**:
-  - **XMLs fiscais brasileiros** (`lxml` com suporte a namespaces oficiais): NF-e (`55`), NFC-e (`65`), NFS-e Nacional (`91`) e pacotes `.zip` com dezenas ou milhares de XMLs.
+  - **XMLs fiscais brasileiros** (`lxml` com suporte a namespaces oficiais e proteção contra XXE): NF-e (`55`), NFC-e (`65`), NFS-e Nacional (`91`) e pacotes `.zip` com dezenas ou milhares de XMLs.
   - **Planilhas ERP**: `.csv` (detecção automática de encoding UTF-8/UTF-8-BOM/Latin-1 e delimitador `;`, `,`, `\t`, `|`) e `.xlsx` (`openpyxl`) com mapeamento flexível de colunas em PT-BR e nomes técnicos.
 - **Motor Híbrido `RFB_MODE=auto|live|sandbox`**:
-  - Integra-se diretamente aos endpoints oficiais de observabilidade das calculadoras RTC (`calculadora-rtc-regime-regular`, `calculadora-rtc-simples-nacional`, `calculadora-rtc-gerador-danfse`) ou a um Gateway unificado (`RFB_GATEWAY_URL`).
-  - Quando em modo `auto` (padrão) e os containers oficiais da RFB não estão ativos localmente, executa o motor determinístico **Sandbox LC 214/2025 & NT 2026.005** com as mesmas regras fiscais:
-    - Cesta Básica Nacional (`cClassTrib 200003`): redução de **100%**.
-    - Educação e Saúde (`200028`, `200029`, `200030`, `200031`): redução de **60%**.
-    - Imposto Seletivo (IS): vigência a partir de 2027, integrando a base de cálculo de CBS e IBS (**Art. 12, §1º, IV da LC 214/2025**).
-    - Validações oficiais `REG-*` (incluindo `REG-011` para incompatibilidade NCM/NBS × `cClassTrib`) e `VSN-*` (Simples Nacional: `VSN-001` `cAtivSN` inválido, `VSN-012` `CRT`, `VSN-024` Fator R < 28%, `VSN-031` sublimite) com **memória de cálculo** passo a passo e **plano de remediação**.
+  - Integra-se diretamente aos endpoints oficiais de observabilidade das calculadoras RTC (`calculadora-rtc-regime-regular`, `calculadora-rtc-simples-nacional`, `calculadora-rtc-gerador-danfse`) ou a uma API Gateway unificada (`RFB_GATEWAY_URL`).
+  - Quando em modo `auto` (padrão) e os serviços oficiais da RFB não estão ativos localmente, executa o motor determinístico **Sandbox LC 214/2025 & NT 2026.005** com as mesmas regras fiscais:
+    - **Cesta Básica Nacional** (`cClassTrib 200003`): redução de **100%** em CBS e IBS.
+    - **Educação e Saúde** (`200028`, `200029`, `200030`, `200031`): redução de **60%** em CBS e IBS.
+    - **Imposto Seletivo (IS)**: vigência a partir de 2027, integrando a base de cálculo de CBS e IBS (**Art. 12, §1º, IV da LC 214/2025**).
+    - **Validações oficiais `REG-*` e `VSN-*`**: inclui `REG-011` (incompatibilidade NCM/NBS × `cClassTrib`, como `02013000` + `200035`), `VSN-001` (`cAtivSN` inválido), `VSN-012` (`CRT`), `VSN-024` (Fator R < 28%) e `VSN-031` (sublimite), sempre com **memória de cálculo** auditável e **plano de remediação**.
 - **Curva Constitucional de Transição 2026–2033 (EC 132/2023 & LC 214/2025)**:
   - Calcula ano a ano carga legada residual (PIS/COFINS, ICMS/ISS), CBS, IBS (UF + Municipal), IS, compensação do ano-teste 2026, alíquota efetiva, delta financeiro vs legado e comparativo **Regime Geral vs Simples Nacional (DAS Integral e Simples Híbrido — Art. 41 LC 214/2025)**.
 - **Relatórios Executivos em 1 Clique**:
   - **HTML Executivo Autossuficiente** (tema dark-slate/emerald, gráficos Chart.js embutidos e tabela pesquisável/filtrável).
   - **PDF Executivo** (`fpdf2`, pronto para diretoria/CFO).
   - **CSV** (UTF-8 com BOM, compatível com Excel PT-BR) e **JSON** completo.
-- **Dashboard Executivo React + TypeScript**:
-  - Interface dark-slate/emerald com números tabulares, upload drag-and-drop, execução em 1 clique das 4 amostras oficiais, gráficos Recharts (Curva 2026–2033 e Top NCM/NBS), tabela filtrável (`Todos` / `Calculados` / `Inconsistências`) com `memoriaCalculo` expansível e download direto dos relatórios.
+- **Painel Executivo React + TypeScript**:
+  - Interface 100% em Português do Brasil com números tabulares, upload arrastar-e-soltar, execução em 1 clique das 4 amostras oficiais, gráficos Recharts (Curva 2026–2033 e Top NCM/NBS), tabela filtrável (`Todos` / `Calculados` / `Inconsistências`) com `memoriaCalculo` expansível e download direto dos relatórios.
+
+---
+
+## Ecossistema Completo — Suíte Receita Federal (4 Repositórios)
+
+Este projeto integra uma suíte open source de 4 repositórios em Português do Brasil construídos sobre os repositórios oficiais da **[Receita Federal do Brasil](https://github.com/ReceitaFederal)**:
+
+| # | Projeto | Repositório GitHub | Página Oficial (GitHub Pages) |
+| :-: | :--- | :--- | :--- |
+| **1** | **API Gateway + SDK Python/TS + CLI** | [receita-federal-calculadora-rtc-api-sdk](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk) | [Acessar Página Oficial](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/) |
+| **2** | **Copiloto Fiscal MCP (IA sem Alucinação)** | [receita-federal-calculadora-rtc-copiloto-mcp](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-copiloto-mcp) | [Acessar Página Oficial](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-copiloto-mcp/) |
+| **3** | **Auditor Fiscal em Lote & Simulador 2026–2033** *(este repo)* | [receita-federal-calculadora-rtc-auditor-lote](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote) | [Acessar Página Oficial](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/) |
+| **4** | **Simulador Web Full-Stack da Reforma Tributária** | [receita-federal-calculadora-rtc-simulador-web](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web) | [Acessar Página Oficial](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/) |
 
 ---
 
@@ -47,7 +68,7 @@ O **RFB RTC Batch Auditor** transforma lotes de documentos fiscais eletrônicos 
 ## Estrutura do Repositório
 
 ```text
-rfb-rtc-batch-auditor/
+receita-federal-calculadora-rtc-auditor-lote/
 ├── src/rfb_batch_auditor/
 │   ├── parsers/
 │   │   ├── xml_parser.py          # NF-e (55), NFC-e (65), NFS-e (91) via lxml + .zip
@@ -60,14 +81,16 @@ rfb-rtc-batch-auditor/
 │   │   ├── pdf_report.py          # Relatório executivo PDF via fpdf2
 │   │   └── csv_exporter.py        # Exportação CSV (UTF-8 BOM) e JSON
 │   ├── api.py                     # API REST FastAPI (porta 8010)
-│   └── cli.py                     # CLI Typer (`rfb-auditor run` / `rfb-auditor serve`)
+│   └── cli.py                     # CLI Typer (`rfb-auditor run` / `serve` / `samples`)
 ├── samples/
 │   ├── lote_operacoes_2027.csv    # 12 itens (6 setores + 2 erros: REG-011 e VSN-001)
 │   ├── lote_operacoes_2027.xlsx   # Equivalente Excel gerado via openpyxl
 │   ├── nfe_exemplo_55.xml         # NF-e 55 oficial com 4 itens <det>
 │   └── nfse_exemplo_91.xml        # NFS-e Nacional 91 (SPED) serviço SaaS
-├── frontend/                      # Dashboard React + Vite + TypeScript + Tailwind + Recharts
+├── frontend/                      # Painel React + Vite + TypeScript + Tailwind + Recharts
+├── docs/                          # Landing Page oficial (GitHub Pages: HTML, SVG, SEO, JSON-LD)
 ├── tests/                         # Suíte Pytest completa (25 testes: parsers, motor, curva, relatórios, API, CLI)
+├── .github/workflows/ci.yml       # Integração Contínua (Pytest, Ruff e Build React)
 ├── Dockerfile.backend
 ├── Dockerfile.frontend
 └── docker-compose.yml             # Stack completa + perfil opcional --profile rfb-official
@@ -84,8 +107,9 @@ rfb-rtc-batch-auditor/
 uv venv .venv
 uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
 
-# Executar a suíte de testes
+# Executar a suíte de 25 testes automatizados e verificação Ruff
 .venv\Scripts\pytest -v
+.venv\Scripts\ruff check src tests
 
 # Iniciar a API FastAPI (porta 8010)
 .venv\Scripts\rfb-auditor serve --port 8010
@@ -97,11 +121,11 @@ uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
 # Auditar um arquivo CSV, XLSX, XML, ZIP ou diretório inteiro e gerar HTML + PDF + CSV + JSON
 .venv\Scripts\rfb-auditor run samples\lote_operacoes_2027.csv --ano 2027 --out-dir reports --format all
 
-# Listar amostras disponíveis
+# Listar amostras fiscais disponíveis
 .venv\Scripts\rfb-auditor samples
 ```
 
-### 3. Frontend Executivo (React + Vite + Tailwind)
+### 3. Painel Executivo Frontend (React + Vite + Tailwind)
 
 ```powershell
 cd frontend
@@ -141,7 +165,7 @@ docker compose up --build
 RFB_MODE=live docker compose --profile rfb-official up --build
 ```
 
-- **Dashboard Web**: `http://localhost:8088`
+- **Painel Web**: `http://localhost:8088`
 - **API FastAPI / Swagger**: `http://localhost:8010/docs`
 
 ---
@@ -151,7 +175,7 @@ RFB_MODE=live docker compose --profile rfb-official up --build
 Copie `.env.example` para `.env` e ajuste conforme seu ambiente:
 
 - `RFB_MODE`: `auto` (padrão), `live` ou `sandbox`
-- `RFB_GATEWAY_URL`: URL opcional do gateway unificado (ex: `http://localhost:8000`)
+- `RFB_GATEWAY_URL`: URL opcional da API Gateway unificada (ex.: `http://localhost:8000`)
 - `RFB_REGIME_REGULAR_URL`: padrão `http://localhost:8080/api/calculadora`
 - `RFB_SIMPLES_NACIONAL_URL`: padrão `http://localhost:8082/api`
 - `RFB_DANFSE_URL`: padrão `http://localhost:8081`
@@ -159,6 +183,21 @@ Copie `.env.example` para `.env` e ajuste conforme seu ambiente:
 
 ---
 
-## Licença
+## Palavras-chave & Compatibilidade Oficial
 
-Distribuído sob licença **MIT**. Consulte [LICENSE](LICENSE) para detalhes.
+Compatível com os contratos e conceitos dos 3 repositórios oficiais publicados pela **[Receita Federal do Brasil](https://github.com/ReceitaFederal)**:
+
+- `calculadora-rtc-regime-regular` (Regime Geral — CBS, IBS UF, IBS Municipal, Imposto Seletivo e `REG-*`)
+- `calculadora-rtc-simples-nacional` (Simples Nacional assistido e não-assistido, Anexos I–V, Fator R e `VSN-*`)
+- `calculadora-rtc-gerador-danfse` (NFS-e Nacional padrão SPED e DANFSe)
+
+**Termos de referência:** `Receita Federal`, `Calculadora RTC`, `Reforma Tributária`, `EC 132/2023`, `LC 214/2025`, `NT 2026.005`, `CBS`, `IBS`, `Imposto Seletivo`, `Simples Nacional`, `DANFSe`, `NF-e`, `NFC-e`, `NFS-e`, `Auditoria Fiscal em Lote`, `XML`, `CSV`, `Excel`, `FastAPI`, `React`.
+
+---
+
+## Contribuição, Segurança e Licença
+
+- Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para diretrizes de contribuição.
+- Consulte [SECURITY.md](SECURITY.md) para reporte responsável de vulnerabilidades.
+- Metadados de citação acadêmica/técnica disponíveis em [CITATION.cff](CITATION.cff).
+- Distribuído sob licença **MIT** — veja [LICENSE](LICENSE).
