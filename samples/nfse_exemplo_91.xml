@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFSe xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00">
+  <infNFSe Id="NFS3550308221234567800019500000000009027031234567890">
+    <xLocEmi>Sao Paulo</xLocEmi>
+    <xLocPrestacao>Sao Paulo</xLocPrestacao>
+    <nNFSe>9027</nNFSe>
+    <cLocIncid>3550308</cLocIncid>
+    <xLocIncid>Sao Paulo</xLocIncid>
+    <xTribNac>Licenciamento ou cessao de direito de uso de programas de computacao</xTribNac>
+    <verAplic>SefinNacional_1.0.0</verAplic>
+    <ambGer>2</ambGer>
+    <tpEmis>1</tpEmis>
+    <cStat>100</cStat>
+    <dhProc>2027-04-10T10:15:00-03:00</dhProc>
+    <valores>
+      <vBC>98500.00</vBC>
+      <pAliqAplic>5.00</pAliqAplic>
+      <vISSQN>4925.00</vISSQN>
+      <vLiq>98500.00</vLiq>
+    </valores>
+    <DPS versao="1.00">
+      <infDPS Id="DPS355030821234567800019500001000000000009027">
+        <tpAmb>2</tpAmb>
+        <dhEmi>2027-04-10T10:14:22-03:00</dhEmi>
+        <verAplic>ERP-Fiscal-2027</verAplic>
+        <serie>1</serie>
+        <nDPS>9027</nDPS>
+        <dCompet>2027-04-10</dCompet>
+        <tpEmit>1</tpEmit>
+        <cLocEmi>3550308</cLocEmi>
+        <prest>
+          <CNPJ>22334455000188</CNPJ>
+          <xNome>NUVEM FISCAL TECNOLOGIA SA</xNome>
+          <enderNac>
+            <cMun>3550308</cMun>
+            <UF>SP</UF>
+          </enderNac>
+          <regTrib>
+            <opSimpNac>1</opSimpNac>
+            <regEspTrib>0</regEspTrib>
+          </regTrib>
+        </prest>
+        <toma>
+          <CNPJ>33445566000177</CNPJ>
+          <xNome>HOLDING INDUSTRIAL BRASIL SA</xNome>
+        </toma>
+        <serv>
+          <locPrest>
+            <cLocPrestacao>3550308</cLocPrestacao>
+          </locPrest>
+          <cServ>
+            <cTribNac>010501</cTribNac>
+            <xDescServ>Licenciamento Corporativo de Plataforma SaaS Analytics e Automacao Fiscal (Plano Enterprise)</xDescServ>
+            <cNBS>115021000</cNBS>
+          </cServ>
+        </serv>
+        <valores>
+          <vServPrest>
+            <vServ>98500.00</vServ>
+          </vServPrest>
+          <trib>
+            <tribMun>
+              <tribISSQN>1</tribISSQN>
+              <pAliq>5.00</pAliq>
+            </tribMun>
+            <IBSCBS>
+              <CST>000</CST>
+              <cClassTrib>000001</cClassTrib>
+            </IBSCBS>
+          </trib>
+        </valores>
+      </infDPS>
+    </DPS>
+  </infNFSe>
+</NFSe>

@@ -1,0 +1,13 @@
+documento;tipo_documento;numero_item;descricao;setor;natureza;ncm;nbs;cst;cClassTrib;base_calculo;quantidade;unidade;uf;municipio;imposto_seletivo;aliquota_is;regime;crt;cAtivSN;fator_r;aliquota_pis_cofins;aliquota_icms_iss
+NF-2027-0001;55;1;Arroz Branco Tipo 1 Pacote 5kg;Cesta Básica;bem;10063021;;200;200003;48500.00;1500;PCT;SP;3550308;false;;regime_geral;3;;;0.00;7.00
+NF-2027-0002;55;1;Feijão Carioca Tipo 1 Fardo 10kg;Cesta Básica;bem;07133399;;200;200003;31200.00;650;FD;MG;3106200;false;;regime_geral;3;;;0.00;7.00
+NF-2027-0003;55;1;Cerveja Pilsen Lata 350ml Pack 12un;Bebidas / Seletivo;bem;22030000;;000;000001;62000.00;1800;CX;SP;3550308;true;14.0;regime_geral;3;;;9.25;20.00
+NF-2027-0004;55;1;Refrigerante Cola Açucarado PET 2L;Bebidas / Seletivo;bem;22021000;;000;000001;28400.00;3200;UN;RJ;3304557;true;12.0;regime_geral;3;;;9.25;20.00
+NFSe-2027-0101;91;1;Mensalidade Ensino Superior Engenharia de Dados;Educação;servico;;122011200;200;200028;85000.00;1;SV;SP;3550308;false;;regime_geral;3;;;3.65;5.00
+NFSe-2027-0102;91;1;Licenciamento Plataforma SaaS Cloud ERP Enterprise;Software / TI;servico;;115021000;000;000001;145000.00;1;SV;SP;3550308;false;;regime_geral;3;;;3.65;5.00
+NFSe-2027-0103;91;1;Consultoria Especializada em Engenharia de Dados;Software / TI;servico;;115011000;000;000001;42000.00;1;SV;PR;4106902;false;;simples_nacional;1;0301;24.5;3.65;5.00
+NF-2027-0005;55;1;Centro de Usinagem Industrial CNC 5 Eixos;Indústria;bem;84571000;;000;000001;210000.00;1;UN;SC;4209102;false;;regime_geral;3;;;9.25;18.00
+NF-2027-0006;55;1;Bobina de Aço Carbono Laminado a Frio;Indústria;bem;72083910;;000;000001;118000.00;22;TON;MG;3106200;false;;regime_geral;3;;;9.25;18.00
+NFSe-2027-0104;91;1;Serviços de Diagnóstico por Imagem e Exames Clínicos;Saúde;servico;;123011100;200;200029;76000.00;1;SV;SP;3550308;false;;regime_geral;3;;;3.65;5.00
+NF-2027-0007;55;1;Carne Bovina Desossada Resfriada (Erro REG-011);Agroindústria;bem;02013000;;200;200035;54000.00;1200;KG;MT;5103403;false;;regime_geral;3;;;0.00;7.00
+NFSe-2027-0105;91;1;Suporte Técnico Cloud 24x7 (Erro cAtivSN Inválido);Software / TI;servico;;115022000;000;000001;19500.00;1;SV;SP;3550308;false;;simples_nacional;1;9999;;3.65;5.00
