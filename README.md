@@ -10,7 +10,7 @@
 
 ## Prévia
 
-[![Prévia da landing page](docs/1-landing.png)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/)
+[![Prévia da landing page](docs/6-landing.png)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/)
 
 🌐 **Página Oficial (GitHub Pages):** [https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/)
 
