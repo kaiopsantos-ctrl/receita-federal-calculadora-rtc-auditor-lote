@@ -4,7 +4,7 @@ Agradecemos seu interesse em contribuir para a melhoria da auditoria fiscal em l
 
 ## Fluxo de Contribuição
 
-1. Faça um *fork* deste repositório (`marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote`).
+1. Faça um *fork* deste repositório (`marlon-agents/receita-federal-calculadora-rtc-auditor-lote`).
 2. Crie uma branch descritiva a partir de `main`:
    ```bash
    git checkout -b feat/nova-regra-validacao-lc214
