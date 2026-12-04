@@ -2,19 +2,19 @@
 
 > **Auditoria fiscal em lote (XML NF-e 55, NFC-e 65, NFS-e 91, ZIP, CSV e Excel XLSX) e Simulador Financeiro da Reforma Tributária Brasileira (2026–2033 — EC 132/2023, LC 214/2025 e NT 2026.005)** compatível com as 3 calculadoras oficiais RTC da **Receita Federal do Brasil** para **CBS, IBS, Imposto Seletivo (IS), Simples Nacional e DANFSe**.
 
-[![Página (GitHub Pages)](https://img.shields.io/badge/Página-GitHub_Pages-10b981?style=for-the-badge&logo=githubpages&logoColor=white)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/)
+[![Página (GitHub Pages)](https://img.shields.io/badge/Página-GitHub_Pages-10b981?style=for-the-badge&logo=githubpages&logoColor=white)](https://marlon-agents.github.io/receita-federal-calculadora-rtc-auditor-lote/)
 [![Compatível Receita Federal](https://img.shields.io/badge/Receita_Federal-Calculadora_RTC-0ea5e9?style=for-the-badge)](https://github.com/ReceitaFederal)
-[![Base Legal](https://img.shields.io/badge/LC_214%2F2025-NT_2026.005-064e3b?style=for-the-badge)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/#transicao)
+[![Base Legal](https://img.shields.io/badge/LC_214%2F2025-NT_2026.005-064e3b?style=for-the-badge)](https://marlon-agents.github.io/receita-federal-calculadora-rtc-auditor-lote/#transicao)
 [![Testes Automatizados](https://img.shields.io/badge/Pytest-25%2F25_Aprovados-10b981?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
 [![Licença MIT](https://img.shields.io/badge/Licença-MIT-334155?style=for-the-badge)](LICENSE)
 
 ## Prévia
 
-[![Prévia da landing page](docs/6-landing.png)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/)
+[![Prévia da landing page](docs/6-landing.png)](https://marlon-agents.github.io/receita-federal-calculadora-rtc-auditor-lote/)
 
 > **Projeto open source independente (MIT), sem vínculo com a Receita Federal.** Usa as calculadoras abertas da Receita e não substitui consultoria tributária.
 
-🌐 **Página (GitHub Pages):** [https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/)
+🌐 **Página (GitHub Pages):** [https://marlon-agents.github.io/receita-federal-calculadora-rtc-auditor-lote/](https://marlon-agents.github.io/receita-federal-calculadora-rtc-auditor-lote/)
 
 ---
 
@@ -49,10 +49,10 @@ Este projeto integra uma suíte open source de 4 repositórios em Português do 
 
 | # | Projeto | Repositório GitHub | Página (GitHub Pages) |
 | :-: | :--- | :--- | :--- |
-| **1** | **API Gateway + SDK Python/TS + CLI** | [receita-federal-calculadora-rtc-api-sdk](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/) |
-| **2** | **Copiloto Fiscal MCP (IA sem Alucinação)** | [receita-federal-calculadora-rtc-copiloto-mcp](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-copiloto-mcp) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-copiloto-mcp/) |
-| **3** | **Auditor Fiscal em Lote & Simulador 2026–2033** *(este repo)* | [receita-federal-calculadora-rtc-auditor-lote](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/) |
-| **4** | **Simulador Web Full-Stack da Reforma Tributária** | [receita-federal-calculadora-rtc-simulador-web](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/) |
+| **1** | **API Gateway + SDK Python/TS + CLI** | [receita-federal-calculadora-rtc-api-sdk](https://github.com/marlon-agents/receita-federal-calculadora-rtc-api-sdk) | [Acessar Página](https://marlon-agents.github.io/receita-federal-calculadora-rtc-api-sdk/) |
+| **2** | **Copiloto Fiscal MCP (IA sem Alucinação)** | [receita-federal-calculadora-rtc-copiloto-mcp](https://github.com/marlon-agents/receita-federal-calculadora-rtc-copiloto-mcp) | [Acessar Página](https://marlon-agents.github.io/receita-federal-calculadora-rtc-copiloto-mcp/) |
+| **3** | **Auditor Fiscal em Lote & Simulador 2026–2033** *(este repo)* | [receita-federal-calculadora-rtc-auditor-lote](https://github.com/marlon-agents/receita-federal-calculadora-rtc-auditor-lote) | [Acessar Página](https://marlon-agents.github.io/receita-federal-calculadora-rtc-auditor-lote/) |
+| **4** | **Simulador Web Full-Stack da Reforma Tributária** | [receita-federal-calculadora-rtc-simulador-web](https://github.com/marlon-agents/receita-federal-calculadora-rtc-simulador-web) | [Acessar Página](https://marlon-agents.github.io/receita-federal-calculadora-rtc-simulador-web/) |
 
 ---
 

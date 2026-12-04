@@ -129,7 +129,7 @@
   <line x1="64" y1="536" x2="1136" y2="536" stroke="#0F172A" stroke-width="1" />
   <line x1="64" y1="540" x2="1136" y2="540" stroke="#0F172A" stroke-width="1" />
   <text x="64" y="568" fill="#475569" font-family="IBM Plex Mono, Consolas, monospace" font-size="14">
-    github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote
+    github.com/marlon-agents/receita-federal-calculadora-rtc-auditor-lote
   </text>
   <text x="1136" y="568" text-anchor="end" fill="#0F172A" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="700">
     FastAPI • React • HTML/PDF/CSV • 25 Testes

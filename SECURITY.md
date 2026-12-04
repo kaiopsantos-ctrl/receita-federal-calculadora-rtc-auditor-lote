@@ -11,7 +11,7 @@
 Se você identificar uma vulnerabilidade de segurança neste repositório (por exemplo, falhas em parsing XML/ZIP, XSS em relatórios HTML, exposição de credenciais ou controle de acesso na API), **não abra uma issue pública**.
 
 Envie um relato privado através da aba **Security > Advisories > Report a vulnerability** no GitHub:
-`https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote/security/advisories/new`
+`https://github.com/marlon-agents/receita-federal-calculadora-rtc-auditor-lote/security/advisories/new`
 
 Inclua, sempre que possível:
 - Descrição clara do vetor de ataque e impacto estimado.
