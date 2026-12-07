@@ -1,8 +1,8 @@
-# Tissify — Base de conhecimento extraída de 9 repositórios
+# Tissify — Base de conhecimento extraída de 10 repositórios
 
-Versão 2 · 07/12/2026 · uso interno (v2 inclui o repositório Faturamento e o modelo de cadastro por convênio)
+Versão 2 · 07/12/2026 · uso interno (v3: inclui Faturamento, cadastro por convênio e rotina diária do Brasíndice)
 
-Este é o arquivo para anexar ao projeto. Ele junta tudo o que vale aproveitar de 9 repositórios do GitHub: código, regras, tabelas, processos, textos, ideias e erros a evitar. Foi filtrado pela realidade da Tissify: um serviço (não um software) de faturamento e recurso de glosa para clínicas de imagem e laboratórios do Paraná.
+Este é o arquivo para anexar ao projeto. Ele junta tudo o que vale aproveitar de 10 repositórios do GitHub: código, regras, tabelas, processos, textos, ideias e erros a evitar. Foi filtrado pela realidade da Tissify: um serviço (não um software) de faturamento e recurso de glosa para clínicas de imagem e laboratórios do Paraná.
 
 Arquivos que acompanham este documento (pasta `tissify-kb/`):
 
@@ -13,13 +13,14 @@ Arquivos que acompanham este documento (pasta `tissify-kb/`):
 | `codigo/tissify_tiss.py` | Código de referência reescrito do zero e testado: leitura segura, dinheiro em centavos, hash, XSD, demonstrativo, checagens e prioridade |
 | `skills/` e `*.zip` | 3 skills prontas para instalar no Claude (seção 10) |
 | `memoria/` | Memórias no formato do Claude Code (MEMORY.md + 3 arquivos) |
+| `codigo/brasindice_diario.py` | Rotina diária do Brasíndice: importa cada edição nova, guarda o histórico, mostra o que mudou e calcula o valor esperado na data do atendimento (seção 14) |
 | `modelo_cadastro_convenio.csv` | Modelo de cadastro de regras por convênio para imagem e laboratório: 35 campos, cada um com o motivo de existir (seção 13) |
 
 ---
 
 ## 0. Resumo em 10 linhas
 
-1. **Nenhum dos 9 repositórios é um motor confiável para usar como está.** Quatro são protótipos gerados por IA, com números inventados ou bugs graves. Aproveite ideias e trechos, não os sistemas.
+1. **Nenhum dos 10 repositórios é um motor confiável para usar como está.** Quatro são protótipos gerados por IA, com números inventados ou bugs graves. Aproveite ideias e trechos, não os sistemas.
 2. **O ativo mais valioso é a Tabela 38 (motivos de glosa).** Juntei duas versões em um CSV de 611 códigos. Ainda assim, **confira contra o pacote oficial da ANS** antes de usar com cliente.
 3. **O segundo ativo mais valioso é o hash do epílogo e o XML de recurso de glosa.** Os dois repositórios que calculam o hash **divergem na codificação**. Só um lote aceito por uma operadora real diz qual está certo (seção 4.3).
 4. **Nenhum repositório valida o XML contra o XSD oficial, exceto o gerador-de-recurso.** Esse é exatamente o diferencial nº 4 da Tissify. O código está em `tissify_tiss.validar_xsd`.
@@ -44,9 +45,10 @@ Arquivos que acompanham este documento (pasta `tissify-kb/`):
 | **auditaglosa** | Next.js que lê um CSV de glosas e vende o "ofício de recurso" via Stripe | Protótipo; 7 de 8 códigos de glosa errados; paywall burlável | Nenhuma | **Baixo**: só a ideia de "valor recuperável" e o alerta do que não fazer |
 | **ValidadorDeTISS** | Flask + OCR (Tesseract) que "valida" foto de guia contra um manual em PDF | Brinquedo: regras genéricas por regex | Nenhuma | **Baixo**: só o manual de preenchimento da Unimed Sobral (2014, TISS 3.02) como exemplo de checklist por operadora |
 | **Faturamento** | Script de terminal (Python, ~200 linhas) para cadastrar as regras contratuais de cada convênio em JSON | Exercício de iniciante; sem testes | Nenhuma | **Médio pela ideia**: cadastro de regras por convênio. Código descartável |
+| **LoadCenter_LC-download-site** | Só o site de venda do Load Center (programa Windows pago que baixa edições do portal Brasíndice com login automático) | O código do robô não está no repositório | Proprietária: proíbe engenharia reversa e redistribuição | **Só a ideia**: login com sessão, download por edição, uma pasta por edição |
 | **receita-federal-calculadora-rtc-auditor-lote** | Auditoria tributária (CBS/IBS) de NF-e e NFS-e em lote | Organizado, 25 testes; motor fiscal com alíquotas fixas | MIT | **Médio** como arquitetura: formato do apontamento, agrupamento, relatórios |
 
-Autores: os 8 repositórios de faturamento e glosa são forks de terceiros (Peter Pedro, Rapha Bott, Mateus Fantazzini, Davi Ribeiro, Leandro César/Syneri, João Eduardo Sens/Sens Labs e outros). **Syneri e Sens Labs são possíveis concorrentes** da área de saúde e IA.
+Autores: os 8 repositórios de faturamento e glosa são forks de terceiros (Peter Pedro, Rapha Bott, Mateus Fantazzini, Davi Ribeiro, Ismael Brito, Leandro César/Syneri, João Eduardo Sens/Sens Labs e outros). **Syneri e Sens Labs são possíveis concorrentes** da área de saúde e IA.
 
 ---
 
@@ -489,13 +491,14 @@ Elas funcionam junto com as skills que você já tem (`tissify-copy` e `tissify-
 4. [ ] Preencher `modelo_cadastro_convenio.csv` para cada convênio da ND/Artro, com a cláusula de cada regra (seção 13).
 5. [ ] Montar o checklist pré-envio por convênio (seção 8, item 2).
 6. [ ] Definir o modelo do diagnóstico de faturamento com os blocos da seção 8, item 1.
-7. [ ] Avaliar o Raio-X do PDA 057 para o PR como conteúdo de prospecção.
+7. [ ] Brasíndice: confirmar no contrato da assinatura se o download automatizado e o uso para conferir guias de clientes são permitidos; depois rodar `brasindice_diario.py inspecionar` na primeira edição real (seção 14).
+8. [ ] Avaliar o Raio-X do PDA 057 para o PR como conteúdo de prospecção.
 
 ---
 
 ## 13. Repositório Faturamento — cadastro de regras por convênio
 
-**O que é.** É um script de terminal (`Codigo.py`, cerca de 200 linhas, autor Davi Ribeiro, 11/2026, sem licença). Ele cadastra, consulta e altera, por convênio:
+**O que é.** É um script de terminal (`Codigo.py`, cerca de 200 linhas, autor Davi Ribeiro, Ismael Brito, 11/2026, sem licença). Ele cadastra, consulta e altera, por convênio:
 - a tabela de honorários;
 - as tabelas de medicamentos e de materiais;
 - limites diários de fisioterapia e fonoaudiologia.
@@ -531,3 +534,44 @@ Regras para usar o modelo:
 - **Nunca sobrescreva: feche a vigência** e crie uma linha nova. O valor certo é o vigente **na data do atendimento**.
 - Comece pelos convênios que mais pesam em valor na ND e na Artro.
 - O modelo também é argumento de venda: "suas regras de convênio ficam documentadas e não saem da clínica junto com a faturista".
+
+---
+
+## 14. Brasíndice atualizado todo dia (repositório LoadCenter + `brasindice_diario.py`)
+
+**Premissa corrigida.** O Brasíndice não muda todo dia: sai por **edição**, cada uma com número e data. Uma rotina diária serve para:
+- verificar todo dia se chegou edição nova;
+- importar sem demora quando chegar;
+- avisar quando passar tempo demais sem edição nova.
+
+O que importa para conferir guia é o **preço vigente na data do atendimento**, não o "de hoje".
+
+**O repositório LoadCenter.** Tem só o site de venda (HTML) e um agendamento que mantém o banco do site ativo. O programa (Windows, Edge, Selenium, R$ 49,90/mês) é de terceiro, com licença que proíbe engenharia reversa e redistribuição. Nada dele foi copiado. Foi aproveitada só a ideia: login automático com sessão temporária, download por número de edição e uma pasta por edição.
+
+**O que o `brasindice_diario.py` faz** (testado com duas edições fictícias, arquivo em CP1252 e números no formato brasileiro):
+
+| Função | Detalhe |
+|---|---|
+| Fonte "pasta" (padrão) | Importa o que cair na pasta de entrada (CSV, TXT, XLSX ou ZIP). O nome precisa ter número e data, como `ed1247_2026-12-01.csv` |
+| Fonte "portal" (opcional) | Login e download com Playwright. Os seletores são gravados por você com `playwright codegen`; as credenciais ficam só em variáveis de ambiente; a sessão fica só na memória |
+| Leitura | Reconhece colunas por sinônimo (PMC, PF, EAN, TUSS, laboratório, apresentação...), aceita mapeamento manual, largura fixa e centavos implícitos |
+| Histórico | SQLite com uma linha por edição. **Nunca sobrescreve.** Reimportar o mesmo arquivo é ignorado (SHA-256) |
+| Relatório de mudanças | CSV por edição: preços alterados (com %), itens novos e removidos. Serve para avisar a clínica quando o contraste mudou de preço |
+| `esperado` | Preço da edição vigente na data × (1 + ajuste do convênio) × quantidade. Exemplo testado: PMC R$ 150,00, ajuste −15%, resulta em R$ 127,50 |
+| `status` | Última edição e alerta de atraso: código de saída 2 se passar de `alerta_dias_sem_edicao` |
+
+**Agendamento:** cron (Linux/macOS) ou Agendador de Tarefas (Windows) às 07:10. Os comandos estão no topo do arquivo. **Não use GitHub Actions em repositório público**: a tabela ficaria exposta.
+
+**Ligação com o resto da base:**
+- o ajuste por convênio ("Brasíndice PMC −15%") vem do `modelo_cadastro_convenio.csv` (campo `tabela_medicamentos`);
+- o valor esperado alimenta a checagem de **subpagamento silencioso** (seção 5.1) para contraste e medicamento (`codigoTabela` 20).
+
+**Cuidados antes de ligar:**
+1. **Contrato da assinatura.** O Brasíndice é conteúdo licenciado. Confirme por escrito se o contrato permite:
+   - download automatizado (modo portal);
+   - uso dos preços para conferir guias de clínicas clientes.
+
+   Se a licença for por estação ou por empresa, talvez cada clínica precise da própria assinatura.
+2. **Coluna certa.** Quando o arquivo traz preço por alíquota de ICMS, aponte a coluna da alíquota usada no Paraná (confirme com o contador) e o tipo de preço que o contrato manda usar (PMC ou PF).
+3. **Primeira edição real.** Rode `inspecionar`, confira as colunas reconhecidas e ajuste o `brasindice_config.json`. Sem coluna de preço reconhecida, a importação para com erro, de propósito.
+4. **Alternativa pública para medicamentos:** a tabela CMED da Anvisa (preço máximo). Não substitui o Brasíndice quando o contrato cita Brasíndice; serve como teto de referência.
