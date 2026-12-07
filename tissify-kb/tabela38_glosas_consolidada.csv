@@ -1,0 +1,612 @@
+codigo,descricao,descricao_alternativa,categoria,observacao_acao,fonte
+1001,Número da carteira inválido,,Beneficiário,Verificar dados cadastrais do beneficiário junto à operadora.,ambas
+1002,Número do cartão nacional de saúde inválido,,Beneficiário,Conferir número do CNS no cadastro.,ambas
+1003,A admissão do beneficiário no prestador ocorreu antes da inclusão do beneficiário na operadora,,Beneficiário,Confirmar data de inclusão do beneficiário.,ambas
+1004,Solicitação anterior à inclusão do beneficiário,,Beneficiário,Confirmar data de inclusão do beneficiário.,ambas
+1005,Atendimento anterior à inclusão do beneficiário,,Beneficiário,Confirmar data de inclusão do beneficiário.,ambas
+1006,Atendimento após o desligamento do beneficiário,,Beneficiário,Confirmar data de desligamento.,ambas
+1007,Atendimento dentro da carência do beneficiário,,Beneficiário,Consultar contrato para verificar carência.,ambas
+1008,Assinatura divergente,,Beneficiário,Conferir assinatura do beneficiário na guia.,ambas
+1009,Beneficiário com pagamento em aberto,,Beneficiário,Verificar situação financeira do beneficiário junto à operadora.,ambas
+1010,Assinatura do titular / responsável inexistente,,Beneficiário,Verificar se a guia está assinada.,ambas
+1011,Identificação do beneficiário não consistente,,Beneficiário,Revisar todos os dados de identificação na guia.,ambas
+1012,Serviço profissional hospitalar não é coberto pelo plano do beneficiário,,Beneficiário,Verificar cobertura do serviço no contrato.,ambas
+1013,Cadastro do beneficiário com problemas,,Beneficiário,Solicitar atualização cadastral à operadora.,ambas
+1014,Beneficiário com data de exclusão,,Beneficiário,Verificar data de exclusão.,ambas
+1015,Idade do beneficiário acima idade limite,,Beneficiário,Verificar limite de idade do plano.,ambas
+1016,Beneficiário com atendimento suspenso,,Beneficiário,Verificar motivo da suspensão.,ambas
+1017,Data validade da carteira vencida,,Beneficiário,Solicitar renovação da carteira.,ambas
+1018,Empresa do beneficiário suspensa / excluída,,Beneficiário,Verificar situação da empresa contratante.,ambas
+1019,Família do beneficiário com atendimento suspenso,,Beneficiário,Verificar situação do grupo familiar.,ambas
+1020,Via de cartão do beneficiário cancelada,,Beneficiário,Verificar cancelamento da via.,ambas
+1021,Via de cartão do beneficiário não liberada,,Beneficiário,Verificar liberação da via.,ambas
+1022,Via de cartão do beneficiário não compatível,,Beneficiário,Conferir compatibilidade da via.,ambas
+1023,Nome do titular inválido,,Beneficiário,Conferir nome do titular.,ambas
+1024,Plano não existente,,Beneficiário,Verificar se o plano está ativo.,ambas
+1025,Beneficiário não possui cobertura para assistência odontológica,,Beneficiário,Verificar contratação odontológica.,ambas
+1101,Quantidade de guias informadas no protocolo diferente das cadastradas,,Protocolo,Conferir quantidade de guias enviadas x cadastradas.,ambas
+1102,Protocolo é de re-apresentação,,Protocolo,Verificar se já houve envio anterior do mesmo protocolo.,ambas
+1103,Protocolo não é de reapresentação,,Protocolo,Verificar se a cobrança se trata de reapresentação.,ambas
+1104,Valor total do protocolo diferente do valor total das guias,,Protocolo,Conferir valores do protocolo.,ambas
+1201,Atendimento fora da vigência do contrato com o credenciado,,Prestador,Consultar vigência do contrato do prestador.,ambas
+1202,Número do cnes inválido,,Prestador,Conferir número do CNES do prestador.,ambas
+1203,Código prestador inválido,,Prestador,Conferir código do prestador junto à operadora.,ambas
+1204,Admissão anterior à inclusão do credenciado na rede,,Prestador,Confirmar data de inclusão do credenciado.,ambas
+1205,Admissão após o desligamento do credenciado da rede,,Prestador,Confirmar data de desligamento do credenciado.,ambas
+1206,CPF / CNPJ inválido,,Prestador,Conferir CPF ou CNPJ do prestador.,ambas
+1207,Credenciado não pertence à rede credenciada,,Prestador,Verificar credenciamento do prestador.,ambas
+1208,Solicitação anterior à inclusão do credenciado,,Prestador,Confirmar data de inclusão.,ambas
+1209,Solicitação após o desligamento do credenciado,,Prestador,Confirmar data de desligamento.,ambas
+1210,Solicitante credenciado não cadastrado,,Prestador,Verificar cadastro do solicitante.,ambas
+1211,Assinatura / carimbo do credenciado inexistente,,Prestador,Colher assinatura e carimbo.,ambas
+1212,Atendimento / referência fora da vigência do contrato do prestador,,Prestador,Consultar vigência contratual.,ambas
+1213,CBO (especialidade) inválido,,Prestador,Conferir CBO do profissional executante.,ambas
+1214,Credenciado não habilitado a realizar o procedimento,,Prestador,Verificar habilitação do prestador.,ambas
+1215,Credenciado fora da abrangência geográfica do plano,,Prestador,Verificar abrangência do plano.,ambas
+1216,Especialidade não cadastrada,,Prestador,Verificar cadastro da especialidade.,ambas
+1217,Especialidade não cadastrada para o prestador,,Prestador,Verificar cadastro da especialidade para o prestador.,ambas
+1218,Código de prestador incompativel com procedimento / exame cobrado,Código de prestador incompatível com procedimento / exame cobrado.,Prestador,Conferir compatibilidade prestador x procedimento.,DIVERGENTE
+1301,Tipo guia inválido,,Guia,"Conferir tipo de guia utilizado (consulta, SP/SADT, etc.).",ambas
+1302,Código tipo guia principal e número guias incompatíveis,,Guia,Verificar compatibilidade entre guia principal e demais.,ambas
+1303,Não existe o número guia principal informado,,Guia,Verificar numeração da guia principal.,ambas
+1304,Cobrança em guia indevida,,Guia,Verificar se a guia correta foi utilizada.,ambas
+1305,Item pago em outra guia,,Guia,Verificar duplicidade entre guias.,ambas
+1306,Não existe número guia principal e/ou código guia principal,,Guia,Informar guia principal.,ambas
+1307,Número da guia inválido,,Guia,Conferir numeração da guia.,ambas
+1308,Guia já apresentada,,Guia,Verificar se já houve envio anterior.,ambas
+1309,Procedimento contratado não está de acordo com o tipo de guia utilizado,,Guia,Verificar tipo de guia x procedimento.,ambas
+1310,Serviço do tipo cirúrgico e invasivo. equipe médica não informada na guia,,Guia,Informar equipe médica completa.,ambas
+1311,Prestador executante não informado,,Guia,Informar prestador executante.,ambas
+1312,Prestador contratado não informado,,Guia,Informar prestador contratado.,ambas
+1313,Guia com rasura,,Guia,Refazer a guia sem rasuras.,ambas
+1314,Guia sem assinatura e/ou carimbo do credenciado.,,Guia,Colher assinatura e carimbo.,ambas
+1315,Guia sem data do ato cirúrgico.,,Guia,Informar data do ato cirúrgico.,ambas
+1316,Guia com local de atendimento preenchido incorretamente.,,Guia,Corrigir local de atendimento.,ambas
+1317,Guia sem data do atendimento,,Guia,Informar data do atendimento.,ambas
+1318,Guia com código de serviço preenchido incorretamente.,,Guia,Corrigir código de serviço.,ambas
+1319,Guia sem assinatura do assistido.,,Guia,Colher assinatura do beneficiário.,ambas
+1320,Identificação do assistido incompleta,,Guia,Completar dados de identificação.,ambas
+1321,Validade da guia expirada,,Guia,Verificar validade da guia.,ambas
+1322,Comprovante presencial ou gto não enviado,,Guia,Enviar comprovante presencial.,ambas
+1323,Data preenchida incorretamente,,Guia,Corrigir data informada.,ambas
+1401,Acomodação não autorizada,,Autorização,Verificar autorização prévia para acomodação.,ambas
+1402,Procedimento não autorizado,,Autorização,Solicitar autorização prévia.,ambas
+1403,Não existe informação sobre a senha de autorização do procedimento,,Autorização,Verificar se consta a senha de autorização.,ambas
+1404,Não existe guia de autorização relacionada,,Autorização,Vincular guia de autorização.,ambas
+1405,Data de validade da senha é anterior a data do atendimento,Data de validade da senha é anterior à data do atendimento.,Autorização,Verificar validade da senha de autorização.,DIVERGENTE
+1406,Número da senha informado diferente do liberado,,Autorização,Conferir número da senha.,ambas
+1407,Serviço solicitado não possui cobertura,,Autorização,Verificar cobertura no contrato do plano.,ambas
+1408,Quantidade serviço solicitada acima da autorizada,,Autorização,Conferir quantidade autorizada.,ambas
+1409,Quantidade serviço solicitada acima coberta,,Autorização,Verificar cobertura para quantidade cobrada.,ambas
+1410,Serviço solicitado em carência,,Autorização,Verificar carência do procedimento no contrato.,ambas
+1411,Solicitante não informado,,Autorização,Informar solicitante.,ambas
+1412,Problemas no sistema autorizador,,Autorização,Verificar sistema da operadora.,ambas
+1413,Acomodação não possui cobertura,,Autorização,Verificar cobertura para o tipo de acomodação.,ambas
+1414,Data de validade da senha expirada,,Autorização,Solicitar nova autorização.,ambas
+1415,Procedimento não autorizado para o beneficiário,,Autorização,Verificar autorização específica.,ambas
+1416,Solicitante não cadastrado,,Autorização,Cadastrar solicitante.,ambas
+1417,Solicitante não habilitado,,Autorização,Verificar habilitação do solicitante.,ambas
+1418,Solicitante suspenso,,Autorização,Verificar situação do solicitante.,ambas
+1419,Serviço solicitado já autorizado,,Autorização,Verificar duplicidade de autorização.,ambas
+1420,Serviço solicitado fora da cobertura,,Autorização,Verificar cobertura no rol da ANS.,ambas
+1421,Serviço solicitado é de pré-existência,,Autorização,Verificar contrato sobre pré-existência.,ambas
+1422,Especialidade não cadastrada para o solicitante,,Autorização,Verificar cadastro da especialidade.,ambas
+1423,Quantidade solicitada acima da quantidade permitida,,Autorização,Verificar quantidade permitida.,ambas
+1424,Quantidade autorizada acima da quantidade permitida,,Autorização,Verificar limite autorizado.,ambas
+1425,Necessita pré-autorização da empresa,,Autorização,Solicitar pré-autorização.,ambas
+1426,Não autorizado pela auditoria,Não autorizado pela auditoria médica.,Autorização,Contatar auditoria médica.,DIVERGENTE
+1427,Necessidade de auditoria médica,,Autorização,Encaminhar para auditoria médica.,ambas
+1428,Falta de autorização da empresa de conectividade,,Autorização,Verificar autorização da empresa.,ambas
+1429,CBO-S (especialidade) não autorizado a realizar o serviço,,Autorização,Verificar CBO do profissional.,ambas
+1430,Procedimento odontológico não autorizado,,Autorização,Solicitar autorização odontológica.,ambas
+1431,Procedimento não autorizado na face solicitada,,Autorização,Verificar face autorizada.,ambas
+1432,Procedimento não autorizado para dente/região solicitada,,Autorização,Verificar dente/região autorizada.,ambas
+1433,"Procedimento não autorizado, dente ausente",,Autorização,Verificar dente presente.,ambas
+1434,Cobrança de conta de cti neonatal na senha do parto,,Autorização,Verificar autorização específica de CTI.,ambas
+1435,Vigência do acordo posterior à data de realização do procedimento,,Autorização,Verificar data do acordo.,ambas
+1436,Cancelamento do acordo anterior à data de realização do procedimento,,Autorização,Verificar cancelamento.,ambas
+1437,Senha de autorização cancelada,,Autorização,Solicitar nova senha.,ambas
+1438,Procedimento solicitado não autorizado por não atender a diretriz de utilização (DUT) do rol de procedimentos e eventos em saúde da ans,,Autorização,Verificar DUT do procedimento.,ambas
+1501,Tempo de evolução da doença inválido,,Clínico,Verificar tempo de evolução.,ambas
+1502,Tipo de doença inválido,,Clínico,Verificar classificação da doença.,ambas
+1503,Indicador de acidente inválido,,Clínico,Conferir indicador de acidente.,ambas
+1504,Caráter de internação inválido,,Clínico,Verificar caráter da internação.,ambas
+1505,Regime da internação inválido,,Clínico,Verificar regime da internação.,ambas
+1506,Tipo de internação inválido,,Clínico,Verificar tipo de internação.,ambas
+1507,Urgência/emergência não aplicável,Urgência não aplicável.,Clínico,Verificar caracterização de urgência.,DIVERGENTE
+1508,Código CID não informado,,Clínico,Informar CID na guia.,ambas
+1509,Código CID inválido,,Clínico,Conferir código CID informado.,ambas
+1601,Reincidência no atendimento,,Clínico,Verificar se já houve atendimento anterior.,ambas
+1602,Tipo de atendimento inválido ou não informado,,Clínico,Informar tipo correto de atendimento.,ambas
+1603,Tipo de consulta inválido,,Clínico,"Conferir tipo de consulta (primeira, retorno, etc.).",ambas
+1604,Tipo de saída inválido,,Clínico,Verificar tipo de saída.,ambas
+1605,Intervenção anterior a admissão,Intervenção anterior à admissão.,Clínico,Verificar data de intervenção.,DIVERGENTE
+1606,Final da intervenção anterior ao início da intervenção,,Clínico,Verificar datas de intervenção.,ambas
+1607,Alta hospitalar anterior ao final da intervenção,,Clínico,Verificar data de alta.,ambas
+1608,Alta anterior à data de internação,,Clínico,Verificar datas.,ambas
+1609,Motivo saída inválido,,Clínico,Verificar motivo de saída.,ambas
+1610,Óbito mulher inválido,,Clínico,Verificar dados de óbito.,ambas
+1611,Intervenção anterior a internação,,Clínico,Verificar datas.,ambas
+1612,Serviço não pode ser realizado no local especificado,,Clínico,Verificar local de atendimento.,ambas
+1613,Consulta não autorizada,,Clínico,Solicitar autorização.,ambas
+1614,Serviço ambulatorial não autorizado,,Clínico,Solicitar autorização.,ambas
+1615,Internação não autorizada,,Clínico,Solicitar autorização.,ambas
+1701,Cobrança fora do prazo de validade,,Financeiro,Verificar prazo contratual de apresentação da cobrança.,ambas
+1702,Cobrança de procedimento em duplicidade,,Financeiro,Verificar duplicidade de cobrança.,ambas
+1703,Horário do atendimento não está na faixa de urgência/emergência,,Financeiro,Conferir horário registrado x faixa contratual.,ambas
+1704,Valor cobrado superior ao acordado em pacote,,Financeiro,Conferir valor do pacote contratado.,ambas
+1705,Valor apresentado a maior,,Financeiro,Revisar valor cobrado.,ambas
+1706,Valor apresentado a menor,,Financeiro,Revisar valor cobrado.,ambas
+1707,Não existe informação sobre a tabela que será utilizada na valoração. verifique o contrato do prestador,,Financeiro,Verificar tabela de referência no contrato.,ambas
+1708,Não existe valor para o procedimento realizado,,Financeiro,Verificar tabela de valores vigente.,ambas
+1709,Falta prescrição médica,,Financeiro,Anexar prescrição médica.,ambas
+1710,Falta visto da enfermagem,,Financeiro,Colher visto da enfermagem.,ambas
+1711,Procedimento pertence a um pacote acordado e já cobrado,,Financeiro,Verificar se o item já está incluso em pacote.,ambas
+1712,Assinatura do médico responsável pelo exame inexistente,,Financeiro,Colher assinatura do médico.,ambas
+1713,Faturamento inválido,,Financeiro,Revisar dados do faturamento.,ambas
+1714,Valor do serviço superior ao valor de tabela,,Financeiro,Conferir valor de tabela.,ambas
+1715,Valor do serviço inferior ao valor de tabela,,Financeiro,Conferir valor de tabela.,ambas
+1716,Percentual de redução/acréscimo fora dos valores definidos em tabela,,Financeiro,Verificar percentuais contratados.,ambas
+1717,Pago conforme relatório de auditoria externa - conta inicial,,Financeiro,Glosa parcial - valor pago conforme auditoria.,ambas
+1718,"Reanálise negada, pago conforme relatório auditoria",,Financeiro,Verificar relatório de auditoria.,ambas
+1719,"Reanálise negada, análise conforme tabela acordada",,Financeiro,Verificar tabela acordada.,ambas
+1720,"Liberados 150% de vídeo, sem cobertura para adicional de acomodação",,Financeiro,Verificar cobertura de adicional de acomodação.,ambas
+1721,Código cobrado substituído pelo código pago,,Financeiro,Glosa por substituição de código.,ambas
+1722,Pago conforme negociação,,Financeiro,Valor pago conforme negociação entre as partes.,ambas
+1723,Adicional de urgência não previsto para atendimento clínico,,Financeiro,Verificar previsão contratual de adicional.,ambas
+1724,Visita médica cobrada pela equipe cirúrgica incluída no período de 10 dias após realização do procedimento cirúrgico,,Financeiro,Verificar prazo de visita médica.,ambas
+1725,Valor pago a maior referente à taxa administrativa,,Financeiro,Conferir taxa administrativa.,ambas
+1726,Valor apresentado a maior - plano individual,,Financeiro,Verificar valores do plano individual.,ambas
+1727,Pago valor compativel com o procedimento,Pago valor compatível com o procedimento.,Financeiro,Valor pago compatível com o procedimento.,DIVERGENTE
+1728,Cobrança de material incluso no procedimento / exame realizado,,Financeiro,Verificar se material está incluso.,ambas
+1729,Cobrança de material com valor acima do permitido para procedimento/exame realizado,,Financeiro,Verificar valor do material.,ambas
+1730,Filme incluso no exame realizado,,Financeiro,Verificar se filme está incluso.,ambas
+1731,Taxa incompativel para atendimento ambulatorial,Taxa incompatível para atendimento ambulatorial.,Financeiro,Verificar se a taxa é aplicável ao tipo de atendimento.,DIVERGENTE
+1732,Qt com data de evento divergente da liberada,,Financeiro,Verificar data da quimioterapia.,ambas
+1733,Recuperação de valores por pagamento indevido,,Financeiro,Verificar pagamento indevido.,ambas
+1734,"Cobrado conta aberta, pago o pacote conforme negociação",,Financeiro,Verificar pacote negociado.,ambas
+1735,Cobrança de pacote não negociado com o prestador,,Financeiro,Verificar negociação de pacote.,ambas
+1736,Conta aguardando negociação para pagamento,,Financeiro,Aguardando negociação.,ambas
+1737,Diferença deve ser cobrada do beneficiário pelo prestador como franquia,,Financeiro,Cobrar franquia do beneficiário.,ambas
+1738,Documento fiscal não enviado,,Financeiro,Anexar documento fiscal.,ambas
+1739,Duplicidade de conta devido a periodo cobrado já efetuado em outra parcial,Duplicidade de conta devido a período cobrado já efetuado em outra parcial.,Financeiro,Verificar duplicidade entre parciais.,DIVERGENTE
+1740,Estorno do valor de procedimento pago,,Financeiro,Verificar estorno realizado.,ambas
+1741,Honorário ou procedimento já pago a outro prestador,,Financeiro,Verificar duplicidade entre prestadores.,ambas
+1742,Honorário ou procedimento já pago por reembolso ao beneficiário,,Financeiro,Verificar reembolso anterior.,ambas
+1743,"Não há negociação para cobrança do kit, discriminar por itens",,Financeiro,Discriminar itens do kit.,ambas
+1744,Negociação diferenciada devido a liminar,,Financeiro,Verificar liminar judicial.,ambas
+1745,Pagamento da equipe conforme relatório do cirurgião,,Financeiro,Verificar relatório do cirurgião.,ambas
+1746,Percentual de acréscimo diferente do negociado,,Financeiro,Conferir percentual negociado.,ambas
+1747,Plano do beneficiário e o tipo de acomodação não permitem acréscimo de honorários,,Financeiro,Verificar contrato do plano.,ambas
+1748,Procedimento não caracteriza urgência/emêrgencia,Procedimento não caracteriza urgência/emergência.,Financeiro,Revisar justificativa de urgência.,DIVERGENTE
+1749,Relatório de auditoria não enviado na conta.,,Financeiro,Anexar relatório de auditoria.,ambas
+1801,Procedimento inválido,,Procedimento,Conferir código do procedimento.,ambas
+1802,Procedimento incompatível com o sexo do beneficiário,,Procedimento,Conferir procedimento x sexo.,ambas
+1803,Idade do beneficiário incompatível com o procedimento,,Procedimento,Conferir idade x procedimento.,ambas
+1804,Número de dias liberados / sessões autorizadas não informadas,,Procedimento,Informar quantidade autorizada.,ambas
+1805,Valor total do procedimento diferente do valor processado,,Procedimento,Verificar valor do procedimento.,ambas
+1806,Quantidade de procedimento deve ser maior que zero,,Procedimento,Verificar quantidade cobrada.,ambas
+1807,Procedimentos médicos duplicados,,Procedimento,Verificar duplicidade na mesma guia.,ambas
+1808,Procedimento não conforme com CID,,Procedimento,Verificar correlação CID x procedimento.,ambas
+1809,Cobrança de procedimento não executado,,Procedimento,Verificar execução real do procedimento.,ambas
+1810,Cobrança de procedimento não solicitado pelo médico,,Procedimento,Verificar prescrição médica.,ambas
+1811,Procedimento sem registro de execução,,Procedimento,Registrar execução do procedimento.,ambas
+1812,Cobrança de procedimento não correlacionado ao relatório específico,,Procedimento,Anexar relatório específico.,ambas
+1813,Cobrança de procedimento sem justificativa para realização ou com justificativa insuficiente.,,Procedimento,Anexar justificativa técnica.,ambas
+1814,Cobrança de procedimento com data de autorização posterior à do atendimento.,,Procedimento,Verificar data de autorização.,ambas
+1815,Procedimento não autorizado,,Procedimento,Solicitar autorização prévia.,ambas
+1816,Cobrança de procedimento em quantidade incompatível com o procedimento/evolução clínica,,Procedimento,Verificar quantidade x evolução.,ambas
+1817,Cobrança de procedimento incluso no procedimento principal,,Procedimento,Verificar se está incluso.,ambas
+1818,Cobrança de procedimento que exige autorização prévia,,Procedimento,Solicitar autorização.,ambas
+1819,Cobrança de procedimento com história clínica/hipótese diagnóstica não compatível,,Procedimento,Verificar história clínica.,ambas
+1820,Cobrança de procedimento em quantidade acima da máxima permitida/autorizada,,Procedimento,Verificar quantidade máxima.,ambas
+1821,Cobrança de procedimento não compatível com a idade.,,Procedimento,Verificar idade x procedimento.,ambas
+1822,Cobrança de procedimento com ausência de resultado ou laudo técnico.,,Procedimento,Anexar laudo técnico.,ambas
+1823,"Procedimento realizado pelo mesmo profissional, na mesma especialidade, no prazo inferior ao estipulado sem justificativa adequada.",,Procedimento,Verificar intervalo mínimo.,ambas
+1824,Procedimento cobrado não corresponde ao exame executado,,Procedimento,Verificar correspondência.,ambas
+1825,Cobrança de procedimento ambulatorial com data de autorização posterior à do atendimento.,,Procedimento,Verificar data de autorização.,ambas
+1826,Vias de acesso dos procedimentos cobrados não estão previstas na listagem de procedimentos múltiplos.,,Procedimento,Verificar vias de acesso.,ambas
+1827,"Cobrança de outro procedimento em outra guia, na mesma data, pelo mesmo profissional com mesmo grau de participação - liberado valor referente à via de acesso do PROCEDIMENTO SECUNDÁRIO.",,Procedimento,Verificar cobrança entre guias.,ambas
+1828,Adicional de urgência não previsto para procedimento cirúrgico eletivo.,,Procedimento,Verificar previsão contratual.,ambas
+1829,Adicional de vídeo não previsto para o procedimento.,,Procedimento,Verificar previsão contratual.,ambas
+1830,"Cobrança de procedimento sem informação das datas de atendimento-visita, plantão, intensivista, avaliação enteral/parenteral",,Procedimento,Informar datas de atendimento.,ambas
+1831,Laudo do exame enviado não justifica a cobrança do procedimento,,Procedimento,Revisar laudo.,ambas
+1832,Procedimento não permite cobrança de auxiliar de anestesista,,Procedimento,Verificar previsão contratual.,ambas
+1833,Procedimento cobrado não permite acréscimo de acomodação,,Procedimento,Verificar previsão contratual.,ambas
+1834,Porte anestésico cobrado incompatível com o porte do procedimento realizado,,Procedimento,Verificar porte anestésico.,ambas
+1835,"'Analgesia por dia subsequente' não justificada em relatório médico, para o procedimento realizado e/ou data do atendimento","Analogia por dia subsequente não justificada em relatório médico, para o procedimento realizado e/ou data do atendimento.",Procedimento,Anexar justificativa médica.,DIVERGENTE
+1836,'Analgesia por dia subsequente' incompatível com a via de administração do medicamento - vo ou iv periférica - sendo liberada visita hospitalar,Analogia por dia subsequente incompatível com a via de administração do medicamento.,Procedimento,Verificar via de administração.,DIVERGENTE
+1837,Não cabe pagamento do honorário integral por ser via de acesso cirúrgico diferente,,Procedimento,Verificar via de acesso.,ambas
+1838,Grau de participação informado incompatível com evento cobrado.,,Procedimento,Verificar grau de participação.,ambas
+1839,Necessário envio do resultado do exame anátomo patológico,,Procedimento,Anexar resultado de exame.,ambas
+1840,Procedimento executado antes da autorização,,Procedimento,Verificar ordem cronológica.,ambas
+1901,Acomodação inválida,,Internação,Conferir tipo de acomodação.,ambas
+1902,Acomodação informada não está de acordo com acomodação contratada,,Internação,Verificar contrato.,ambas
+1903,Permanência hospitalar incompatível com a evolução clínica,,Internação,Revisar evolução clínica.,ambas
+1904,Permanência hospitalar incompatível com o procedimento autorizado,,Internação,Verificar procedimento autorizado.,ambas
+1905,Quantidade de diárias deve ser maior que zero,,Internação,Verificar quantidade de diárias.,ambas
+1906,Acomodação não informada,,Internação,Informar acomodação.,ambas
+1907,Quantidade UTI não prevista para procedimento,,Internação,Verificar previsão de UTI no procedimento.,ambas
+1908,Usuário não possui cobertura de UTI,,Internação,Verificar cobertura contratual.,ambas
+1909,Acomodação não autorizada.,,Internação,Solicitar autorização de acomodação.,só assistente
+1910,"Cobrança de diárias em locais de acomodações diferentes, no mesmo dia.",,Internação,Verificar diárias do dia.,ambas
+1911,Permanência hospitalar para investigação injustificada.,,Internação,Revisar justificativa.,ambas
+1912,Evolução clínica não compatível com a permanência em UTI.,,Internação,Revisar evolução clínica.,ambas
+1913,Código de diária incompatível com o local de atendimento.,,Internação,Verificar código de diária.,ambas
+1914,Cobrança de diária em quantidade incompatível com a permanência hospitalar.,,Internação,Verificar quantidade x permanência.,ambas
+1915,"Mudança de acomodação sem comunicação ao paciente, familiar ou acompanhante, ou sem solicitação destes.",,Internação,Verificar comunicação de mudança.,ambas
+1916,Cobrança de diárias de uti incompatível com diagnóstico e evolução clínica.,,Internação,Revisar justificativa de UTI.,ambas
+1917,Falta prorrogação para quantidade de diárias cobradas.,,Internação,Solicitar prorrogação.,ambas
+1918,Plano do beneficiário não contempla diária de acompanhante,,Internação,Verificar cobertura de acompanhante.,ambas
+2001,Material inválido,,Material,Conferir código do material.,ambas
+2002,Material sem cobertura para atendimento ambulatorial,,Material,Verificar cobertura ambulatorial.,ambas
+2003,Material não especificado,,Material,Especificar material utilizado.,ambas
+2004,Material sem nota fiscal do fornecedor,,Material,Anexar nota fiscal.,ambas
+2005,Quantidade de material deve ser maior que zero,,Material,Verificar quantidade.,ambas
+2006,Material informado não coberto,,Material,Verificar cobertura do material.,ambas
+2007,Cobrança de material em quantidade incompatível com a permanência.,,Material,Verificar quantidade x permanência.,ambas
+2008,Cobrança de material em quantidades incompatíveis com o procedimento realizado.,,Material,Verificar quantidade x procedimento.,ambas
+2009,Quantidade de material superior a quantidade coberta,Quantidade de material superior à quantidade coberta.,Material,Verificar quantidade coberta.,DIVERGENTE
+2010,Cobrança de materiais inclusos nas taxas,,Material,Verificar se material está incluso em taxas.,ambas
+2011,Cobrança de material incluso no pacote negociado.,,Material,Verificar pacote negociado.,ambas
+2012,Cobrança de material incompatível com o relatório técnico.,,Material,Revisar relatório técnico.,ambas
+2013,Cobrança de material em permanência hospitalar não autorizada.,,Material,Verificar autorização de permanência.,ambas
+2014,Cobrança de material não utilizado,,Material,Verificar uso real do material.,ambas
+2015,Material não autorizado,,Material,Solicitar autorização.,ambas
+2101,Medicamento inválido,,Medicamento,Conferir código do medicamento.,ambas
+2102,Medicamento sem cobertura para atendimento ambulatorial,,Medicamento,Verificar cobertura ambulatorial.,ambas
+2103,Medicamento não especificado,,Medicamento,Especificar medicamento utilizado.,ambas
+2104,Medicamento sem nota fiscal do fornecedor,,Medicamento,Anexar nota fiscal.,ambas
+2105,Quantidade de medicamentos deve ser maior que zero,,Medicamento,Verificar quantidade.,ambas
+2106,Medicamento informado não coberto,,Medicamento,Verificar cobertura do medicamento.,ambas
+2107,Cobrança de medicamento em quantidade incompatível com a permanência.,,Medicamento,Verificar quantidade x permanência.,ambas
+2108,Cobrança de medicamento em quantidades incompatíveis com o procedimento realizado.,,Medicamento,Verificar quantidade x procedimento.,ambas
+2109,Quantidade de medicamento superior a quantidade coberta,Quantidade de medicamento superior à quantidade coberta.,Medicamento,Verificar quantidade coberta.,DIVERGENTE
+2110,Cobrança de medicamento inclusos nas taxas,Cobrança de medicamentos inclusos nas taxas.,Medicamento,Verificar se medicamento está incluso em taxas.,DIVERGENTE
+2111,Cobrança de medicamento incluso no pacote negociado.,,Medicamento,Verificar pacote negociado.,ambas
+2112,Cobrança de medicamento incompatível com o relatório técnico.,,Medicamento,Revisar relatório técnico.,ambas
+2113,Cobrança de medicamento em permanência hospitalar não autorizada.,,Medicamento,Verificar autorização de permanência.,ambas
+2114,Cobrança de medicamento não utilizado,,Medicamento,Verificar uso real do medicamento.,ambas
+2115,Medicamento não autorizado,,Medicamento,Solicitar autorização.,ambas
+2201,Opme inválido,,OPME,Conferir código do OPME.,ambas
+2202,Opme sem cobertura para atendimento ambulatorial,,OPME,Verificar cobertura ambulatorial.,ambas
+2203,Opme sem nota fiscal do fornecedor,,OPME,Anexar nota fiscal.,ambas
+2204,Quantidade de opme deve ser maior que zero,,OPME,Verificar quantidade.,ambas
+2205,Opme informado não coberto,,OPME,Verificar cobertura.,ambas
+2206,Opme informado não autorizado,,OPME,Solicitar autorização.,ambas
+2207,Cobrança de opme não utilizado,,OPME,Verificar uso real.,ambas
+2208,Cobrança de opme no item material e medicamentos.,,OPME,Verificar classificação correta.,ambas
+2209,Cobrança de opme em desacordo com relatório técnico,,OPME,Revisar relatório técnico.,ambas
+2210,Cobrança de opme em quantidade incompatível com o procedimento realizado,,OPME,Verificar quantidade x procedimento.,ambas
+2211,Cobrança de opme inclusa no pacote negociado,Cobrança de OPME inclusa no pacote.,OPME,Verificar pacote negociado.,DIVERGENTE
+2212,Opme em desacordo com os critérios técnicos adotados pela operadora,,OPME,Revisar critérios técnicos.,ambas
+2213,Opme pago a fornecedor terceirizado,,OPME,Verificar fornecedor.,ambas
+2301,Gases medicinais inválidos,,Gases,Conferir código do gás medicinal.,ambas
+2302,Cobrança de oxigenoterapia sem prescrição médica.,,Gases,Anexar prescrição médica.,ambas
+2303,Cobrança de oxigenoterapia com quantitativo de uso em divergência/pago valor corrigido.,,Gases,Verificar quantitativo.,ambas
+2304,Cobrança de oxigênio incluso na taxa de nebulização especificada.,,Gases,Verificar se está incluso.,ambas
+2305,Cobrança de oxigenoterapia em uso prolongadosemjustificativa de uso.,,Gases,Anexar justificativa.,ambas
+2306,Cobrança de oxigenoterapia sem registro de controle de uso (entrada e saída).,,Gases,Anexar registro de uso.,ambas
+2307,Cobrança de gases em quantidade superior ao período de permanência,,Gases,Verificar quantidade x permanência.,ambas
+2308,Cobrança de co2 nas cirurgias videolaparoscópicas durante toda a realização do procedimento (início ao fim).,Cobrança de CO2 nas cirurgias videolaparoscópicas durante toda a realização do procedimento.,Gases,Verificar critério de cobrança.,DIVERGENTE
+2309,Cobrança de ar comprimido sem registro no boletim anestésico e duração de uso.,,Gases,Anexar boletim anestésico.,ambas
+2310,Cobrança de gases incompatível com o utilizado/ prescrito.,,Gases,Verificar prescrição.,ambas
+2401,Taxa / aluguel inválido,,Taxa,Conferir código da taxa.,ambas
+2402,Cobrança de taxa por uso de equipamento incompatível com o procedimento realizado/uso previsto no procedimento.,,Taxa,Verificar compatibilidade.,ambas
+2403,Cobrança de taxa de uso de bomba de infusão em paciente internado na uti,,Taxa,Verificar se a taxa está inclusa na UTI.,ambas
+2404,Cobrança de outras taxas associadas/inclusas na cobrança da taxa de sala prevista.,,Taxa,Verificar inclusão.,ambas
+2405,"Cobrança de mais de uma taxa de sala de cirurgia, por conta do número de procedimentos realizados no mesmo tempo cirúrgico.",,Taxa,Verificar cobrança de sala.,ambas
+2406,Cobrança indevida de taxa de sala por administração de medicamentos.,,Taxa,Verificar tipo de procedimento.,ambas
+2407,"Cobrança de taxas, de serviços realizados em ambientes incompatíveis com o uso de equipamentos.",,Taxa,Verificar ambiente x equipamento.,ambas
+2408,Cobrança de taxas em quantidade superior ao tempo de permanência hospitalar,,Taxa,Verificar quantidade x permanência.,ambas
+2409,Cobrança de taxa de observação em pronto socorro com permanência menor que o período estipulado,,Taxa,Verificar período de permanência.,ambas
+2410,Cobrança de taxa de observação em pronto socorro sem o registro da permanência.,,Taxa,Anexar registro de permanência.,ambas
+2411,"Cobrança de taxa de sala de pronto socorro, para aplicação de medicamentos.",,Taxa,Verificar tipo de procedimento.,ambas
+2412,Cobrança de taxa de recuperação anestésica não justificada para o procedimento.,,Taxa,Verificar justificativa.,ambas
+2413,Cobrança de taxa inclusa no pacote negociado.,,Taxa,Verificar pacote negociado.,ambas
+2414,Cobrança de taxa de equipamento em concomitância com a cobrança de taxa para o procedimento.,,Taxa,Verificar concomitância.,ambas
+2415,Taxa exige informação do valor na guia.,,Taxa,Informar valor na guia.,ambas
+2416,Cobrança de taxa de recuperação anestésica para pacientes com pós-operatório imediato realizado na uti/cti.,,Taxa,Verificar local de recuperação.,ambas
+2417,Cobrança de taxa de recuperação anestésica sem a presença do anestesista.,,Taxa,Verificar presença do anestesista.,ambas
+2418,Cobrança de taxa de sala incompatível com o procedimento.,,Taxa,Verificar compatibilidade.,ambas
+2419,Cobrança de taxa de observação para atendimento que gerou uma internação.,,Taxa,Verificar se gerou internação.,ambas
+2420,Cobrança de taxa de sala cirúrgica com porte anestésico diferente do procedimento autorizado/realizado.,,Taxa,Verificar porte anestésico.,ambas
+2421,Cobrança de taxa em quantidade incorreta.,,Taxa,Verificar quantidade.,ambas
+2422,"Cobrança de taxa por uso de equipamento de uso obrigatório na sala de cirurgia, cuja taxa de sala cirúrgica já inclui seu uso.",,Taxa,Verificar inclusão.,ambas
+2423,Cobrança de taxa de equipamentos de uso obrigatório no local de atendimento.,,Taxa,Verificar inclusão.,ambas
+2424,Cobrança de taxa de observação para atendimento que gerou uma internação.,,Taxa,Verificar se gerou internação.,só assistente
+2501,Procedimento em série inválido,,Série,Conferir código do procedimento seriado.,ambas
+2502,Cobrança de duas avaliações fisioterápicas,,Série,Verificar quantidade de avaliações.,ambas
+2503,"Cobrança de psicoterapia individual, quando o aplicado é a cobrança de psicoterapia em grupo",,Série,Verificar modalidade.,ambas
+2504,Quantidade de sessões cobradas não condizem com as assinaturas no controle de tratamento seriado,,Série,Verificar controle de sessões.,ambas
+2505,O código cobrado é diferente do código autorizado,,Série,Verificar código autorizado.,ambas
+2506,A quantidade de sessões cobradas é diferente da quantidade autorizada,,Série,Verificar quantidade autorizada.,ambas
+2507,O código autorizado está incompatível com a prescrição médica solicitada,,Série,Verificar prescrição médica.,ambas
+2508,"Cobrança de sessões sem o devido plano de tratamento e, ou, com o prazo de pagamento expirado",,Série,Anexar plano de tratamento.,ambas
+2509,Cobrança do procedimento seriado incompatível com o quadro clínico,,Série,Revisar quadro clínico.,ambas
+2510,Cobrança do procedimento seriado em número de sessões acima da quantidade estabelecida,,Série,Verificar limite de sessões.,ambas
+2511,Ausência de evolução no prontuário médico do tratamento seriado realizado.,,Série,Anexar evolução no prontuário.,ambas
+2512,Cobrança de sessões de fisioterapia em desacordo com as evoluções do prontuário médico,,Série,Verificar evoluções.,ambas
+2513,Cobrança de tratamento seriado sem justificativa clínica/técnica,,Série,Anexar justificativa.,ambas
+2514,Serviço não contratado para o prestador,,Série,Verificar contrato do prestador.,ambas
+2515,Local de atendimento inadequado,,Série,Verificar local de atendimento.,ambas
+2516,Quantidade cobrada diferente da realizada,,Série,Verificar quantidade realizada.,ambas
+2601,Codificação incorreta/inadequada do procedimento.,,Honorário,Revisar codificação.,ambas
+2602,Cobrança de honorário incluso no procedimento principal,,Honorário,Verificar se honorário já está incluso.,ambas
+2603,Cobrança de honorário sem registro da efetiva participação do profissional,,Honorário,Registrar participação do profissional.,ambas
+2604,Procedimento principal não requer equipe médica,,Honorário,Verificar necessidade de equipe.,ambas
+2605,Não cabe pagamento do honorário integral por ser a mesma via de acesso cirúrgico.,,Honorário,Verificar via de acesso.,ambas
+2606,Cobrança do honorário em local de atendimento incorreto (inexistente).,,Honorário,Verificar local de atendimento.,ambas
+2607,Cobrança de honorários em duplicidade.,,Honorário,Verificar duplicidade.,ambas
+2608,"Cobrança de consulta indevida, quando o procedimento principal já está sendo remunerado.",,Honorário,Verificar se está incluso.,ambas
+2609,Local de atendimento não informado.,,Honorário,Informar local de atendimento.,ambas
+2610,Grau de participação de auxiliar incompatível com procedimento cobrado,,Honorário,Verificar grau de participação.,ambas
+2611,Cobrança de especialista não justificada no evento,,Honorário,Justificar especialista.,ambas
+2612,"Cobrança indevida de equipe 'stand-by', já que angioplastia seguida de cirurgia cardíaca",,Honorário,Verificar equipe stand-by.,ambas
+2613,"Honorário médico do anestesista já liberado no procedimento cirúrgico, pois 'analgesia por dia subsequente' cobrada na mesma data do evento cirúrgico",Honorário médico do anestesista já liberado no procedimento cirúrgico.,Honorário,Verificar cobrança do anestesista.,DIVERGENTE
+2614,Cobrança de cada participante da equipe deve ser feita em guias diferentes,,Honorário,Separar guias por profissional.,ambas
+2701,Procedimento inválido.,,Exame,Conferir código do exame.,só assistente
+2702,Cobrança de exame não solicitado pelo médico,,Exame,Verificar solicitação médica.,ambas
+2703,Exame sem registro de execução,,Exame,Registrar execução do exame.,ambas
+2704,Cobrança de exame não correlacionado ao relatório específico,,Exame,Anexar relatório específico.,ambas
+2705,Cobrança de procedimento/exame sem justificativa para realização ou com justificativa insuficiente.,,Exame,Anexar justificativa.,ambas
+2706,Cobrança de procedimento/exame com data de autorização posterior à do atendimento.,,Exame,Verificar data de autorização.,ambas
+2707,Exame não autorizado,,Exame,Solicitar autorização.,ambas
+2708,Cobrança de exame em quantidade incompatível com o procedimento/evolução clínica,,Exame,Verificar quantidade.,ambas
+2709,Cobrança de procedimento incluso no procedimento principal.,,Exame,Verificar se está incluso.,só assistente
+2710,Cobrança de exame que exige autorização prévia,,Exame,Solicitar autorização.,ambas
+2711,Cobrança de exame com história clínica/hipótese diagnóstica não compatível,,Exame,Verificar história clínica.,ambas
+2712,Cobrança de exame em quantidade acima da máxima permitida/autorizada,,Exame,Verificar quantidade máxima.,ambas
+2713,Cobrança de exame não compatível com a idade.,,Exame,Verificar idade.,ambas
+2714,Cobrança de exame com ausência de resultado ou laudo técnico.,,Exame,Anexar laudo técnico.,ambas
+2715,"Exame realizado pelo mesmo profissional, na mesma especialidade, no prazo inferior ao estipulado sem justificativa adequada.",,Exame,Verificar intervalo mínimo.,ambas
+2716,Exame cobrado não corresponde ao exame executado,,Exame,Verificar correspondência.,ambas
+2717,Cobrança de exame ambulatorial com data de autorização posterior à do atendimento.,,Exame,Verificar data de autorização.,ambas
+2718,Exames não justificam caráter de urgência,,Exame,Revisar justificativa de urgência.,ambas
+2801,Pacote inválido,,Pacote,Conferir código do pacote.,ambas
+2802,Pacote incompatível com o sexo do beneficiário,,Pacote,Conferir pacote x sexo.,ambas
+2803,Idade do beneficiário incompatível com o pacote,,Pacote,Conferir idade x pacote.,ambas
+2804,Valor total do pacote diferente do valor processado,,Pacote,Verificar valor do pacote.,ambas
+2805,Valor do pacote superior ao valor dos itens,,Pacote,Revisar valor do pacote.,ambas
+2806,Cobrança de pacote não executado,,Pacote,Verificar execução do pacote.,ambas
+2807,Cobrança de pacote não solicitado pelo médico,,Pacote,Verificar solicitação médica.,ambas
+2808,Pacote sem registro de execução,,Pacote,Registrar execução do pacote.,ambas
+2809,Cobrança de pacote não correlacionado ao relatório específico,,Pacote,Anexar relatório específico.,ambas
+2810,Cobrança de pacote sem justificativa para realização ou com justificativa insuficiente.,,Pacote,Anexar justificativa.,ambas
+2811,Cobrança de pacote com data de autorização posterior à do atendimento.,,Pacote,Verificar data de autorização.,ambas
+2812,Pacote não autorizado,,Pacote,Solicitar autorização.,ambas
+2813,Cobrança de pacote em quantidade incompatível com oprocedimento/evolução clínica,,Pacote,Verificar quantidade.,ambas
+2814,Itens de composição do pacote não realizados,,Pacote,Verificar itens realizados.,ambas
+2815,Cobrança do pacote exige autorização prévia,,Pacote,Solicitar autorização.,ambas
+2816,Cobrança de pacote com história clínica/hipótese diagnóstica não compatível,,Pacote,Verificar história clínica.,ambas
+2817,Cobrança de pacote em quantidade acima da máxima permitida/autorizada,,Pacote,Verificar quantidade máxima.,ambas
+2818,Cobrança de pacote não compatível com a idade.,,Pacote,Verificar idade.,ambas
+2819,Cobrança de pacote com ausência de resultado ou laudo técnico.,,Pacote,Anexar laudo técnico.,ambas
+2820,"Pacote realizado pelo mesmo profissional, na mesma especialidade, no prazo inferior ao estipulado sem justificativa adequada.",,Pacote,Verificar intervalo mínimo.,ambas
+2821,Pacote cobrado não corresponde ao exame executado,,Pacote,Verificar correspondência.,ambas
+2822,Cobrança de pacote ambulatorial com data de autorização posterior à do atendimento.,,Pacote,Verificar data de autorização.,ambas
+2901,Revisão de glosa inválida,,Recurso,Conferir se o recurso foi enviado corretamente.,ambas
+2902,Glosa mantida,,Recurso,Glosa foi analisada e mantida pela operadora.,ambas
+2903,Pedido de revisão sem justificativa,,Recurso,Anexar justificativa técnica.,ambas
+2904,Mais de um recurso de glosa para a mesma guia/protocolo,,Recurso,Verificar duplicidade de recurso.,ambas
+2905,A guia não é de revisão,,Recurso,Verificar tipo de guia para recurso.,ambas
+2906,Número da guia inválido.,,Recurso,Conferir número da guia.,só assistente
+2907,Prazo de 180 dias ultrapassado para solicitação de reanálise,,Recurso,Verificar prazo regulatório.,ambas
+2908,Solicitação de reanálise efetuada de forma incorreta,,Recurso,Verificar formato da solicitação.,ambas
+2909,Prazo para solicitação de recurso de glosa prescrito,,Recurso,Verificar prazo de recurso.,ambas
+3001,Procedimento odontológico inválido,,Odontologia,Conferir código odontológico.,ambas
+3002,Cobrança de procedimento odontológico que exige autorização prévia,,Odontologia,Solicitar autorização.,ambas
+3003,Idade do beneficiário incompatível com o procedimento odontológico,,Odontologia,Verificar idade.,ambas
+3004,Cobrança de procedimento odontológico em quantidade acima da máxima permitida/autorizada,,Odontologia,Verificar quantidade.,ambas
+3005,Valor total do procedimento diferente do valor processado.,,Odontologia,Verificar valor.,só assistente
+3006,Quantidade de procedimento deve ser maior que zero.,,Odontologia,Verificar quantidade.,só assistente
+3007,Procedimentos odontológicos duplicados,,Odontologia,Verificar duplicidade.,ambas
+3008,Procedimento odontológico incluso no procedimento principal,Cobrança de procedimento odontológico incluso no procedimento principal.,Odontologia,Verificar se está incluso.,DIVERGENTE
+3009,Cobrança de procedimento odontológico não executado,,Odontologia,Verificar execução.,ambas
+3010,Cobrança de procedimento não solicitado pelo cirurgião-dentista,,Odontologia,Verificar solicitação.,ambas
+3011,Procedimento odontológico sem registro de execução,,Odontologia,Registrar execução.,ambas
+3012,Cobrança de procedimento odontológico não correlacionado ao relatório específico,,Odontologia,Anexar relatório.,ambas
+3013,Cobrança de procedimento odontológico sem justificativa para realização ou com justificativa insuficiente.,,Odontologia,Anexar justificativa.,ambas
+3014,Cobrança de procedimento odontológico com data de autorização posterior à do atendimento.,,Odontologia,Verificar data de autorização.,ambas
+3015,Cobrança de procedimento odontológico com ausência de resultado ou laudo técnico.,,Odontologia,Anexar laudo técnico.,ambas
+3016,"Procedimento odontológico realizado, na mesma especialidade, no prazo inferior ao estipulado, sem justificativa","Procedimento odontológico realizado pelo mesmo profissional, na mesma especialidade, no prazo inferior ao estipulado sem justificativa adequada.",Odontologia,Verificar intervalo mínimo.,DIVERGENTE
+3017,Procedimento cobrado não corresponde a perícia (especificar).,,Odontologia,Verificar procedimento.,ambas
+3018,Evento glosado por auditoria (especificar),,Odontologia,Solicitar detalhamento à operadora.,ambas
+3019,"Evento sob análise técnica, aguardando liberação de confirmação para posterior pagamento",,Odontologia,Aguardar análise.,ambas
+3020,"Conforme documentação radiográfica enviada, evento realizado inadequadamente",,Odontologia,Revisar documentação.,ambas
+3021,Falha em informação de dados de arcadas/hemi-arcos,,Odontologia,Corrigir dados.,ambas
+3022,Falha em informação de dados de dente inicial e/ou final,,Odontologia,Corrigir dados.,ambas
+3023,Falha em informação de dados de faces dos dentes,,Odontologia,Corrigir dados.,ambas
+3024,Evento só possível em dentes decíduos,,Odontologia,Verificar dentição.,ambas
+3025,Evento só possível em dentes permanentes,,Odontologia,Verificar dentição.,ambas
+3026,Erro nas informações de ordem dos dentes inicial e final,,Odontologia,Corrigir ordem.,ambas
+3027,Desacordo entre o tipo de dente e o número de canais solicitados,,Odontologia,Verificar canais.,ambas
+3028,Evento restrito à especialistas,,Odontologia,Verificar especialidade.,ambas
+3029,Evento não indicado pela auditoria inicial,,Odontologia,Revisar auditoria.,ambas
+3030,Auditoria final consta que a restauração foi realizada em outro material,,Odontologia,Revisar material.,ambas
+3031,Radiografia fora dos padrões técnicos,,Odontologia,Refazer radiografia.,ambas
+3032,Intervalo da última mpp inferior a três meses,,Odontologia,Verificar intervalo.,ambas
+3033,Intervalo da última mpp inferior a quatro meses,,Odontologia,Verificar intervalo.,ambas
+3034,Justificativa tecnicamente não satisfatória,,Odontologia,Revisar justificativa.,ambas
+3035,Paciente em tratamento com o mesmo profissional,,Odontologia,Verificar tratamento em andamento.,ambas
+3036,Paciente em tratamento com outro profissional,,Odontologia,Verificar tratamento em andamento.,ambas
+3037,Procedimento cobrado não é igual ao executado,,Odontologia,Verificar correspondência.,ambas
+3038,Radiografia inicial incongruente com a radiografia final,,Odontologia,Revisar radiografias.,ambas
+3039,Radiografia não corresponde ao procedimento cobrado,,Odontologia,Revisar radiografia.,ambas
+3040,Glosa técnica (especificar detalhadamente),,Odontologia,Solicitar detalhamento à operadora.,ambas
+3041,Aguardando documentação de ortodontia,,Odontologia,Aguardar análise.,ambas
+3042,Após análise da radiografia inicial verificou-se exodontia de incluso,,Odontologia,Revisar radiografia.,ambas
+3043,Após análise da radiografia inicial verificou-se exodontia de semi-incluso,,Odontologia,Revisar radiografia.,ambas
+3044,Após análise da radiografia inicial verificou-se exodontia simples,,Odontologia,Revisar radiografia.,ambas
+3045,"Após análise da radiografia inicial, verificou-se exodontia de fragmento radicular",,Odontologia,Revisar radiografia.,ambas
+3046,Auditoria final consta que o procedimento foi realizado com outro material,,Odontologia,Revisar material.,ambas
+3047,Ausência de imagem/foto/radiografia/ diagnóstico pós procedimento odontológico,,Odontologia,Anexar documentação.,ambas
+3048,Cancelamento do procedimento odontológico por solicitação do beneficiário.,,Odontologia,Verificar cancelamento.,ambas
+3049,Cancelamento do procedimento odontológico por solicitação do prestador.,,Odontologia,Verificar cancelamento.,ambas
+3050,Cobrança de urgência/emergência na vigência do tratamento odontológico.,,Odontologia,Verificar vigência do tratamento.,ambas
+3051,Documentação em análise,,Odontologia,Aguardar análise.,ambas
+3052,"Documentação incompleta, incorreta ou ausente",,Odontologia,Complementar documentação.,ambas
+3053,Elementos podem ser visualizados em uma mesma película.,,Odontologia,Revisar radiografia.,ambas
+3054,Identificado conduto(s) não obturado(s),,Odontologia,Revisar tratamento endodôntico.,ambas
+3055,Identificado tratamento endodôntico e não retratamento,,Odontologia,Verificar tratamento.,ambas
+3056,Na auditoria foi constatada divergência na quantidade de faces restauradas,,Odontologia,Revisar quantidade de faces.,ambas
+3057,Não apresenta a quantidade mínima de elementos dentários por segmento,,Odontologia,Verificar segmento.,ambas
+3058,Necessária auditoria final,,Odontologia,Aguardar auditoria.,ambas
+3059,Necessária auditoria inicial,,Odontologia,Aguardar auditoria.,ambas
+3060,Necessária auditoria intermediária,,Odontologia,Aguardar auditoria.,ambas
+3061,Necessária avaliação do especialista,,Odontologia,Encaminhar ao especialista.,ambas
+3062,Necessário enviar laudo ou relatório técnico sobre o tratamento solicitado.,,Odontologia,Anexar laudo.,ambas
+3063,O plano de tratamento autorizado será cancelado devido à troca de profissional,,Odontologia,Verificar troca de profissional.,ambas
+3064,Procedimento autorizado apenas para dentes tratadosendodonticamente,,Odontologia,Verificar dente tratado.,ambas
+3065,Procedimento autorizado somente para dentes anteriores,,Odontologia,Verificar dente.,ambas
+3066,Procedimento em desacordo com o anexo guia tratamento odontológico situação inicial,,Odontologia,Verificar anexo.,ambas
+3067,Radiografia final não enviada,,Odontologia,Enviar radiografia final.,ambas
+3068,Radiografia final sem dissociação dos condutos,,Odontologia,Refazer radiografia.,ambas
+3069,Radiografia indica a necessidade de tratamento endodontico,Radiografia indica a necessidade de tratamento endodôntico.,Odontologia,Revisar tratamento.,DIVERGENTE
+3070,Radiografia indica a presença de raiz residual no alveolo,Radiografia indica a presença de raiz residual no alvéolo.,Odontologia,Revisar radiografia.,DIVERGENTE
+3071,Radiografia indica ausencia de núcleo,Radiografia indica ausência de núcleo.,Odontologia,Revisar radiografia.,DIVERGENTE
+3072,Radiografia indica canal(ais) não obturado(s),,Odontologia,Revisar radiografia.,ambas
+3073,Radiografia indica desvio da trajetoria do canal,Radiografia indica desvio da trajetória do canal.,Odontologia,Revisar radiografia.,DIVERGENTE
+3074,Radiografia indica excesso de material,,Odontologia,Revisar radiografia.,ambas
+3075,Radiografia indica falha na obturação do(s) conduto(s),,Odontologia,Revisar radiografia.,ambas
+3076,Radiografia indica falta de adaptação da coroa/núcleo,,Odontologia,Revisar radiografia.,ambas
+3077,Radiografia indica falta de adaptação da coroa/peça protética,,Odontologia,Revisar radiografia.,ambas
+3078,Radiografia indica núcleo inadequado,,Odontologia,Revisar radiografia.,ambas
+3079,Radiografia indica tratamento endodôntico e não retratatamentoendodôntico,Radiografia indica tratamento endodôntico e não retratamento endodôntico.,Odontologia,Revisar tratamento.,DIVERGENTE
+3080,Radiografia inicial e final não enviadas,Radiografia inicial e final não enviada.,Odontologia,Enviar radiografias.,DIVERGENTE
+3081,Radiografia inicial não enviada,,Odontologia,Enviar radiografia.,ambas
+3082,Radiografia/imagem indica falha na restauração,,Odontologia,Revisar restauração.,ambas
+3083,"Reavaliar o plano de tratamento observando critérios de indicação, oportunidade e viabilidade.",,Odontologia,Reavaliar plano.,ambas
+3084,Relatório analise técnica sem carimbo/assinatura doprestador,Relatório análise técnica sem carimbo/assinatura do prestador.,Odontologia,Colher assinatura/carimbo.,DIVERGENTE
+3085,Radiografia não corresponde ao procedimento solicitado,,Odontologia,Revisar radiografia.,ambas
+3086,Tratamento odontológico não caracterizado como urgência.,,Odontologia,Revisar justificativa.,ambas
+3087,Cobrança indevida de taxa administrativa,,Odontologia (inferida pelo prefixo),,só xml2excel
+3088,"Valor acatado, conforme reajuste retroativo",,Odontologia (inferida pelo prefixo),,só xml2excel
+3089,Quantidade de itens incompatível com o período de internação,,Odontologia (inferida pelo prefixo),,só xml2excel
+3090,Necessário enviar as etiquetas e selos hemoterápicos do material utilizado,,Odontologia (inferida pelo prefixo),,só xml2excel
+3091,Cobrança fora do prazo estipulado no contrato,,Odontologia (inferida pelo prefixo),,só xml2excel
+3092,"Valor acatado por glosa realizada indevidamente, após avaliação do recurso",,Odontologia (inferida pelo prefixo),,só xml2excel
+3093,Valor acatado por autorização especial,,Odontologia (inferida pelo prefixo),,só xml2excel
+3094,Valor da taxa administrativa alterado em razão de glosas,,Odontologia (inferida pelo prefixo),,só xml2excel
+3095,Recurso de glosa acatado,,Odontologia (inferida pelo prefixo),,só xml2excel
+3096,Atendimento não confirmado pelo beneficiário,,Odontologia (inferida pelo prefixo),,só xml2excel
+3097,Tipo de atendimento incompatível com a segmentação assistencial contratada,,Odontologia (inferida pelo prefixo),,só xml2excel
+3098,O prestador possui pacote contratado para este procedimento. verifique o código correspondente,,Odontologia (inferida pelo prefixo),,só xml2excel
+3100,"Para liberar este acesso, entre em contato com a operadora e solicite o cadastramento do seu código de origem",,,,só xml2excel
+3101,O procedimento solicitado é de execução única e já foi realizado pelo beneficiário,,,,só xml2excel
+3102,É necessário ter um procedimento relacionado à solicitação,,,,só xml2excel
+3103,Solicitação de autorização fora do prazo acordado,,,,só xml2excel
+3104,"Recusado, conforme junta médica/odontológica",,,,só xml2excel
+3105,Item com utilização suspensa pelo órgão competente,,,,só xml2excel
+3106,Registro anvisa inválido ou não informado,,,,só xml2excel
+3107,Item categorizado como não descartável,,,,só xml2excel
+3108,Item incluso no pacote negociado,,,,só xml2excel
+3109,Procedimento solicitado não autorizado por não constar do rol de procedimentos e eventos em saúde da ans,,,,só xml2excel
+3110,Bloqueio judicial,,,,só xml2excel
+3111,Campo condicionado não preenchido ou incorreto,,,,só xml2excel
+3112,Desconto de coparticipação/franquia conforme contrato,,,,só xml2excel
+3113,Necessário envio deradiografiaperiapical da região,,,,só xml2excel
+3114,Necessário envio de radiografia interproximal da região,,,,só xml2excel
+3115,Necessário envio de radiografia oclusal da região,,,,só xml2excel
+3116,Realização de procedimento com necessidade estética,,,,só xml2excel
+3117,Procedimento odontológico com indicação técnica em prognóstico desfavorável,,,,só xml2excel
+3118,Necessário enviar termo de consentimento informado,,,,só xml2excel
+3119,Necessário enviar termo de responsabilidade profissional,,,,só xml2excel
+3120,Necessário o envio do pedido do profissional solicitante,,,,só xml2excel
+3121,Item autorizado e ainda não indenizado,,,,só xml2excel
+3122,Solicitação de reembolso em plano sem direito à livre escolha,,,,só xml2excel
+3123,Item para a mesma finalidade já autorizado,,,,só xml2excel
+3124,Radiografia sugere indicação de exodontia,,,,só xml2excel
+3125,Radiografia sugere indicação de retratamento endodontico,,,,só xml2excel
+3126,Cobrança de item anterior à data de realização,,,,só xml2excel
+3127,Imagem sugere alteração patológica,,,,só xml2excel
+3128,Imagem sugere presença de artefato de imagem,,,,só xml2excel
+3129,Imagem sugere presença de corpo estranho,,,,só xml2excel
+3130,Imagem sugere implante em processo de osseointegração,,,,só xml2excel
+3131,Enviar plano de tratamento ortodôntico inicial,,,,só xml2excel
+3132,Enviar plano de tratamento ortodôntico intermediário,,,,só xml2excel
+3133,Tratamento ortodôntico concluído,,,,só xml2excel
+3134,Tratamento ortodôntico emfase de contenção,,,,só xml2excel
+3135,Profissional informado para reembolso pertence a rede da operadora,,,,só xml2excel
+3136,Procedimento ou item assistencial autorizado,,,,só xml2excel
+3137,Procedimento prevê coparticipação/franquia conforme contrato,,,,só xml2excel
+3138,Condição clínica incompatível com a solicitação,,,,só xml2excel
+3139,Tratamento ortodontico suspenso a pedido do dentista,,,,só xml2excel
+3140,Abandono de tratamento pelo beneficiário,,,,só xml2excel
+3141,Beneficiário não possui cobertura para assistência ambulatorial,,,,só xml2excel
+3142,Item não contratado,,,,só xml2excel
+3143,Valor acatado por decisão judicial /liminar,,,,só xml2excel
+3144,Não é necessária autorização prévia,,,,só xml2excel
+3145,Não autorizado por motivo técnico,,,,só xml2excel
+3146,"Produto contratado não adaptado à lei 9.656/98, sem cobertura contratual para o item solicitado",,,,só xml2excel
+3147,Material passível de reprocessamento,,,,só xml2excel
+3148,Tipo de transação inválido,,,,só xml2excel
+3149,Indicador de envio em papel inválido,,,,só xml2excel
+3150,Código da tabela inválido,,,,só xml2excel
+3151,O estabelecimento de saúde para o qual foi solicitada a informação sobre partos não possuía vínculo com a operadora no período a que se refere a informação,,,,só xml2excel
+3152,O profissional para o qual foi solicitada a informação sobre partos não possuía vínculo com a operadora no período a que se refere a informação,,,,só xml2excel
+3153,O estabelecimento de saúde para o qual foi solicitada a informação sobre partos não possui vínculo com a operadora,,,,só xml2excel
+3154,O profissional para o qual foi solicitada a informação sobre partos não possui vínculo com a operadora,,,,só xml2excel
+3155,Partograma ou relatório médico não disponível para consulta da operadora,,,,só xml2excel
+5001,Mensagem eletrônica fora do padrão TISS,,Técnico,Verificar conformidade com Padrão TISS.,ambas
+5002,Não foi possível validar o arquivo XML,,Técnico,Verificar estrutura do XML.,ambas
+5003,Endereço do remetente inválido,,Técnico,Verificar endereço.,ambas
+5004,Endereço do destinatário inválido,,Técnico,Verificar endereço.,ambas
+5005,Remetente não identificado,,Técnico,Identificar remetente.,ambas
+5006,Destinatário não identificado,,Técnico,Identificar destinatário.,ambas
+5007,Mensagem inconsistente ou incompleta,,Técnico,Revisar mensagem.,ambas
+5008,Espaço reservado para a caixa de saída insuficiente,,Técnico,Verificar caixa de saída.,ambas
+5009,Espaço reservado para a caixa de entrada insuficiente,,Técnico,Verificar caixa de entrada.,ambas
+5010,Envio de mensagem não foi terminado,,Técnico,Reenviar mensagem.,ambas
+5011,Envio de mensagem finalizada,,Técnico,Mensagem enviada com sucesso.,ambas
+5012,Recebimento de mensagem não finalizado,,Técnico,Reenviar mensagem.,ambas
+5013,Recebimento de mensagem finalizada,,Técnico,Mensagem recebida com sucesso.,ambas
+5014,Código hash inválido. mensagem pode estar corrompida.,,Técnico,Reenviar mensagem.,ambas
+5015,Número de guias/demonstrativos dentro da mensagem superior ao tamanho máximo permitido.,,Técnico,Dividir em lotes menores.,ambas
+5016,Sem nenhuma ocorrencia de movimento na competencia para envio a ans,Sem nenhuma ocorrência de movimento de inclusão na competência para envio a ANS.,Técnico,Verificar movimentação.,DIVERGENTE
+5017,Arquivo processado pela ans,,Técnico,Processamento concluído.,ambas
+5018,Certificado digital inválido,,Técnico,Verificar certificado digital.,ambas
+5019,Certificado digital vencido,,Técnico,Renovar certificado digital.,ambas
+5020,Certificado digital revogado,,Técnico,Emitir novo certificado.,ambas
+5021,Cadeia de certificação inválida,,Técnico,Verificar cadeia de certificação.,ambas
+5022,Assinatura digital não confere,,Técnico,Verificar assinatura digital.,ambas
+5023,Competência não está liberada para envio de dados,,Técnico,Verificar competência liberada.,ambas
+5024,Operadora inativa na competência dos dados,,Técnico,Verificar situação da operadora.,ambas
+5025,Data de registro da transação inválida,,Técnico,Verificar data.,ambas
+5026,Hora de registro da transação inválida,,Técnico,Verificar hora.,ambas
+5027,Registro ans da operadora inválido,,Técnico,Verificar registro ANS.,ambas
+5028,Versão do padrão inválida,,Técnico,Verificar versão do Padrão TISS.,ambas
+5029,Indicador inválido,,Técnico,Verificar indicador.,ambas
+5030,Código do munícipio inválido,Código do município inválido.,Técnico,Verificar código IBGE do município.,DIVERGENTE
+5031,Caráter de atendimento inválido,,Técnico,Verificar caráter do atendimento.,ambas
+5032,Indicador de recém-nato inválido,,Técnico,Verificar indicador.,ambas
+5033,Motivo de encerramento inválido,,Técnico,Verificar motivo.,ambas
+5034,Valor não informado,,Técnico,Informar valor.,ambas
+5035,Código da tabela de referência não informado,,Técnico,Informar tabela.,ambas
+5036,Código do grupo do procedimento inválido,,Técnico,Verificar grupo do procedimento.,ambas
+5037,Código do dente inválido,,Técnico,Verificar código do dente.,ambas
+5038,Código da região da boca inválido,,Técnico,Verificar região da boca.,ambas
+5039,Código da face do dente inválido,,Técnico,Verificar face do dente.,ambas
+5040,Valor deve ser maior que zero,,Técnico,Verificar valor informado.,ambas
+5041,Quantidade não informada,,Técnico,Informar quantidade.,ambas
+5042,Valor informado da guia diferente do somatório do valor informado dos itens,,Técnico,Conferir soma dos itens.,ambas
+5043,Motivo inválido,,Técnico,Verificar motivo.,ambas
+5044,Já existem informações na ans para a competência informada,,Técnico,Verificar competência.,ambas
+5045,Competência anterior não enviada,,Técnico,Verificar envio de competências anteriores.,ambas
+5046,Competência inválida,,Técnico,Verificar competência.,ambas
+5047,Número do lote não informado,,Técnico (inferida pelo prefixo),,só xml2excel
+5048,Data de nascimento do beneficiário inválida,,Técnico (inferida pelo prefixo),,só xml2excel
+5049,Valor total menor que zero na guia,,Técnico (inferida pelo prefixo),,só xml2excel
+5050,Valor informado inválido,,Técnico (inferida pelo prefixo),,só xml2excel
+5051,Competencia do arquivo diferente da competencia da data de processamento do lançamento,,Técnico (inferida pelo prefixo),,só xml2excel
+5052,Identificador inexistente,,Técnico (inferida pelo prefixo),,só xml2excel
+5053,Identificador já informado,,Técnico (inferida pelo prefixo),,só xml2excel
+5054,Identificador não encontrado,,Técnico (inferida pelo prefixo),,só xml2excel
+5055,Identificador já informado na competência,,Técnico (inferida pelo prefixo),,só xml2excel
+5056,Identificador não informado na competência,,Técnico (inferida pelo prefixo),,só xml2excel
+5057,Guia de consulta com mais de um procedimento,,Técnico (inferida pelo prefixo),,só xml2excel
+5058,Procedimento incompatível com o tipo de guia,,Técnico (inferida pelo prefixo),,só xml2excel
+5059,Exclusão inválida - existem lançamentos vinculados a esta forma de contratação,,Técnico (inferida pelo prefixo),,só xml2excel
+5060,Valor total pago diferente da soma das parcelas pagas no lançamento,,Técnico (inferida pelo prefixo),,só xml2excel
+5061,Tipo de atendimento operadora intermediária não informado,,Técnico (inferida pelo prefixo),,só xml2excel
+5062,Registro ans da operadora intermediária não informado,,Técnico (inferida pelo prefixo),,só xml2excel
