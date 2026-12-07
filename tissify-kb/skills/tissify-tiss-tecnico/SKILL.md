@@ -10,7 +10,7 @@ Ferramenta interna. A Tissify é serviço: todo resultado vira proposta para a c
 ## Arquivos
 - `tissify_tiss.py`: funções testadas (leitura segura, centavos, hash, XSD, demonstrativo, checagens, prioridade). Use-as em vez de reescrever.
 - `modelo_cadastro_convenio.csv`: campos do cadastro de regras por convênio (prazos, tabelas, regras de autorização e contraste, variante de hash, vigência e cláusula). Use-o como fonte do prazo, do valor esperado e do checklist; se faltar um campo, peça-o em vez de supor.
-- `brasindice_diario.py`: preço Brasíndice vigente na data do atendimento e valor esperado com o ajuste do convênio (`esperado <EAN|TUSS> --data AAAA-MM-DD --ajuste -15`). Use para o subpagamento de contraste e medicamento (codigoTabela 20). Nunca publique a tabela.
+- `brasindice_diario.py`: preço Brasíndice vigente na data do atendimento e valor esperado com o ajuste do convênio (`esperado <EAN|TUSS|código Brasíndice TISS> --data AAAA-MM-DD --ajuste -15 --tipo PMC|PF|FRACAO_PMC|FRACAO_PF`). Lê sozinho os TXT exportados pelo programa Brasíndice (PMC, PFB, Solução, Material; ISO-8859-1, sem cabeçalho, 15 ou 16 campos); `gdb-para-csv` exporta o banco Firebird da instalação (preço por alíquota de ICMS em BRAPRECOS.ALIQ1..6, alíquota por estado em BRAESTADOS). Use para o subpagamento de contraste e medicamento (codigoTabela 20). Nunca publique a tabela.
 - `tabela38_glosas_consolidada.csv`: 611 códigos de glosa. Não é a fonte oficial: confira no pacote da ANS antes de citar para cliente.
 
 ## Regras

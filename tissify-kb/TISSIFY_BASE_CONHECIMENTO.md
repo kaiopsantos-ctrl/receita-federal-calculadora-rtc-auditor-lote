@@ -1,8 +1,8 @@
-# Tissify — Base de conhecimento extraída de 10 repositórios
+# Tissify — Base de conhecimento extraída de 11 repositórios
 
-Versão 2 · 07/12/2026 · uso interno (v3: inclui Faturamento, cadastro por convênio e rotina diária do Brasíndice)
+Versão 4 · 07/12/2026 · uso interno (v3: Faturamento, cadastro por convênio e rotina diária do Brasíndice; v4: layout oficial do Brasíndice, vindo do brasindice-robot, seção 15)
 
-Este é o arquivo para anexar ao projeto. Ele junta tudo o que vale aproveitar de 10 repositórios do GitHub: código, regras, tabelas, processos, textos, ideias e erros a evitar. Foi filtrado pela realidade da Tissify: um serviço (não um software) de faturamento e recurso de glosa para clínicas de imagem e laboratórios do Paraná.
+Este é o arquivo para anexar ao projeto. Ele junta tudo o que vale aproveitar de 11 repositórios do GitHub: código, regras, tabelas, processos, textos, ideias e erros a evitar. Foi filtrado pela realidade da Tissify: um serviço (não um software) de faturamento e recurso de glosa para clínicas de imagem e laboratórios do Paraná.
 
 Arquivos que acompanham este documento (pasta `tissify-kb/`):
 
@@ -13,14 +13,14 @@ Arquivos que acompanham este documento (pasta `tissify-kb/`):
 | `codigo/tissify_tiss.py` | Código de referência reescrito do zero e testado: leitura segura, dinheiro em centavos, hash, XSD, demonstrativo, checagens e prioridade |
 | `skills/` e `*.zip` | 3 skills prontas para instalar no Claude (seção 10) |
 | `memoria/` | Memórias no formato do Claude Code (MEMORY.md + 3 arquivos) |
-| `codigo/brasindice_diario.py` | Rotina diária do Brasíndice: importa cada edição nova, guarda o histórico, mostra o que mudou e calcula o valor esperado na data do atendimento (seção 14) |
+| `codigo/brasindice_diario.py` | Rotina diária do Brasíndice: importa cada edição nova, guarda o histórico, mostra o que mudou e calcula o valor esperado na data do atendimento. Lê o TXT exportado pelo programa Brasíndice e o banco `.GDB` (seções 14 e 15) |
 | `modelo_cadastro_convenio.csv` | Modelo de cadastro de regras por convênio para imagem e laboratório: 35 campos, cada um com o motivo de existir (seção 13) |
 
 ---
 
 ## 0. Resumo em 10 linhas
 
-1. **Nenhum dos 10 repositórios é um motor confiável para usar como está.** Quatro são protótipos gerados por IA, com números inventados ou bugs graves. Aproveite ideias e trechos, não os sistemas.
+1. **Nenhum dos 11 repositórios é um motor confiável para usar como está.** Quatro são protótipos gerados por IA, com números inventados ou bugs graves. Aproveite ideias e trechos, não os sistemas.
 2. **O ativo mais valioso é a Tabela 38 (motivos de glosa).** Juntei duas versões em um CSV de 611 códigos. Ainda assim, **confira contra o pacote oficial da ANS** antes de usar com cliente.
 3. **O segundo ativo mais valioso é o hash do epílogo e o XML de recurso de glosa.** Os dois repositórios que calculam o hash **divergem na codificação**. Só um lote aceito por uma operadora real diz qual está certo (seção 4.3).
 4. **Nenhum repositório valida o XML contra o XSD oficial, exceto o gerador-de-recurso.** Esse é exatamente o diferencial nº 4 da Tissify. O código está em `tissify_tiss.validar_xsd`.
@@ -33,7 +33,7 @@ Arquivos que acompanham este documento (pasta `tissify-kb/`):
 
 ---
 
-## 1. Mapa dos 8 repositórios
+## 1. Mapa dos 11 repositórios
 
 | Repositório | O que é de fato | Maturidade | Licença | Valor para a Tissify |
 |---|---|---|---|---|
@@ -46,6 +46,7 @@ Arquivos que acompanham este documento (pasta `tissify-kb/`):
 | **ValidadorDeTISS** | Flask + OCR (Tesseract) que "valida" foto de guia contra um manual em PDF | Brinquedo: regras genéricas por regex | Nenhuma | **Baixo**: só o manual de preenchimento da Unimed Sobral (2014, TISS 3.02) como exemplo de checklist por operadora |
 | **Faturamento** | Script de terminal (Python, ~200 linhas) para cadastrar as regras contratuais de cada convênio em JSON | Exercício de iniciante; sem testes | Nenhuma | **Médio pela ideia**: cadastro de regras por convênio. Código descartável |
 | **LoadCenter_LC-download-site** | Só o site de venda do Load Center (programa Windows pago que baixa edições do portal Brasíndice com login automático) | O código do robô não está no repositório | Proprietária: proíbe engenharia reversa e redistribuição | **Só a ideia**: login com sessão, download por edição, uma pasta por edição |
+| **brasindice-robot** | Robô Java (2020–2021, Tiago Daniel Teixeira) que baixa o instalador do Brasíndice no portal, instala, exporta os TXT pelo próprio programa e lê o banco Firebird | Funcional na época; automação de teclado e mouse frágil; URLs de 2020 | MIT | **Alto pelo conhecimento**: layout real do TXT exportado, tabelas do banco (preço por alíquota de ICMS, novos, excluídos) e fluxo do portal. Reimplementado na seção 15 |
 | **receita-federal-calculadora-rtc-auditor-lote** | Auditoria tributária (CBS/IBS) de NF-e e NFS-e em lote | Organizado, 25 testes; motor fiscal com alíquotas fixas | MIT | **Médio** como arquitetura: formato do apontamento, agrupamento, relatórios |
 
 Autores: os 8 repositórios de faturamento e glosa são forks de terceiros (Peter Pedro, Rapha Bott, Mateus Fantazzini, Davi Ribeiro, Ismael Brito, Leandro César/Syneri, João Eduardo Sens/Sens Labs e outros). **Syneri e Sens Labs são possíveis concorrentes** da área de saúde e IA.
@@ -491,7 +492,8 @@ Elas funcionam junto com as skills que você já tem (`tissify-copy` e `tissify-
 4. [ ] Preencher `modelo_cadastro_convenio.csv` para cada convênio da ND/Artro, com a cláusula de cada regra (seção 13).
 5. [ ] Montar o checklist pré-envio por convênio (seção 8, item 2).
 6. [ ] Definir o modelo do diagnóstico de faturamento com os blocos da seção 8, item 1.
-7. [ ] Brasíndice: confirmar no contrato da assinatura se o download automatizado e o uso para conferir guias de clientes são permitidos; depois rodar `brasindice_diario.py inspecionar` na primeira edição real (seção 14).
+7. [ ] Brasíndice: confirmar no contrato da assinatura se o download automatizado e o uso para conferir guias de clientes são permitidos; depois rodar `brasindice_diario.py inspecionar` na primeira edição real (seções 14 e 15).
+9. [ ] Brasíndice: descobrir como a assinatura entrega a tabela hoje (TXT exportado pelo programa, banco `.GDB` ou outro formato) e qual alíquota de ICMS vale para o PR (`BRAESTADOS`); conferir com o contador (seção 15).
 8. [ ] Avaliar o Raio-X do PDA 057 para o PR como conteúdo de prospecção.
 
 ---
@@ -552,7 +554,7 @@ O que importa para conferir guia é o **preço vigente na data do atendimento**,
 
 | Função | Detalhe |
 |---|---|
-| Fonte "pasta" (padrão) | Importa o que cair na pasta de entrada (CSV, TXT, XLSX ou ZIP). O nome precisa ter número e data, como `ed1247_2026-12-01.csv` |
+| Fonte "pasta" (padrão) | Importa o que cair na pasta de entrada (CSV, TXT, XLSX ou ZIP). O nome precisa ter a data (`PMC_01122026.txt` ou `ed1247_2026-12-01.csv`). No layout de exportação o número da edição vem do próprio arquivo. Arquivo com erro fica na entrada, e a rotina sai com código 1 |
 | Fonte "portal" (opcional) | Login e download com Playwright. Os seletores são gravados por você com `playwright codegen`; as credenciais ficam só em variáveis de ambiente; a sessão fica só na memória |
 | Leitura | Reconhece colunas por sinônimo (PMC, PF, EAN, TUSS, laboratório, apresentação...), aceita mapeamento manual, largura fixa e centavos implícitos |
 | Histórico | SQLite com uma linha por edição. **Nunca sobrescreve.** Reimportar o mesmo arquivo é ignorado (SHA-256) |
@@ -575,3 +577,66 @@ O que importa para conferir guia é o **preço vigente na data do atendimento**,
 2. **Coluna certa.** Quando o arquivo traz preço por alíquota de ICMS, aponte a coluna da alíquota usada no Paraná (confirme com o contador) e o tipo de preço que o contrato manda usar (PMC ou PF).
 3. **Primeira edição real.** Rode `inspecionar`, confira as colunas reconhecidas e ajuste o `brasindice_config.json`. Sem coluna de preço reconhecida, a importação para com erro, de propósito.
 4. **Alternativa pública para medicamentos:** a tabela CMED da Anvisa (preço máximo). Não substitui o Brasíndice quando o contrato cita Brasíndice; serve como teto de referência.
+
+---
+
+## 15. brasindice-robot — o formato real do Brasíndice
+
+**O que é.** Robô em Java (MIT, 2020–2021, autor Tiago Daniel Teixeira). Fluxo: entra no portal do Brasíndice, baixa o instalador da edição, instala no Windows, abre o programa, exporta os arquivos TXT por atalhos de teclado e lê o banco Firebird (`.GDB`) da instalação. Era o único dos 11 repositórios com o **formato real** da tabela. O código não foi copiado: o formato foi reimplementado no `brasindice_diario.py`.
+
+### 15.1 Layout do TXT exportado (agora lido automaticamente)
+
+- Codificação ISO-8859-1, sem cabeçalho, campos entre aspas separados por `","`.
+- Quatro arquivos por edição: **PMC**, **PFB** (preço de fábrica), **Solução** e **Material**. O nome do arquivo diz a categoria.
+- 15 campos (16 quando a exportação traz o EAN):
+
+| # | Campo | Uso na Tissify |
+|---|---|---|
+| 0–1 | Código e nome do laboratório | Parte da chave |
+| 2–3 | Código e nome do medicamento | Parte da chave; busca |
+| 4–5 | Código e descrição da apresentação | Parte da chave (laboratório + medicamento + apresentação) |
+| 6 | Preço da embalagem | PMC ou PF, conforme o campo 8 |
+| 7 | Quantidade da fração | Unidades por embalagem |
+| 8 | Tipo de preço (PMC/PFB) | Decide a coluna |
+| 9 | Preço da fração | Para convênio que paga por ampola ou comprimido |
+| 10 | Número da edição | O número vem do arquivo, não do nome |
+| 11 | IPI | Guardado |
+| 12 | Portaria PIS/COFINS (S/N) | Guardado; separa lista positiva/negativa |
+| 13 | EAN (só na versão de 16 campos) | Busca |
+| 13/14 | Código Brasíndice TISS (10 dígitos) | Busca; é o código que vai na guia em algumas operadoras |
+| 14/15 | TUSS (8 dígitos) | Busca |
+
+O `brasindice_diario.py` reconhece esse layout sozinho. Junta PMC e PFB do mesmo item numa linha, guarda o preço da fração separado para PMC e PF e marca uso restrito hospitalar quando a descrição diz "RESTRITO HOSP".
+
+### 15.2 Banco Firebird da instalação (`.GDB`)
+
+| Tabela | Conteúdo | Para que serve |
+|---|---|---|
+| `BRAPRECOS` | Preços, com `ALIQ1` a `ALIQ6` (um preço por alíquota de ICMS) | O TXT traz uma alíquota só; o banco traz todas |
+| `BRAESTADOS` | Estado → alíquota | Diz qual coluna `ALIQn` vale para o PR |
+| `BRAPARAMETROS` | Número e data da edição | Confirma a edição |
+| `BRANOVOS` / `BRAEXCLUIDOS` | Itens que entraram e saíram na edição | Confere o relatório de mudanças |
+
+Comando novo: `python brasindice_diario.py gdb-para-csv CAMINHO.GDB`. Exporta essas tabelas para CSV e põe os preços na pasta de entrada. Precisa do pacote `firebird-driver` e do cliente Firebird. A senha vem de `BRASINDICE_GDB_SENHA` (padrão de fábrica do Firebird: `masterkey`). **Não foi testado com um banco real**: não havia um `.GDB` disponível.
+
+### 15.3 Melhorias no `brasindice_diario.py` (v4)
+
+- Lê o layout de exportação; com cabeçalho e largura fixa continua funcionando.
+- Junta vários arquivos da mesma edição (PMC + PFB + Solução + Material) sem duplicar item. Para se o número dentro do arquivo não bater com o informado.
+- Relatório de mudanças: só marca "removido" quando a categoria já chegou na edição nova. Assim, um arquivo de Material atrasado não aparece como milhares de remoções.
+- `esperado --tipo PMC | PF | FRACAO_PMC | FRACAO_PF`; busca por EAN, TUSS, código Brasíndice TISS ou chave.
+- Testado com dados fictícios: duas edições, PMC + PFB + Material; PMC R$ 150,00 → R$ 157,50 (+5%); valor esperado com −15% na edição nova = R$ 133,88; PF R$ 380,00; fração PMC R$ 100,00.
+
+### 15.4 O que NÃO copiar do robô
+
+1. **Automação de teclado e mouse** no instalador e no programa: quebra com qualquer mudança de tela, resolução ou versão do Windows.
+2. **Credenciais na URL e login por HTTP sem TLS**: a senha trafega aberta e fica em log de proxy e histórico.
+3. **Senha "criptografada" em Base64**: Base64 não é criptografia. Use variável de ambiente ou o cofre do sistema.
+4. **URLs do portal (2020)**: não foi possível verificar se ainda valem; o site do Brasíndice não abre deste ambiente. Confira com a sua assinatura.
+
+### 15.5 Caminho recomendado
+
+1. Ver com o Brasíndice como a assinatura entrega a tabela hoje e o que o contrato permite (tarefa 7 da seção 12).
+2. Se for pelo programa: exportar os 4 TXT a cada edição (é rápido e manual) e soltar na pasta de entrada. A rotina diária faz o resto.
+3. Se precisar do preço por alíquota do PR: usar `gdb-para-csv` no banco da instalação.
+4. Só automatizar o download depois de confirmar o contrato, e nunca pela interface gráfica.
