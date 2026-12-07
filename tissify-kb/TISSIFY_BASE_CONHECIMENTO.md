@@ -1,0 +1,490 @@
+# Tissify — Base de conhecimento extraída de 8 repositórios
+
+Versão 1 · 07/12/2026 · uso interno
+
+Este é o arquivo para anexar ao projeto. Ele junta tudo o que vale aproveitar de 8 repositórios do GitHub: código, regras, tabelas, processos, textos, ideias e erros a evitar. Foi filtrado pela realidade da Tissify: um serviço (não um software) de faturamento e recurso de glosa para clínicas de imagem e laboratórios do Paraná.
+
+Arquivos que acompanham este documento (pasta `tissify-kb/`):
+
+| Arquivo | O que é |
+|---|---|
+| `TISSIFY_BASE_CONHECIMENTO.md` | Este documento |
+| `tabela38_glosas_consolidada.csv` | 611 códigos de glosa (Tabela 38 da TISS), juntando duas fontes, com categoria e ação sugerida |
+| `codigo/tissify_tiss.py` | Código de referência reescrito do zero e testado: leitura segura, dinheiro em centavos, hash, XSD, demonstrativo, checagens e prioridade |
+| `skills/` e `*.zip` | 3 skills prontas para instalar no Claude (seção 10) |
+| `memoria/` | Memórias no formato do Claude Code (MEMORY.md + 3 arquivos) |
+
+---
+
+## 0. Resumo em 10 linhas
+
+1. **Nenhum dos 8 repositórios é um motor confiável para usar como está.** Quatro são protótipos gerados por IA, com números inventados ou bugs graves. Aproveite ideias e trechos, não os sistemas.
+2. **O ativo mais valioso é a Tabela 38 (motivos de glosa).** Juntei duas versões em um CSV de 611 códigos. Ainda assim, **confira contra o pacote oficial da ANS** antes de usar com cliente.
+3. **O segundo ativo mais valioso é o hash do epílogo e o XML de recurso de glosa.** Os dois repositórios que calculam o hash **divergem na codificação**. Só um lote aceito por uma operadora real diz qual está certo (seção 4.3).
+4. **Nenhum repositório valida o XML contra o XSD oficial, exceto o gerador-de-recurso.** Esse é exatamente o diferencial nº 4 da Tissify. O código está em `tissify_tiss.validar_xsd`.
+5. **"Informado menos pago não é glosa."** Antes de falar em perda, confira se a guia está fechada (pago + glosa = informado). O resto é pendência ou guia omissa (seção 5.2).
+6. **"Guia omissa" (enviada e não respondida) é a ideia de produto mais forte** que apareceu. Mas ela é cobrança ou reapresentação, não recurso de glosa.
+7. **A ANS não recebe o motivo das glosas.** Os dados de motivo por convênio que a Tissify acumular serão inéditos. Isso é argumento de venda e ativo futuro.
+8. **Os números de mercado publicáveis são só do estudo glosa-aberta**, que é hospitalar. Não servem para afirmar nada sobre clínica de imagem (seção 7).
+9. **Três repositórios não têm licença** (GlosaZero, gerador-de-recurso, assistente). Reimplemente as ideias; não copie o código.
+10. **Prazo de recurso é contratual, por operadora.** Nenhum repositório tem esse dado de verdade. Monte a planilha de prazos por convênio do Paraná.
+
+---
+
+## 1. Mapa dos 8 repositórios
+
+| Repositório | O que é de fato | Maturidade | Licença | Valor para a Tissify |
+|---|---|---|---|---|
+| **gerador-de-recurso-de-glosa-ans** | App desktop (Tkinter) que lê o XML SP-SADT enviado e gera o XML `RECURSO_GLOSA` com hash e validação XSD | Funcional, 1 arquivo, sem testes | **Nenhuma** | **Alto**: estrutura do XML de recurso, hash, XSD |
+| **Glosas-XML-para-Excel** | App desktop (PyQt5) que transforma o XML de retorno em Excel de glosas | Funcional e simples, já usado de verdade | GPL-3 | **Alto**: tabela de 603 códigos e nomes de tag reais do demonstrativo |
+| **assistente-glosas-tiss** ("Tissê") | Chatbot Streamlit + Gemini com RAG sobre as tabelas TISS (trabalho de curso da DIO) | Funcional, educacional | Nenhuma ("fins educacionais") | **Alto**: 527 códigos com categoria e ação, prompts anti-alucinação, texto do processo de recurso |
+| **glosa-aberta** | Estudo estatístico dos dados abertos do TISS hospitalar 2025 (8 milhões de internações) | Rigoroso, 11 testes passando, revisão adversarial | MIT + CC BY 4.0 | **Alto**: conceitos de conciliação, números citáveis com fonte, método de credibilidade |
+| **GlosaZero** | SaaS (FastAPI + Next.js) que cruza envio × retorno, gera fila e XML de recurso | Protótipo gerado por IA em uma tacada; bugs graves | **Nenhuma** | **Médio**: modelo de conciliação, KPIs, modelos de justificativa. Motor não confiável |
+| **auditaglosa** | Next.js que lê um CSV de glosas e vende o "ofício de recurso" via Stripe | Protótipo; 7 de 8 códigos de glosa errados; paywall burlável | Nenhuma | **Baixo**: só a ideia de "valor recuperável" e o alerta do que não fazer |
+| **ValidadorDeTISS** | Flask + OCR (Tesseract) que "valida" foto de guia contra um manual em PDF | Brinquedo: regras genéricas por regex | Nenhuma | **Baixo**: só o manual de preenchimento da Unimed Sobral (2014, TISS 3.02) como exemplo de checklist por operadora |
+| **receita-federal-calculadora-rtc-auditor-lote** | Auditoria tributária (CBS/IBS) de NF-e e NFS-e em lote | Organizado, 25 testes; motor fiscal com alíquotas fixas | MIT | **Médio** como arquitetura: formato do apontamento, agrupamento, relatórios |
+
+Autores: os 7 repositórios de glosa são forks de terceiros (Peter Pedro, Rapha Bott, Mateus Fantazzini, Leandro César/Syneri, João Eduardo Sens/Sens Labs e outros). **Syneri e Sens Labs são possíveis concorrentes** da área de saúde e IA.
+
+---
+
+## 2. Princípios que saem desta análise (para o sistema e para a operação)
+
+1. **Toda regra precisa de fonte.** Código de glosa → Tabela 38 oficial. Prazo → contrato da operadora. Número de mercado → estudo citado. Os repositórios que erraram (auditaglosa, GlosaZero) escreveram códigos "de memória".
+2. **Dinheiro sempre em centavos (inteiro).** Nunca em float. (GlosaZero acertou nisso; o gerador-de-recurso usa `float`.)
+3. **Nunca invente valor padrão quando o dado falta.** O auditaglosa preenche valor vazio com R$ 150 e glosa vazia com 1001. Na Tissify, um dado faltante gera pendência para conferência humana.
+4. **Validar no XSD da ANS antes de qualquer envio.** Hash e schema são os motivos clássicos de rejeição do arquivo inteiro.
+5. **Conciliar item a item, em vários demonstrativos.** A operadora paga o mesmo lote em mais de um retorno. Só marque guia omissa depois de um prazo de tolerância.
+6. **Correção só com aprovação da clínica.** O "espelho de recurso" em PDF (ideia do GlosaZero) é o documento de aprovação.
+7. **Separar Fato, Inferência e Hipótese** em todo relatório ao cliente (método do glosa-aberta).
+8. **Não guardar o que não precisa.** Para conciliar bastam número da guia, senha, procedimento e valores. Nome e carteira do beneficiário ficam fora da base da Tissify sempre que possível (LGPD, art. 5º II: dado de saúde é sensível; RN ANS 501/2022, art. 21).
+
+---
+
+## 3. Tabela 38 — motivos de glosa
+
+### 3.1 O que foi consolidado
+
+`tabela38_glosas_consolidada.csv`, com as colunas:
+- `codigo`, `descricao`;
+- `descricao_alternativa`, quando as fontes divergem;
+- `categoria`;
+- `observacao_acao`, o que verificar;
+- `fonte`.
+
+| Situação | Códigos |
+|---|---|
+| Iguais nas duas fontes | 492 |
+| Divergentes (quase todos só acento ou pontuação) | 28 |
+| Só no Glosas-XML-para-Excel (31xx e 50xx) | 84 |
+| Só no assistente-glosas-tiss | 7 (1909, 2424, 2701, 2709, 2906, 3005, 3006) |
+| **Total** | **611** |
+
+Divergências de conteúdo, não só de acento:
+- 1835/1836: "Analgesia" × "Analogia" por dia subsequente;
+- 3016: "na mesma especialidade" × "pelo mesmo profissional, na mesma especialidade";
+- 5016;
+- 2211: "pacote negociado" × "pacote".
+
+Faixas por prefixo:
+
+| Prefixo | Assunto |
+|---|---|
+| 10–11 | Beneficiário e protocolo |
+| 12 | Prestador |
+| 13 | Guia |
+| 14 | Autorização |
+| 15–16 | Clínico |
+| 17 | Financeiro |
+| 18 | Procedimento |
+| 19 | Internação |
+| 20 | Material |
+| 21 | Medicamento |
+| 22 | OPME |
+| 23 | Gases |
+| 24 | Taxas |
+| 25 | Série |
+| 26 | Honorário |
+| 27 | Exame |
+| 28 | Pacote |
+| 29 | Recurso de glosa |
+| 30–31 | Odontologia (31xx sem categoria confirmada) |
+| 50 | Técnico/TISS |
+
+**Para imagem e laboratório, as faixas que mais importam:** 10 (beneficiário), 13 (guia), 14 (autorização e senha), 17 (financeiro e valor), 18 (procedimento), 20/21 (contraste e material) e 27 (exame).
+
+### 3.2 O que NÃO usar
+
+- **auditaglosa** (`lib/tiss-engine.ts`): 7 de 8 códigos estão errados. Exemplos:
+  - 1006 é "Atendimento após o desligamento do beneficiário", não "guia sem assinatura";
+  - 1801 é "Procedimento inválido";
+  - 2501 é "Procedimento em série inválido", não carência.
+- **GlosaZero** (`table38_rules.py`): 22 códigos escritos de memória. Carência é 1007, não 1012. 9901 e 9902 são códigos internos inventados, e mandá-los para a operadora faz o recurso ser recusado.
+- A classificação "reversível / não reversível" desses dois repositórios é opinião, não dado.
+
+### 3.3 Próximo passo obrigatório
+
+Baixe o pacote TISS vigente no portal da ANS (Padrão TISS > Componente de Representação de Conceitos em Saúde > Tabela 38) e compare com o CSV. O pacote vem em Excel; a comparação é a mesma que fiz entre as duas fontes. Só depois use as descrições em texto de recurso.
+
+---
+
+## 4. Técnica TISS: XML, hash, schema e recurso
+
+### 4.1 Ler XML com segurança e tolerância (código: `tissify_tiss.py`)
+
+- **Bloquear DTD e entidades (XXE)**: `resolve_entities=False, no_network=True`. Ideia vinda do auditor-lote e do GlosaZero (`defusedxml`).
+- **Ignorar o prefixo de namespace.** Cada sistema grava `ans:`, `tiss:`, `ns2:` ou nenhum. Use o nome local da tag (`local()`).
+- **Tentar várias codificações.** Sistemas antigos declaram UTF-8 e gravam Latin-1. Ordem: declarada → utf-8 → iso-8859-1 → windows-1252.
+- **Detectar a versão** pela tag `Padrao` (4.x) ou `versaoPadrao` (3.x).
+- **Detectar arquivo trocado** (ideia do GlosaZero): olhe os primeiros 8 KB. `loteGuias` é envio; `demonstrativoAnaliseConta` é retorno. Avise antes de processar.
+- **Detectar reimportação** pelo SHA-256 do arquivo.
+
+### 4.2 Estrutura do demonstrativo de retorno
+
+A estrutura que o **Glosas-XML-para-Excel** usa contra XML reais é a referência:
+
+```
+demonstrativoAnaliseConta
+ └ dadosConta / dadosProtocolo (numeroLotePrestador, numeroProtocolo)
+    └ relacaoGuias (numeroGuiaPrestador, numeroGuiaOperadora, senha,
+       │            valorInformadoGuia, valorLiberadoGuia, valorGlosaGuia,
+       │            motivoGlosaGuia/codigoGlosa  ← glosa da guia inteira)
+       └ detalhesGuia (dataRealizacao, procedimento/codigoTabela, codigoProcedimento,
+                      valorInformado, valorLiberado,
+                      relacaoGlosa/valorGlosa + tipoGlosa  ← glosa do item)
+```
+
+- **Glosa pode vir na guia** (`motivoGlosaGuia`) **ou no item** (`relacaoGlosa`). Leia as duas.
+- O **GlosaZero procura `dadosGuia`/`guiaAnalisada`**, provavelmente nomes errados. O XML real devolveria zero guias e marcaria o lote inteiro como omisso.
+- **Bug no Glosas-XML-para-Excel** (`parseXML.py`, cálculo do relatório por guia): usa `dfProcedimentos` no lugar de `dfGuias`.
+- **Confirme as tags no XSD** da versão de cada operadora.
+
+### 4.3 Hash do epílogo — atenção à divergência
+
+A regra é o MD5 da concatenação dos textos de todas as tags folha, na ordem do documento, sem o `epilogo`. Os dois repositórios implementam de formas diferentes:
+
+| | gerador-de-recurso | GlosaZero |
+|---|---|---|
+| Espaços | mantém o texto como está | apara (`strip`) cada texto |
+| Codificação antes do MD5 | UTF-8 | ISO-8859-1 (depois de sanear) |
+
+Com texto só ASCII, os dois dão o mesmo hash. **Com acento** ("abdômen", "Conceição"), dão hashes diferentes. Verifiquei isso no teste.
+
+**Como resolver:** pegue um XML que uma operadora do Paraná **aceitou** e rode `conferir_hash()`. A função calcula as duas variantes e diz qual confere. Grave a resposta por operadora.
+
+Também vale: `sanear_latin1()` troca travessão, aspas curvas e reticências antes de gravar. Justificativa colada do Word quebra o ISO-8859-1.
+
+### 4.4 Validação no XSD oficial
+
+- `validar_xsd(root, pasta_schemas)` procura `tissV4_01_00.xsd` (ou a versão do arquivo) na pasta do pacote da ANS e devolve os erros com o número da linha.
+- O pacote tem vários XSD que se importam: mantenha todos juntos.
+- O gerador-de-recurso aceita até o `.zip` do pacote e extrai sozinho, uma boa ideia de usabilidade.
+
+### 4.5 XML de recurso de glosa (`RECURSO_GLOSA`)
+
+Ordem dos elementos (`ctm_recursoGlosa`, segundo o gerador-de-recurso; confirme no XSD):
+
+```
+mensagemTISS
+ cabecalho
+   identificacaoTransacao: tipoTransacao=RECURSO_GLOSA, sequencialTransacao,
+                           dataRegistroTransacao, horaRegistroTransacao
+   origem/identificacaoPrestador/codigoPrestadorNaOperadora
+   destino/registroANS
+   Padrao
+ prestadorParaOperadora/recursoGlosa/guiaRecursoGlosa
+   registroANS, numeroGuiaRecGlosaPrestador, nomeOperadora (máx. 70),
+   objetoRecurso (1=protocolo, 2=guia), dadosContratado/codigoPrestadorNaOperadora,
+   numeroLote, numeroProtocolo,
+   opcaoRecurso/recursoGuia (numeroGuiaOrigem, senha,
+     opcaoRecursoGuia/itensGuia: sequencialItem, dataInicio,
+       procRecurso (codigoTabela, codigoProcedimento, descricaoProcedimento),
+       codGlosaItem, valorRecursado, justificativaItem)
+   valorTotalRecursado, dataRecurso
+ epilogo/hash
+```
+
+Regras de negócio que funcionam:
+- **um arquivo por par (lote, protocolo)**;
+- sequencial de transação incremental;
+- protocolo e lote obrigatórios por guia;
+- configuração por guia (código e justificativa), com padrão aplicável em lote.
+
+Erros a não repetir:
+
+| Erro | Onde aparece | Correção |
+|---|---|---|
+| `valorRecursado` = valor total do item | gerador-de-recurso | Deve ser o **valor glosado** |
+| Um código de glosa por guia | gerador-de-recurso | O código é **por item** |
+| `codigoPrestadorNaOperadora` recebe o CNES | GlosaZero | São campos diferentes |
+| `numeroGuia*` recebe o número do lote | GlosaZero | Usar o número da guia |
+| `codigoTabela` sempre 22 | GlosaZero | Material e medicamento usam 19 e 20 |
+| Recurso com código 9901 para guia omissa | GlosaZero | Código inexistente; guia omissa não é glosa |
+| Ignora `outrasDespesas` | GlosaZero | **Contraste e material**, onde está boa parte das glosas de imagem |
+
+Outros pontos:
+- **A justificativa tem limite de 500 caracteres** (Componente Organizacional TISS, segundo o assistente). Escreva curto e objetivo.
+- **Recursos com protocolo** (fluxo TISS):
+  - Prestador → Operadora: `RecursoGlosa`;
+  - Operadora → Prestador: `RecebimentoRecursoGlosa` (protocolo);
+  - Operadora → Prestador: `RespostaRecursoGlosa`;
+  - Prestador → Operadora: `SolicitacaoStatusRecursoGlosa`.
+
+---
+
+## 5. Conciliação: envio × retorno (o miolo do serviço)
+
+### 5.1 Três tipos de perda (modelo do GlosaZero, corrigido)
+
+| Tipo | Como detectar | O que fazer |
+|---|---|---|
+| **Glosa explícita** | Item ou guia com código da Tabela 38 | Recurso (se procedente) ou correção de processo |
+| **Guia omissa** | Guia enviada que não aparece em **nenhum** demonstrativo depois do prazo de tolerância | Cobrança, questionamento do protocolo ou reapresentação. **Não é recurso de glosa** |
+| **Subpagamento silencioso** | Sem código de glosa, mas pago < quantidade × valor contratado (tolerância de 2 centavos) | Recurso por valor ou cobrança; exige a tabela contratada **com vigência** |
+
+Correções obrigatórias em relação ao GlosaZero:
+- acompanhar cada guia em **vários demonstrativos** (o segundo retorno de um lote gerou 24 omissas falsas no teste do agente);
+- casar item por (guia, sequencial, procedimento), **nunca** "pegar o primeiro item livre";
+- tratar reapresentação: a mesma guia pode voltar em outro lote;
+- incluir `outrasDespesas`;
+- a tabela contratada precisa de data de início e fim de vigência.
+
+### 5.2 Guia fechada e cascata do resíduo (do glosa-aberta, com base na ficha do PDA 057 da ANS)
+
+- **Guia fechada**: `pago + glosa ≥ informado − R$ 1`. Só nela faz sentido falar em taxa de glosa.
+- **"Informado − pago não é glosa."** No estudo hospitalar, a glosa explicava só 29% dessa diferença.
+- Cascata para explicar ao cliente onde está a diferença (cada guia cai na primeira regra que bater):
+
+| Ordem | Regra |
+|---|---|
+| 1 | Pago = 0 e glosa = 0 (sem retorno ainda) |
+| 2 | Valor preestabelecido em contrato |
+| 3 | Pacote |
+| 4 | Fornecimento direto pela operadora |
+| 5 | Pago > informado |
+| 6 | Restante |
+
+### 5.3 Checagens de sanidade (`checagens_sanidade()`)
+
+- informado ≤ 0;
+- pago negativo;
+- glosa > informado;
+- pago > informado (ou > 2× informado);
+- pago + glosa > informado + R$ 1;
+- **erro de escala ×1000**: informado ÷ pago entre 999 e 1001. Exemplo real: 69180 informado × 69,18 pago, vírgula perdida. O estudo achou mais de 84 mil itens assim. Vale checar também ×10 e ×100 **antes do envio**;
+- todos os itens múltiplos de 10 (valor sem centavos, sinal de digitação).
+
+### 5.4 Fila de recurso e prazos
+
+- **Prazo fatal** = data do demonstrativo + prazo contratual da operadora (dias corridos, salvo contrato).
+- **Prioridade** = centavos glosados ÷ dias restantes. Prazo vencido sai da fila e vai para análise.
+- **Faixas**:
+
+  | Faixa | Dias restantes |
+  |---|---|
+  | Crítico | ≤ 5 |
+  | Atenção | ≤ 15 |
+  | No prazo | acima de 15 |
+  | Prescrito | prazo vencido |
+
+- **Glosa pequena vale menos esforço.** No estudo hospitalar, 27% das contas glosadas perdem menos de 1% e somam 0,3% do valor glosado. Ordene pela curva ABC de valor glosado (A até 80%, B até 95%).
+- Regras do lote de recurso:
+  - uma operadora por lote;
+  - só itens em aberto;
+  - item vencido exige confirmação explícita;
+  - estados: aberto → em recurso → recuperado ou mantido.
+- **Prazo de recurso: não há fonte única.**
+  - O código 2907 da Tabela 38 diz "Prazo de 180 dias ultrapassado para solicitação de reanálise". É a descrição de um motivo de glosa, não uma regra geral.
+  - O prazo real está no **contrato** (Lei 13.003/2014; RN ANS 503/2022 trata da contratualização).
+  - **Tarefa:** planilha de prazos por convênio do Paraná, com a cláusula citada.
+
+### 5.5 Modelo de dados mínimo (do GlosaZero, completado)
+
+| Entidade | Campos principais |
+|---|---|
+| `Operadora` | registro ANS, nome, prazo de recurso (dias), variante de hash que confere, versão TISS |
+| `TabelaContratada` | operadora, código TUSS, tabela (18/19/20/22), valor em centavos, **vigência início/fim** |
+| `LoteEnvio` | número, operadora, versão, sha256, data de envio, protocolo |
+| `Guia` | número prestador/operadora, senha, data, tipo, status de conciliação, lote |
+| `Item` | sequencial, tabela, código, quantidade, unitário, total, **outras despesas** |
+| `Retorno` | protocolo, data do demonstrativo, sha256 (vários por lote) |
+| `Glosa` | item ou guia, código Tabela 38, valor, status, prazo fatal, justificativa, **aprovação da clínica (quem, quando)** |
+| `LoteRecurso` | operadora, lote, protocolo, hash, status (gerado, enviado, respondido) |
+
+Chave de idempotência da glosa: (guia, item, código). Se um item tem mais de um motivo, conteste pelo principal e cite os outros na justificativa.
+
+---
+
+## 6. Recurso de glosa: processo e textos
+
+### 6.1 Processo (do assistente-glosas-tiss, ajustado)
+
+**Antes de recorrer:**
+1. Identificar o código e ler a descrição oficial.
+2. Verificar a categoria.
+3. Conferir o contrato (prazo e regra).
+4. Reunir as evidências: pedido médico, laudo, senha, guia assinada, folha de sala.
+
+**Ao montar:**
+- citar o código;
+- uma justificativa objetiva (até 500 caracteres);
+- anexar o documento que prova o ponto;
+- respeitar o prazo.
+
+**Depois de enviar:**
+- registrar o protocolo;
+- consultar o status;
+- se a glosa for mantida (código 2902), decidir entre novo recurso e baixa definitiva.
+
+**Glosas do próprio recurso** (faixa 29): 2901 revisão inválida, 2903 sem justificativa, 2904 recurso duplicado, 2906 número de guia inválido, 2907/2909 prazo. Todas evitáveis com o checklist.
+
+### 6.2 Modelos de justificativa (reescritos em tom Tissify; mapear para o código oficial antes de usar)
+
+Use as variáveis `{guia}`, `{senha}`, `{tuss}`, `{data}`, `{lote}`, `{protocolo}`, `{valor_glosado}`, `{valor_contratado}`, `{valor_pago}`. Nenhum texto deve citar lei ou súmula sem número verificado.
+
+| Situação (para imagem e laboratório) | Texto-base | Anexo |
+|---|---|---|
+| Senha ou autorização questionada | "Procedimento {tuss} da guia {guia}, realizado em {data}, autorizado previamente pela operadora sob a senha {senha}, informada no lote {lote}. Solicitamos a revisão e o pagamento de {valor_glosado}." | Espelho da autorização |
+| Elegibilidade do beneficiário | "A operadora emitiu a senha {senha} para este atendimento, o que confirma a elegibilidade na data {data}. Solicitamos a revisão da glosa da guia {guia}." | Espelho da autorização |
+| Duplicidade (exame bilateral, regiões diferentes, mais de uma sessão) | "Não há duplicidade: são execuções distintas do procedimento {tuss} (lados ou regiões anatômicas diferentes), registradas sob a senha {senha}." | Laudo indicando lados ou regiões |
+| Valor abaixo do contratado | "O valor cobrado segue a tabela contratada vigente em {data} ({valor_contratado}). Foi liberado {valor_pago}. Solicitamos o complemento de {valor_glosado}." | Página da tabela ou cláusula |
+| Laudo ou resultado não recebido | "Segue o laudo assinado pelo médico responsável, referente à senha {senha}." | Laudo |
+| Pedido médico ausente ou ilegível | "Segue cópia legível do pedido médico, assinado e carimbado pelo solicitante." | Pedido |
+| Assinatura ausente | "Segue cópia da guia assinada pelo beneficiário e pelo executante." | Guia digitalizada |
+| Material ou contraste "incluso" | "O item {tuss} não faz parte de taxa ou pacote contratado e tem uso registrado no atendimento." | Registro de uso e cláusula |
+| Envio fora do prazo | "O lote {lote} foi transmitido em {data}, dentro do prazo contratual." | Protocolo de envio |
+
+**Não usar:**
+- "minuta de notificação extrajudicial" (GlosaZero), que tem tom agressivo e citações erradas (RN 503 rotulada como TISS; NIP, que é canal do beneficiário);
+- ofício do auditaglosa, que cita RN 305 (substituída pela RN 501/2022) e afirma "elegibilidade confirmada e cobertura contratual" para todas as guias sem verificar.
+
+### 6.3 Espelho de recurso para aprovação da clínica
+
+Um PDF por lote de recurso (ideia do GlosaZero) com:
+- dados da clínica e da operadora;
+- tabela guia a guia (código, valor, justificativa, anexo);
+- total;
+- campo "aprovado por / data".
+
+É o documento que materializa a promessa "nenhuma correção sem aprovação da clínica". Faça com fpdf2 (licença LGPL, leve).
+
+---
+
+## 7. Números de mercado que podem ser citados (e como)
+
+Todos vêm do **glosa-aberta**, com fonte nos dados abertos TISS da ANS 2025. São **internações hospitalares**, não clínica de imagem. O próprio estudo diz: "Nenhuma conclusão deste estudo vale para o TISS ambulatorial". Use para contexto, nunca como promessa.
+
+| Indicador | Valor | Forma correta de citar |
+|---|---|---|
+| Internações com alguma glosa (Brasil) | 42,1% | "Em 2025, 42% das internações pagas pelos planos tiveram alguma glosa (dados abertos ANS, estudo glosa-aberta)" |
+| Internações com glosa no **Paraná** | 48,5% (460.661 internações) | Idem, recorte PR |
+| Taxa de glosa em valor | 6,6% a 7,2% (com corte de extremos) | Nunca citar 12,4% ou 77,1% (inflados por erro de escala) |
+| Cooperativas médicas (Unimeds) | 42,7% em número, 4,9% em valor | Contexto do PR |
+| Glosa inicial × final (PDA 057, mediana) | 2,6% × 2,5% (1º semestre de 2025) | Sugere pouca reversão em recurso (inferência) |
+
+Não usar:
+- "5% a 12% do faturamento" (GlosaZero, sem fonte);
+- "média aceitável ANS até 5%" (auditaglosa, inventado);
+- projeções do simulador do GlosaZero (dados fixos no código).
+
+**Frase com fonte oficial para marketing:** "A ANS não recebe o motivo das glosas" (ficha técnica do PDA 057). Quem sabe por que a clínica é glosada é quem confere guia por guia.
+
+---
+
+## 8. Ideias de produto e marketing (priorizadas)
+
+**Fazer já (operação):**
+1. **Diagnóstico de faturamento** (a chamada para ação atual): ler os XML de retorno dos últimos meses e entregar:
+   - top motivos em R$ por convênio;
+   - guias não fechadas;
+   - guias omissas;
+   - erros de escala;
+   - fila de recurso por prazo.
+
+   Tudo com dados que a clínica já tem e sem gravar nome de paciente.
+2. **Checklist pré-envio por convênio**: carteira válida na data, senha presente e dentro da validade (código 1405), CBO e conselho, código TUSS da tabela contratada, contraste e material na guia certa, escala de valor, hash, XSD.
+3. **Planilha de prazos e regras por convênio do PR**, com a cláusula citada. Os manuais de preenchimento de cada operadora (como o da Unimed Sobral no ValidadorDeTISS, que é de 2014) viram itens do checklist. Busque os vigentes das Unimeds do PR e das demais operadoras.
+4. **Relatório mensal por convênio** (KPIs do GlosaZero):
+   - % de glosa;
+   - R$ retido (aberto + em recurso);
+   - R$ recuperado;
+   - prazo médio de processamento;
+   - guias omissas;
+   - top 5 motivos;
+   - "R$ que vencem em 7 dias".
+
+**Fazer depois (ativo e marketing):**
+
+5. **Raio-X público das operadoras do PR** com o PDA 057 da ANS. Ele traz por operadora:
+   - % de glosa inicial e final;
+   - **tempo médio de pagamento**;
+   - **guias sem retorno**.
+
+   O glosa-aberta baixou, mas não analisou, as duas últimas. É conteúdo de prospecção com fonte oficial. Cuidado ao nomear operadoras.
+6. **Estudo aberto "glosa ambulatorial no Paraná"** (SP/SADT, imagem e laboratório): a lacuna que o glosa-aberta deixou. Primeiro confirme se o TISS ambulatorial aberto traz campo de glosa. Mesmo método: código aberto, limites explícitos, DOI.
+7. **Assistente interno de consulta TISS** no modelo do Tissê:
+   - RAG sobre a Tabela 38, TUSS e manuais;
+   - modo local quando a IA falha;
+   - "não sei" quando a informação não está na base.
+
+   É ferramenta da equipe, não argumento de venda.
+
+**Não fazer:**
+- vender software com paywall;
+- simulador com números fixos;
+- prometer "glosa zero" ou porcentagem de recuperação;
+- OCR de foto de guia (ValidadorDeTISS): o XML já tem os dados estruturados.
+
+---
+
+## 9. Riscos e cuidados
+
+| Risco | Onde | Cuidado |
+|---|---|---|
+| Copiar código sem licença | GlosaZero, gerador-de-recurso, assistente, auditaglosa, ValidadorDeTISS | Reimplementar (como em `tissify_tiss.py`) ou pedir autorização |
+| GPL-3 contamina o código | Glosas-XML-para-Excel | A tabela de códigos é dado público da ANS (pode usar); o código, não copie para software fechado |
+| Dados de paciente | Todos guardam nome e carteira em texto puro | Não gravar; se precisar, cifrar e definir prazo de retenção; termo de confidencialidade com a clínica |
+| Paywall burlável | auditaglosa (`?paid=true`), GlosaZero (`demo-confirm-payment`) | Irrelevante para a Tissify (serviço), mas mostra o nível desses protótipos |
+| Números sem fonte | GlosaZero, auditaglosa, README do auditor-lote | Regra de prova da Tissify: `[PROVA PENDENTE]` |
+| Versão do TISS | Repositórios misturam 3.02, 3.05, 4.01 e 4.03 | Registrar a versão por operadora e validar no XSD correspondente |
+| Dados abertos em manutenção | glosa-aberta | Os números de 2025 podem mudar se a ANS republicar |
+
+---
+
+## 10. Skills prontas
+
+Na pasta `skills/` estão 3 skills no formato do Claude (`SKILL.md`). Para usar:
+- **no Claude.ai:** Configurações > Capacidades > Skills > enviar a pasta zipada;
+- **no Claude Code:** copiar para `~/.claude/skills/`.
+
+| Skill | Para que serve |
+|---|---|
+| `tissify-tiss-tecnico` | Ler, conferir e gerar XML TISS: demonstrativo, hash, XSD, recurso, checagens de valor |
+| `tissify-recurso-glosa` | Decidir se cabe recurso, escrever a justificativa no tom Tissify e montar o espelho para aprovação |
+| `tissify-diagnostico-faturamento` | Montar o diagnóstico de faturamento e o relatório mensal da clínica |
+
+Elas funcionam junto com as skills que você já tem (`tissify-copy` e `tissify-identidade-visual`).
+
+---
+
+## 11. Do auditor-lote (Receita Federal) — o que ficou da primeira análise
+
+- **Formato do apontamento**: `codigo, severidade, campo, mensagem, remediacao, fundamentacao`. Use para cada item do checklist; `fundamentacao` = código da Tabela 38 ou cláusula do convênio.
+- **Agrupamento por código** com contagem, guias afetadas e ordenação por severidade e ocorrência: é o formato do diagnóstico.
+- **Memória de cálculo por item**: trilha do que foi conferido e corrigido.
+- **Leitura de CSV/XLSX** com detecção de codificação e separador, para relatórios exportados do sistema da clínica.
+- **Relatórios HTML (arquivo único), PDF e CSV com BOM** (abre certo no Excel brasileiro).
+- Descartar o motor tributário e o painel React.
+- Tema de conteúdo possível: a reforma tributária muda a NFS-e das clínicas. Fora do posicionamento; só citar a LC 214/2025 diretamente.
+
+---
+
+## 12. Lista de tarefas que esta análise gera
+
+1. [ ] Baixar o pacote TISS vigente da ANS (XSD + Tabela 38) e comparar com `tabela38_glosas_consolidada.csv`.
+2. [ ] Rodar `conferir_hash()` em um lote **aceito** de cada operadora do PR e anotar a variante.
+3. [ ] Rodar `ler_demonstrativo()` em um XML de retorno real da ND/Artro (localmente, sem subir dado de paciente) e corrigir as tags que não baterem.
+4. [ ] Montar a planilha de prazos e regras por convênio do PR, com a cláusula de cada um.
+5. [ ] Montar o checklist pré-envio por convênio (seção 8, item 2).
+6. [ ] Definir o modelo do diagnóstico de faturamento com os blocos da seção 8, item 1.
+7. [ ] Avaliar o Raio-X do PDA 057 para o PR como conteúdo de prospecção.
