@@ -1,8 +1,8 @@
-# Tissify — Base de conhecimento extraída de 11 repositórios
+# Tissify — Base de conhecimento extraída de 12 repositórios
 
-Versão 4 · 07/12/2026 · uso interno (v3: Faturamento, cadastro por convênio e rotina diária do Brasíndice; v4: layout oficial do Brasíndice, vindo do brasindice-robot, seção 15)
+Versão 5 · 07/12/2026 · uso interno (v3: Faturamento, cadastro por convênio e rotina diária do Brasíndice; v4: layout oficial do Brasíndice, vindo do brasindice-robot, seção 15; v5: monitor diário de novidades da ANS, seção 16)
 
-Este é o arquivo para anexar ao projeto. Ele junta tudo o que vale aproveitar de 11 repositórios do GitHub: código, regras, tabelas, processos, textos, ideias e erros a evitar. Foi filtrado pela realidade da Tissify: um serviço (não um software) de faturamento e recurso de glosa para clínicas de imagem e laboratórios do Paraná.
+Este é o arquivo para anexar ao projeto. Ele junta tudo o que vale aproveitar de 12 repositórios do GitHub: código, regras, tabelas, processos, textos, ideias e erros a evitar. Foi filtrado pela realidade da Tissify: um serviço (não um software) de faturamento e recurso de glosa para clínicas de imagem e laboratórios do Paraná.
 
 Arquivos que acompanham este documento (pasta `tissify-kb/`):
 
@@ -14,13 +14,14 @@ Arquivos que acompanham este documento (pasta `tissify-kb/`):
 | `skills/` e `*.zip` | 3 skills prontas para instalar no Claude (seção 10) |
 | `memoria/` | Memórias no formato do Claude Code (MEMORY.md + 3 arquivos) |
 | `codigo/brasindice_diario.py` | Rotina diária do Brasíndice: importa cada edição nova, guarda o histórico, mostra o que mudou e calcula o valor esperado na data do atendimento. Lê o TXT exportado pelo programa Brasíndice e o banco `.GDB` (seções 14 e 15) |
+| `codigo/ans_monitor.py` | Monitor diário da ANS: notícias, página do Padrão TISS, consultas públicas, dados abertos e cadastro de operadoras. Classifica o que é relevante e avisa (seção 16) |
 | `modelo_cadastro_convenio.csv` | Modelo de cadastro de regras por convênio para imagem e laboratório: 35 campos, cada um com o motivo de existir (seção 13) |
 
 ---
 
 ## 0. Resumo em 10 linhas
 
-1. **Nenhum dos 11 repositórios é um motor confiável para usar como está.** Quatro são protótipos gerados por IA, com números inventados ou bugs graves. Aproveite ideias e trechos, não os sistemas.
+1. **Nenhum dos 12 repositórios é um motor confiável para usar como está.** Quatro são protótipos gerados por IA, com números inventados ou bugs graves. Aproveite ideias e trechos, não os sistemas.
 2. **O ativo mais valioso é a Tabela 38 (motivos de glosa).** Juntei duas versões em um CSV de 611 códigos. Ainda assim, **confira contra o pacote oficial da ANS** antes de usar com cliente.
 3. **O segundo ativo mais valioso é o hash do epílogo e o XML de recurso de glosa.** Os dois repositórios que calculam o hash **divergem na codificação**. Só um lote aceito por uma operadora real diz qual está certo (seção 4.3).
 4. **Nenhum repositório valida o XML contra o XSD oficial, exceto o gerador-de-recurso.** Esse é exatamente o diferencial nº 4 da Tissify. O código está em `tissify_tiss.validar_xsd`.
@@ -33,7 +34,7 @@ Arquivos que acompanham este documento (pasta `tissify-kb/`):
 
 ---
 
-## 1. Mapa dos 11 repositórios
+## 1. Mapa dos 12 repositórios
 
 | Repositório | O que é de fato | Maturidade | Licença | Valor para a Tissify |
 |---|---|---|---|---|
@@ -47,6 +48,7 @@ Arquivos que acompanham este documento (pasta `tissify-kb/`):
 | **Faturamento** | Script de terminal (Python, ~200 linhas) para cadastrar as regras contratuais de cada convênio em JSON | Exercício de iniciante; sem testes | Nenhuma | **Médio pela ideia**: cadastro de regras por convênio. Código descartável |
 | **LoadCenter_LC-download-site** | Só o site de venda do Load Center (programa Windows pago que baixa edições do portal Brasíndice com login automático) | O código do robô não está no repositório | Proprietária: proíbe engenharia reversa e redistribuição | **Só a ideia**: login com sessão, download por edição, uma pasta por edição |
 | **brasindice-robot** | Robô Java (2020–2021, Tiago Daniel Teixeira) que baixa o instalador do Brasíndice no portal, instala, exporta os TXT pelo próprio programa e lê o banco Firebird | Funcional na época; automação de teclado e mouse frágil; URLs de 2020 | MIT | **Alto pelo conhecimento**: layout real do TXT exportado, tabelas do banco (preço por alíquota de ICMS, novos, excluídos) e fluxo do portal. Reimplementado na seção 15 |
+| **ans-app** | App de BI (FastAPI + Vue) sobre as demonstrações contábeis das operadoras e o cadastro CADOP. Nasceu do teste técnico de raspagem da ANS (Anexos I e II do Rol) | Funcional, 127 testes; raspagem frágil (URLs fixas, `verify=False`, filtro de "Anexo I" que também pega o "Anexo II") | **Nenhuma** | **Médio**: fontes de dados abertos, CADOP com registro em 6 dígitos, lição do decimal com vírgula, agendamento e webhook. Reimplementado na seção 16 |
 | **receita-federal-calculadora-rtc-auditor-lote** | Auditoria tributária (CBS/IBS) de NF-e e NFS-e em lote | Organizado, 25 testes; motor fiscal com alíquotas fixas | MIT | **Médio** como arquitetura: formato do apontamento, agrupamento, relatórios |
 
 Autores: os 8 repositórios de faturamento e glosa são forks de terceiros (Peter Pedro, Rapha Bott, Mateus Fantazzini, Davi Ribeiro, Ismael Brito, Leandro César/Syneri, João Eduardo Sens/Sens Labs e outros). **Syneri e Sens Labs são possíveis concorrentes** da área de saúde e IA.
@@ -494,6 +496,7 @@ Elas funcionam junto com as skills que você já tem (`tissify-copy` e `tissify-
 6. [ ] Definir o modelo do diagnóstico de faturamento com os blocos da seção 8, item 1.
 7. [ ] Brasíndice: confirmar no contrato da assinatura se o download automatizado e o uso para conferir guias de clientes são permitidos; depois rodar `brasindice_diario.py inspecionar` na primeira edição real (seções 14 e 15).
 9. [ ] Brasíndice: descobrir como a assinatura entrega a tabela hoje (TXT exportado pelo programa, banco `.GDB` ou outro formato) e qual alíquota de ICMS vale para o PR (`BRAESTADOS`); conferir com o contador (seção 15).
+10. [ ] Monitor ANS: rodar `ans_monitor.py testar-fontes` num computador com acesso ao gov.br, corrigir as URLs que falharem, preencher `operadoras_clientes` com o registro ANS de cada convênio da ND/Artro e agendar (seção 16).
 8. [ ] Avaliar o Raio-X do PDA 057 para o PR como conteúdo de prospecção.
 
 ---
@@ -640,3 +643,82 @@ Comando novo: `python brasindice_diario.py gdb-para-csv CAMINHO.GDB`. Exporta es
 2. Se for pelo programa: exportar os 4 TXT a cada edição (é rápido e manual) e soltar na pasta de entrada. A rotina diária faz o resto.
 3. Se precisar do preço por alíquota do PR: usar `gdb-para-csv` no banco da instalação.
 4. Só automatizar o download depois de confirmar o contrato, e nunca pela interface gráfica.
+
+---
+
+## 16. Novidades da ANS no Tissify, todo dia (repositório ans-app + `ans_monitor.py`)
+
+**Resposta direta.** Dá para **detectar** automaticamente quase tudo o que a ANS publica. **Aplicar** automaticamente, não, e não deve. Uma norma nova precisa de leitura humana para saber:
+- quando vale;
+- qual é o prazo de adoção (versão TISS nova costuma ter meses de convivência);
+- a quem se aplica.
+
+Trocar o XSD ou a tabela de glosas no dia em que saem quebraria o envio de guias que as operadoras ainda recebem na versão anterior. O desenho certo tem três etapas:
+1. **o robô detecta e filtra;**
+2. **você lê e decide;**
+3. **a mudança entra na base (tabela 38, XSD, checklist, cadastro de convênio) com data de vigência.**
+
+"Qualquer documento" também é escopo demais. A ANS publica muito sobre planos, consumidores e operadoras, e quase nada disso afeta faturamento de clínica. Por isso o monitor pontua cada novidade.
+
+### 16.1 O que o repositório ans-app tem
+
+- **Sem licença:** reimplementado, nada copiado.
+- **Escopo:** BI das demonstrações contábeis das operadoras (sinistralidade, liquidez, provisões) e do cadastro de operadoras (CADOP), com agendamento mensal e aviso por webhook.
+- **Aproveitado:**
+  - os endereços de dados abertos (`dadosabertos.ans.gov.br/FTP/PDA/`, CADOP);
+  - o registro ANS sempre com 6 dígitos (`5711` = `005711`);
+  - a lição mais cara do projeto: **os valores da ANS vêm em formato brasileiro (`30.941.701.628,46`)**. Ler sem `decimal=","` zerou os centavos e fez o total de 2024 parecer 13 vezes menor. Os autores chegaram a culpar uma "lacuna da ANS" que não existia. É a mesma regra do item "dinheiro em centavos" da seção 4.
+- **Não copiar:**
+  - `verify=False` (desliga a checagem do certificado);
+  - URLs de anexos fixas no código;
+  - a busca de "ANEXO I" pelo texto do link, que também casa com "ANEXO II" e troca um arquivo pelo outro;
+  - anos fixos (2023 e 2024) no download.
+
+### 16.2 O que o `ans_monitor.py` faz (testado com páginas simuladas; só biblioteca padrão)
+
+| Fonte (tipo) | O que vira novidade |
+|---|---|
+| Notícias da ANS (página) | Link novo de notícia |
+| Página do Padrão TISS (página, peso extra, baixa anexos) | Componente novo (XSD, terminologia), nova versão; o ZIP é baixado com SHA-256 |
+| Consultas públicas (página) | Consulta nova |
+| Dados abertos PDA (listagem) | Pasta ou arquivo novo; sempre ao menos MÉDIA |
+| CADOP (arquivo) | Operadora que saiu da lista de ativas; operadora nova no PR; **operadora de cliente ausente = ALTA** |
+| Qualquer feed RSS/Atom | Item novo |
+
+- **Linha de base:** a primeira leitura só registra o que já existe; nada vira novidade. A partir da segunda, só entra o que é novo.
+- **Relevância:** soma de pesos de palavras-chave, todos editáveis no JSON. Exemplos: glosa 6, recurso de glosa 8, Tabela 38 8, TISS 5, TUSS 5, contratualização 5, liquidação 6, ressonância 3. A pontuação define a prioridade ALTA, MÉDIA ou BAIXA.
+- **Saídas:**
+  - relatório do dia em Markdown e CSV;
+  - aviso por webhook (Slack, Teams, Discord, Google Chat), com a URL guardada numa variável de ambiente;
+  - código de saída 3 quando há novidade ALTA, para o agendador destacar;
+  - `marcar ID --status lido|aplicado|ignorar` registra o que foi feito, como trilha de auditoria.
+- **Teste:** duas "visitas" simuladas.
+  - Na primeira, nenhuma novidade.
+  - Na segunda, 8 novidades. Ficaram como ALTA:
+    - a notícia "nova versão do Padrão TISS com mudança no recurso de glosa";
+    - o XSD 4.03 (que foi baixado);
+    - a RN de prazos de pagamento a prestadores;
+    - a pasta nova da TUSS nos dados abertos;
+    - a operadora de cliente que saiu do cadastro.
+  - "Campanha de vacinação" ficou como BAIXA.
+
+### 16.3 Limites (leia antes de confiar)
+
+1. **As URLs não foram conferidas.** Os sites do governo não abriram no ambiente onde o código foi escrito. Na primeira vez, rode `testar-fontes` num computador seu e corrija o que falhar no `ans_monitor_config.json`.
+2. **Página HTML muda de layout.** O monitor compara links, não o visual. Se o gov.br reorganizar a página, aparecem muitos "links novos" de uma vez. Marque-os como `ignorar` e siga.
+3. **O Diário Oficial ficou de fora.** A RN sai antes no DOU. A API oficial do DOU (INLABS) exige cadastro. Com cadastro, dá para adicionar como fonte. Até lá, a notícia da ANS costuma sair no mesmo dia.
+4. **Saída do CADOP não é prova de liquidação.** Pode ser cancelamento, incorporação ou mudança de registro. Serve de alerta para conferir e para segurar o faturamento, não de conclusão.
+5. **gov.br e certificado:** se der erro de certificado, instale a cadeia ICP-Brasil e aponte `SSL_CERT_FILE`. Nunca desligue a verificação.
+
+### 16.4 Como cada novidade entra no Tissify
+
+| Novidade | O que atualizar | Onde |
+|---|---|---|
+| Versão nova do Padrão TISS | Baixar o XSD, rodar `validar_xsd()` em lotes reais, anotar a data em que cada operadora passa a exigir | `tissify_tiss.py`, cadastro do convênio (`versao_tiss`) |
+| Tabela 38 ou TUSS nova | Comparar com `tabela38_glosas_consolidada.csv` (códigos novos, descrições alteradas) | Tabela 38 consolidada |
+| RN de contratualização ou prazos | Prazos de pagamento, recurso e reajuste | `modelo_cadastro_convenio.csv`, seção 5.4 |
+| Rol e DUT | Cobertura de exames de imagem e laboratório (motivo de glosa "não coberto") | Checklist pré-envio |
+| Operadora fora do CADOP | Avisar a clínica, rever o faturamento em aberto daquela operadora | Fila de recurso, contas a receber |
+| Consulta pública sobre prestadores | Avaliar participação e virar conteúdo de LinkedIn | Marketing (seção 8) |
+
+**Ideia de produto:** um resumo semanal "o que mudou na ANS e o que isso muda no seu faturamento", enviado às clínicas. Custo baixo com o monitor pronto, e posiciona a Tissify como quem acompanha a regra por elas.
