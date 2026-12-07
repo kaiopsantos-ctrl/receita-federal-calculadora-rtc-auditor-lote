@@ -1,0 +1,36 @@
+﻿bloco;campo;exemplo_de_preenchimento;por_que_importa
+Identificação;convenio_nome;(nome comercial);Busca e relatório
+Identificação;registro_ans;6 dígitos;Vai no cabeçalho do XML (destino/registroANS)
+Identificação;codigo_prestador_na_operadora;(código da clínica nessa operadora);"Origem do XML; não confundir com CNES"
+Identificação;portal_envio;(URL ou webservice);Onde enviar lote e recurso
+Versão;versao_tiss;4.01.00;Escolhe o XSD para validar
+Versão;variante_hash;latin1 ou utf8 (conferir_hash em lote aceito);Evita rejeição do lote por hash
+Prazos;prazo_envio_lote_dias;(dias após o atendimento);Fora do prazo gera glosa de prazo
+Prazos;prazo_recurso_dias;(dias);Prazo fatal da fila de recurso
+Prazos;prazo_recurso_conta_a_partir_de;data do demonstrativo / data do pagamento;Muda a data-limite
+Prazos;prazo_recurso_dias_corridos_ou_uteis;corridos / úteis;Muda a data-limite
+Prazos;prazo_pagamento_dias;(dias após o protocolo);Detecta atraso e guia sem retorno
+Prazos;tolerancia_guia_omissa_dias;(dias sem retorno antes de cobrar);Evita falsa guia omissa
+Tabelas;tabela_procedimentos;CBHPM (edição) / AMB / própria;Base do valor contratado
+Tabelas;ajuste_procedimentos;ex.: CBHPM 5ª ed. -20% / UCO R$ x;Calcular valor esperado
+Tabelas;porte_filme_ou_uco;(valor);Imagem: componente de filme/UCO
+Tabelas;tabela_materiais;Simpro / Brasíndice / própria (+ edição e ajuste);Contraste e material
+Tabelas;tabela_medicamentos;Brasíndice / Simpro / própria (+ ajuste);Contraste e medicamento
+Tabelas;tabela_contratada_arquivo;(nome do arquivo com código TUSS e valor);Subpagamento silencioso
+Regras;exige_autorizacao_para;(lista de exames ou 'todos acima de R$ x');Glosa de senha (14xx)
+Regras;validade_senha_dias;(dias);Glosa 1405 (senha vencida)
+Regras;contraste_cobranca;em outras despesas / incluso no exame / taxa;Glosa de material incluso
+Regras;exames_bilaterais_regra;(como cobrar lados e regiões);Glosa de duplicidade
+Regras;pedido_medico_exigido;"sim/não; validade em dias";Glosa por documento
+Regras;laudo_anexo_exigido;"sim/não; para quais exames";Glosa por documento
+Regras;assinatura_beneficiario;guia física / biometria / token;Glosa de assinatura
+Regras;limites_quantidade;(ex.: x sessões/mês, x exames/dia);Glosa de quantidade (14xx/18xx)
+Regras;pacotes_negociados;(códigos e o que está incluso);Glosa de item incluso em pacote
+Recurso;recurso_formato;XML TISS / portal / papel;Como gerar o recurso
+Recurso;recurso_objeto;por guia / por protocolo;Campo objetoRecurso
+Recurso;recurso_anexos_aceitos;(PDF, limite de tamanho);Montagem do dossiê
+Fonte;clausula_ou_documento;(contrato, aditivo, manual: seção e página);Toda regra precisa de fonte
+Fonte;vigencia_inicio;AAAA-MM-DD;Valor certo na data do atendimento
+Fonte;vigencia_fim;AAAA-MM-DD ou vazio;Idem
+Fonte;atualizado_por;(nome);Rastreabilidade
+Fonte;atualizado_em;AAAA-MM-DD;Rastreabilidade

@@ -3,7 +3,7 @@ name: project-tissify-base-repos
 description: Conclusões da análise de 8 repositórios de glosa/TISS para a Tissify (dez/2026) e onde está o material
 type: project
 ---
-Em 07/12/2026 foram analisados 8 repositórios (gerador-de-recurso-de-glosa-ans, Glosas-XML-para-Excel, assistente-glosas-tiss, glosa-aberta, GlosaZero, auditaglosa, ValidadorDeTISS, receita-federal auditor-lote). O material consolidado está em tissify-kb/ (branch claude/funny-fermat-nlrlmr do repo receita-federal-calculadora-rtc-auditor-lote): documento-base, tabela38 consolidada (611 códigos), tissify_tiss.py e 3 skills.
+Em 07/12/2026 foram analisados 9 repositórios (Faturamento, gerador-de-recurso-de-glosa-ans, Glosas-XML-para-Excel, assistente-glosas-tiss, glosa-aberta, GlosaZero, auditaglosa, ValidadorDeTISS, receita-federal auditor-lote). O material consolidado está em tissify-kb/ (branch claude/funny-fermat-nlrlmr do repo receita-federal-calculadora-rtc-auditor-lote): documento-base, tabela38 consolidada (611 códigos), tissify_tiss.py e 3 skills.
 
 **Why:** nenhum repo é motor confiável; o valor está na Tabela 38, no XML de recurso/hash/XSD, nos conceitos de conciliação e nos números com fonte do glosa-aberta.
 

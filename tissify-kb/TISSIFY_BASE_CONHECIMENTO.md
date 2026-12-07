@@ -1,8 +1,8 @@
-# Tissify — Base de conhecimento extraída de 8 repositórios
+# Tissify — Base de conhecimento extraída de 9 repositórios
 
-Versão 1 · 07/12/2026 · uso interno
+Versão 2 · 07/12/2026 · uso interno (v2 inclui o repositório Faturamento e o modelo de cadastro por convênio)
 
-Este é o arquivo para anexar ao projeto. Ele junta tudo o que vale aproveitar de 8 repositórios do GitHub: código, regras, tabelas, processos, textos, ideias e erros a evitar. Foi filtrado pela realidade da Tissify: um serviço (não um software) de faturamento e recurso de glosa para clínicas de imagem e laboratórios do Paraná.
+Este é o arquivo para anexar ao projeto. Ele junta tudo o que vale aproveitar de 9 repositórios do GitHub: código, regras, tabelas, processos, textos, ideias e erros a evitar. Foi filtrado pela realidade da Tissify: um serviço (não um software) de faturamento e recurso de glosa para clínicas de imagem e laboratórios do Paraná.
 
 Arquivos que acompanham este documento (pasta `tissify-kb/`):
 
@@ -13,12 +13,13 @@ Arquivos que acompanham este documento (pasta `tissify-kb/`):
 | `codigo/tissify_tiss.py` | Código de referência reescrito do zero e testado: leitura segura, dinheiro em centavos, hash, XSD, demonstrativo, checagens e prioridade |
 | `skills/` e `*.zip` | 3 skills prontas para instalar no Claude (seção 10) |
 | `memoria/` | Memórias no formato do Claude Code (MEMORY.md + 3 arquivos) |
+| `modelo_cadastro_convenio.csv` | Modelo de cadastro de regras por convênio para imagem e laboratório: 35 campos, cada um com o motivo de existir (seção 13) |
 
 ---
 
 ## 0. Resumo em 10 linhas
 
-1. **Nenhum dos 8 repositórios é um motor confiável para usar como está.** Quatro são protótipos gerados por IA, com números inventados ou bugs graves. Aproveite ideias e trechos, não os sistemas.
+1. **Nenhum dos 9 repositórios é um motor confiável para usar como está.** Quatro são protótipos gerados por IA, com números inventados ou bugs graves. Aproveite ideias e trechos, não os sistemas.
 2. **O ativo mais valioso é a Tabela 38 (motivos de glosa).** Juntei duas versões em um CSV de 611 códigos. Ainda assim, **confira contra o pacote oficial da ANS** antes de usar com cliente.
 3. **O segundo ativo mais valioso é o hash do epílogo e o XML de recurso de glosa.** Os dois repositórios que calculam o hash **divergem na codificação**. Só um lote aceito por uma operadora real diz qual está certo (seção 4.3).
 4. **Nenhum repositório valida o XML contra o XSD oficial, exceto o gerador-de-recurso.** Esse é exatamente o diferencial nº 4 da Tissify. O código está em `tissify_tiss.validar_xsd`.
@@ -42,9 +43,10 @@ Arquivos que acompanham este documento (pasta `tissify-kb/`):
 | **GlosaZero** | SaaS (FastAPI + Next.js) que cruza envio × retorno, gera fila e XML de recurso | Protótipo gerado por IA em uma tacada; bugs graves | **Nenhuma** | **Médio**: modelo de conciliação, KPIs, modelos de justificativa. Motor não confiável |
 | **auditaglosa** | Next.js que lê um CSV de glosas e vende o "ofício de recurso" via Stripe | Protótipo; 7 de 8 códigos de glosa errados; paywall burlável | Nenhuma | **Baixo**: só a ideia de "valor recuperável" e o alerta do que não fazer |
 | **ValidadorDeTISS** | Flask + OCR (Tesseract) que "valida" foto de guia contra um manual em PDF | Brinquedo: regras genéricas por regex | Nenhuma | **Baixo**: só o manual de preenchimento da Unimed Sobral (2014, TISS 3.02) como exemplo de checklist por operadora |
+| **Faturamento** | Script de terminal (Python, ~200 linhas) para cadastrar as regras contratuais de cada convênio em JSON | Exercício de iniciante; sem testes | Nenhuma | **Médio pela ideia**: cadastro de regras por convênio. Código descartável |
 | **receita-federal-calculadora-rtc-auditor-lote** | Auditoria tributária (CBS/IBS) de NF-e e NFS-e em lote | Organizado, 25 testes; motor fiscal com alíquotas fixas | MIT | **Médio** como arquitetura: formato do apontamento, agrupamento, relatórios |
 
-Autores: os 7 repositórios de glosa são forks de terceiros (Peter Pedro, Rapha Bott, Mateus Fantazzini, Leandro César/Syneri, João Eduardo Sens/Sens Labs e outros). **Syneri e Sens Labs são possíveis concorrentes** da área de saúde e IA.
+Autores: os 8 repositórios de faturamento e glosa são forks de terceiros (Peter Pedro, Rapha Bott, Mateus Fantazzini, Davi Ribeiro, Leandro César/Syneri, João Eduardo Sens/Sens Labs e outros). **Syneri e Sens Labs são possíveis concorrentes** da área de saúde e IA.
 
 ---
 
@@ -484,7 +486,48 @@ Elas funcionam junto com as skills que você já tem (`tissify-copy` e `tissify-
 1. [ ] Baixar o pacote TISS vigente da ANS (XSD + Tabela 38) e comparar com `tabela38_glosas_consolidada.csv`.
 2. [ ] Rodar `conferir_hash()` em um lote **aceito** de cada operadora do PR e anotar a variante.
 3. [ ] Rodar `ler_demonstrativo()` em um XML de retorno real da ND/Artro (localmente, sem subir dado de paciente) e corrigir as tags que não baterem.
-4. [ ] Montar a planilha de prazos e regras por convênio do PR, com a cláusula de cada um.
+4. [ ] Preencher `modelo_cadastro_convenio.csv` para cada convênio da ND/Artro, com a cláusula de cada regra (seção 13).
 5. [ ] Montar o checklist pré-envio por convênio (seção 8, item 2).
 6. [ ] Definir o modelo do diagnóstico de faturamento com os blocos da seção 8, item 1.
 7. [ ] Avaliar o Raio-X do PDA 057 para o PR como conteúdo de prospecção.
+
+---
+
+## 13. Repositório Faturamento — cadastro de regras por convênio
+
+**O que é.** É um script de terminal (`Codigo.py`, cerca de 200 linhas, autor Davi Ribeiro, 11/2026, sem licença). Ele cadastra, consulta e altera, por convênio:
+- a tabela de honorários;
+- as tabelas de medicamentos e de materiais;
+- limites diários de fisioterapia e fonoaudiologia.
+
+Os dados ficam num arquivo JSON. O foco é hospitalar (UTI, andares).
+
+**O que aproveitar: só a ideia.** A ideia é central para a Tissify: **as regras de cobrança de cada convênio precisam estar escritas num cadastro, não na cabeça de quem fatura.** Isso responde ao diferencial "não depende de uma pessoa só da clínica" e alimenta o checklist pré-envio, o valor esperado (subpagamento) e o prazo de recurso.
+
+**O que não aproveitar: o código.**
+
+| Problema | Consequência |
+|---|---|
+| A opção 6 grava na chave `fonoaudiologia` (minúscula) em vez de `Fonoaudiologia` (`Codigo.py:202`) | A alteração nunca aparece |
+| Validação ao contrário: avisa "você digitou um número" em campos de quantidade e grava assim mesmo | Dado inválido entra no cadastro |
+| Ao alterar, o valor antigo é apagado: sem histórico, sem vigência | Impossível saber qual regra valia na data do atendimento |
+| Sem fonte (cláusula ou aditivo) para cada regra | Não sustenta recurso |
+| Tudo em texto livre | Não dá para calcular valor esperado |
+| Aspas dentro de f-string | Só roda em Python 3.12 ou mais novo |
+
+**O que foi feito com a ideia:** `modelo_cadastro_convenio.csv`, com 35 campos para clínica de imagem e laboratório, em 6 blocos:
+
+| Bloco | O que registra |
+|---|---|
+| Identificação | registro ANS, código do prestador na operadora (não é o CNES), portal |
+| Versão | versão TISS e variante de hash que a operadora aceita |
+| Prazos | envio, recurso (a partir de quando, dias corridos ou úteis), pagamento, tolerância para guia omissa |
+| Tabelas | procedimentos (CBHPM, edição e ajuste, filme/UCO), materiais e medicamentos (Simpro/Brasíndice e ajuste), arquivo da tabela contratada |
+| Regras | exames que exigem autorização, validade da senha, como cobrar contraste, exames bilaterais, pedido e laudo exigidos, assinatura, limites de quantidade, pacotes |
+| Recurso e fonte | formato do recurso, objeto, anexos aceitos; **cláusula de origem, vigência início/fim, quem atualizou e quando** |
+
+Regras para usar o modelo:
+- **Toda linha tem fonte.** Sem cláusula, o campo fica `[PENDENTE: confirmar com a operadora]`.
+- **Nunca sobrescreva: feche a vigência** e crie uma linha nova. O valor certo é o vigente **na data do atendimento**.
+- Comece pelos convênios que mais pesam em valor na ND e na Artro.
+- O modelo também é argumento de venda: "suas regras de convênio ficam documentadas e não saem da clínica junto com a faturista".

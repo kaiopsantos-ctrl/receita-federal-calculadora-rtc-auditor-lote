@@ -9,6 +9,7 @@ Ferramenta interna. A Tissify é serviço: todo resultado vira proposta para a c
 
 ## Arquivos
 - `tissify_tiss.py`: funções testadas (leitura segura, centavos, hash, XSD, demonstrativo, checagens, prioridade). Use-as em vez de reescrever.
+- `modelo_cadastro_convenio.csv`: campos do cadastro de regras por convênio (prazos, tabelas, regras de autorização e contraste, variante de hash, vigência e cláusula). Use-o como fonte do prazo, do valor esperado e do checklist; se faltar um campo, peça-o em vez de supor.
 - `tabela38_glosas_consolidada.csv`: 611 códigos de glosa. Não é a fonte oficial: confira no pacote da ANS antes de citar para cliente.
 
 ## Regras
@@ -33,4 +34,4 @@ Ferramenta interna. A Tissify é serviço: todo resultado vira proposta para a c
    - Justificativa de até 500 caracteres, em ISO-8859-1.
    - Gere um arquivo por par (lote, protocolo).
 9. **LGPD.** Para conciliar bastam guia, senha, procedimento e valores. Não grave nem exiba nome ou carteira do beneficiário sem necessidade. Nunca use dado real de paciente em exemplo.
-10. **Fila.** A prioridade é centavos ÷ dias até o prazo (`prioridade`, `faixa_prazo`). O prazo é contratual por operadora: se não estiver informado, pergunte; não suponha 30, 60 ou 180 dias.
+10. **Fila.** A prioridade é centavos ÷ dias até o prazo (`prioridade`, `faixa_prazo`). O prazo é contratual por operadora e vem do cadastro do convênio: se não estiver lá, pergunte; não suponha 30, 60 ou 180 dias.
